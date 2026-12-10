@@ -433,6 +433,11 @@ details.sec>.bd{padding:0 0 10px;animation:secin .25s ease}
 .dock .clr{background:none;color:#9aa0a6;padding:9px 12px 9px 2px}
 .dock .clr:hover{color:#ff8b8e}
 .solo .dock{display:none}
+.dock .sy{color:#7d838a;font-size:12px;padding-right:12px;white-space:nowrap}
+.dock .sy:empty{display:none}
+.dock .sy[data-s=ok]::before{content:"● ";color:#3ccf6e}
+.dock .sy[data-s=wait]::before,.dock .sy[data-s=up]::before{content:"● ";color:#f5b83d}
+.dock .sy[data-s=err],.dock .sy[data-s=off]{color:#ff8b8e}
 .dropmask{position:fixed;inset:0;z-index:60;background:rgba(74,93,249,.18);border:3px dashed #4a5df9;display:none;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff;pointer-events:none}
 .dropmask.on{display:flex}
 .ig .tile .del{position:absolute;left:6px;top:6px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:15px;line-height:24px;padding:0;cursor:pointer;display:none;z-index:2}
@@ -469,7 +474,7 @@ body.sorting,body.sorting *{cursor:grabbing!important;user-select:none!important
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="x-home" viewBox="0 0 24 24"><path fill="currentColor" d="M20.768 7.934a4 4 0 0 0-1.825-2.153l-5-2.778-.055-.03a4 4 0 0 0-3.83.03l-5 2.778A4 4 0 0 0 3 9.278v7.646q0 .1.005.2A4 4 0 0 0 7 20.924h10q.1 0 .2-.005a4 4 0 0 0 3.8-3.995V9.243a4 4 0 0 0-.232-1.309m-9.776-3.452a2 2 0 0 1 2.016 0l5.2 3.033a2 2 0 0 1 .992 1.728v7.881a2 2 0 0 1-2 2H6.8a2 2 0 0 1-2-2V9.243a2 2 0 0 1 .992-1.728z"></path><path fill="currentColor" fill-rule="evenodd" d="M9.72 14.883h-.001l-.002-.003-.003-.003-.004-.006-.007-.008-.001-.002.001.002z" clip-rule="evenodd"></path><path fill="currentColor" d="m9.703 14.863-.001-.002zl.047.045a1.7 1.7 0 0 0 .33.222c.33.176.934.394 1.92.394s1.59-.218 1.92-.394a1.7 1.7 0 0 0 .377-.268.9.9 0 0 1 1.423 1.102l-.035.044-.056.065q-.067.076-.183.18a3.5 3.5 0 0 1-.679.465c-.606.324-1.503.606-2.767.606s-2.16-.282-2.767-.606c-.301-.16-.523-.327-.679-.465a2.5 2.5 0 0 1-.24-.245l-.034-.044a.9.9 0 0 1 1.423-1.101m.016.02-.002-.003-.003-.003-.004-.006-.007-.008z"></path></symbol><symbol id="x-red" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.2a8.2 8.2 0 1 1 0-16.4 8.2 8.2 0 0 1 0 16.4m0 1.8c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10"></path><path fill="currentColor" d="M15.26 12.432a.5.5 0 0 0 0-.864L10.752 8.94a.5.5 0 0 0-.752.432v5.259a.5.5 0 0 0 .752.432z"></path></symbol><symbol id="x-live" viewBox="0 0 24 24"><g ><path d="M10.166 3.5h-.133c-1.734 0-3.128 0-4.223.147-1.134.153-2.082.478-2.833 1.23-.752.751-1.077 1.699-1.23 2.833C1.6 8.805 1.6 10.198 1.6 11.933v.133c0 1.735 0 3.128.147 4.223.153 1.134.478 2.082 1.23 2.834.751.751 1.699 1.077 2.833 1.23 1.095.146 2.489.146 4.224.146h.132c1.735 0 3.128 0 4.223-.147 1.135-.152 2.082-.478 2.834-1.23.672-.671 1.005-1.503 1.177-2.49q.46.245.86.395c.607.223 1.3.33 1.964-.049.727-.413.973-1.147 1.076-1.842.1-.674.1-1.562.1-2.612v-1.049c0-1.05 0-1.938-.1-2.611-.103-.696-.35-1.43-1.076-1.843-.664-.378-1.357-.272-1.964-.048a7 7 0 0 0-.86.394c-.172-.987-.505-1.819-1.177-2.49-.752-.752-1.7-1.077-2.834-1.23-1.095-.147-2.488-.147-4.223-.147M4.249 6.15c.362-.362.866-.593 1.801-.719.961-.13 2.233-.131 4.05-.131s3.088.002 4.05.131c.934.126 1.439.357 1.8.718.47.47.714 1.174.802 2.729l.083 1.477 1.274-.753c.821-.486 1.366-.79 1.774-.94.194-.072.31-.09.373-.091.049-.001.065.007.08.015.012.008.03.018.06.075.038.075.086.214.124.467.078.525.08 1.278.08 2.42v.903c0 1.142-.002 1.895-.08 2.42-.038.254-.085.393-.124.467-.03.057-.048.068-.061.075-.014.008-.03.016-.079.015a1.2 1.2 0 0 1-.373-.09c-.408-.15-.953-.454-1.774-.94l-1.274-.754-.083 1.477c-.088 1.555-.333 2.26-.802 2.729-.361.361-.866.592-1.8.718-.962.13-2.234.131-4.05.131-1.817 0-3.089-.002-4.05-.13-.935-.127-1.44-.358-1.8-.72-.362-.36-.593-.865-.719-1.8-.129-.96-.13-2.233-.13-4.05s.001-3.088.13-4.049c.126-.935.357-1.44.718-1.8M11.7 9.123c.636.37 1.177.685 1.574.98.404.298.809.679.974 1.237.127.43.127.888 0 1.318-.165.557-.57.938-.974 1.237-.397.294-.938.609-1.574.98l-.089.05c-.643.376-1.19.694-1.645.896-.463.206-.999.371-1.569.236a2.32 2.32 0 0 1-1.148-.66c-.404-.425-.53-.97-.586-1.474-.054-.496-.054-1.128-.054-1.873v-.103c0-.744 0-1.377.054-1.872.056-.504.182-1.05.586-1.474.31-.327.71-.557 1.148-.66.57-.136 1.106.03 1.569.235.455.202 1.002.52 1.645.895zm-2.464.698c-.305-.135-.41-.13-.423-.13a.53.53 0 0 0-.26.15c-.008.011-.064.1-.1.43-.043.385-.044.918-.044 1.728s.001 1.342.044 1.727c.036.33.092.419.1.43.07.074.16.126.26.15.014.001.118.005.423-.13.353-.157.814-.424 1.514-.832.692-.403 1.146-.668 1.454-.896.287-.212.319-.302.318-.302v.001a.53.53 0 0 0 0-.297c.004.015-.009-.072-.318-.3-.308-.228-.762-.494-1.454-.897-.7-.408-1.16-.675-1.514-.832"></path></g></symbol><symbol id="x-creator" viewBox="0 0 24 24"><path fill="currentColor" d="M16 4.8A4.2 4.2 0 0 1 20.2 9v6a4.2 4.2 0 0 1-4.2 4.2H8A4.2 4.2 0 0 1 3.8 15V9A4.2 4.2 0 0 1 8 4.8zM8 3a6 6 0 0 0-6 6v6a6 6 0 0 0 6 6h8a6 6 0 0 0 6-6V9a6 6 0 0 0-6-6z"></path><path fill="currentColor" d="M11.1 15a.9.9 0 1 0 1.8 0v-2.1H15a.9.9 0 1 0 0-1.8h-2.1V9a.9.9 0 1 0-1.8 0v2.1H9a.9.9 0 0 0 0 1.8h2.1z"></path></symbol><symbol id="x-notification" viewBox="0 0 24 24"><path fill="currentcolor" d="M20.16 13.9v-2.7c0-3.18-1.99-6.07-4.98-7.3C14.58 2.75 13.35 2 12 2s-2.58.75-3.18 1.9c-3 1.23-4.98 4.12-4.98 7.3v2.69C2.77 14.26 2 15.26 2 16.42c0 1.48 1.24 2.68 2.76 2.68H8.5c.28 1.64 1.73 2.9 3.5 2.9s3.22-1.26 3.5-2.9h3.74c1.52 0 2.76-1.2 2.76-2.68 0-1.16-.77-2.15-1.84-2.52M12 20.2c-.74 0-1.36-.46-1.6-1.1h3.19c-.23.64-.85 1.1-1.59 1.1m7.24-2.9H4.76c-.5 0-.9-.39-.9-.88 0-.48.41-.88.91-.88.51 0 .93-.4.93-.9V11.2c0-2.56 1.67-4.88 4.14-5.76.26-.09.46-.29.56-.54.24-.66.89-1.1 1.61-1.1s1.37.44 1.61 1.1c.09.25.3.45.56.54 2.48.88 4.14 3.19 4.14 5.76v3.44c0 .5.42.9.94.9.5 0 .9.39.9.88a.91.91 0 0 1-.92.88"></path></symbol><symbol id="x-im_chat_tab" viewBox="0 0 24 24"><path fill="currentColor" d="M9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2m-4-8.2c-4.612 0-8.2 3.29-8.2 7.183 0 1.797.572 3.297 2.116 5.286a16.7 16.7 0 0 0 2.608 2.687c.698.567 1.282.929 1.663 1.105a9.974 9.974 0 0 0 .105-.715l.03-.304a.9.9 0 0 1 .968-.902q.353.027.71.027c4.612 0 8.2-3.29 8.2-7.184S16.612 3.8 12 3.8M2 10.983C2 5.894 6.608 2 12 2s10 3.894 10 8.983c0 5.08-4.592 8.97-9.973 8.984l-.023.147-.038.219c-.025.15-.05.304-.076.425-.037.176-.104.464-.28.715-.23.327-.574.504-.957.525-.306.017-.607-.068-.852-.153-.644-.223-1.509-.758-2.413-1.492a18.5 18.5 0 0 1-2.894-2.98C2.784 15.168 2 13.29 2 10.982"></path></symbol><symbol id="x-me" viewBox="0 0 25 24"><path fill="currentColor" d="M15.95 7.5a3.7 3.7 0 1 1-7.4 0 3.7 3.7 0 0 1 7.4 0m1.8 0a5.5 5.5 0 1 0-11 0 5.5 5.5 0 0 0 11 0M2.25 21.005c0-3.4 2.756-6.155 6.155-6.155h7.69c3.4 0 6.155 2.755 6.155 6.155v.093a.9.9 0 0 1-1.8 0v-.093a4.355 4.355 0 0 0-4.355-4.355h-7.69a4.355 4.355 0 0 0-4.355 4.355v.093a.9.9 0 1 1-1.8 0v-.093"/></symbol><symbol id="x-menu" viewBox="0 0 20 20"><path d="M3.25 4.167h13.5a.75.75 0 0 1 0 1.5H3.25a.75.75 0 0 1 0-1.5M3.25 9.25h13.5a.75.75 0 0 1 0 1.5H3.25a.75.75 0 0 1 0-1.5M16.75 14.333H3.25a.75.75 0 0 0 0 1.5h13.5a.75.75 0 0 0 0-1.5"></path></symbol><symbol id="x-search" viewBox="0 0 24 24"><path d="M11.5 3a8.5 8.5 0 0 1 6.613 13.84l3.023 3.024a.9.9 0 1 1-1.272 1.272l-3.024-3.023A8.5 8.5 0 1 1 11.5 3m0 15.2a6.7 6.7 0 1 0 0-13.4 6.7 6.7 0 0 0 0 13.4"></path></symbol><symbol id="x-like" viewBox="0 0 16 16"><path fill="currentColor" fill-opacity=".8" d="M3.256 3.913a3.083 3.083 0 0 0-.003 4.397L8 12.998l4.743-4.684a3.085 3.085 0 0 0 .001-4.4c-.6-.593-1.4-.914-2.233-.914a3.17 3.17 0 0 0-1.91.635L8 4.087l-.601-.452A3.17 3.17 0 0 0 5.489 3c-.834 0-1.634.321-2.233.913m10.19 5.111-4.748 4.69a.996.996 0 0 1-1.397 0L2.549 9.02a4.083 4.083 0 0 1 .004-5.82A4.17 4.17 0 0 1 5.488 2c.907 0 1.787.29 2.512.835A4.17 4.17 0 0 1 10.51 2c1.093 0 2.146.422 2.936 1.202a4.085 4.085 0 0 1 0 5.822"></path></symbol><symbol id="x-lock" viewBox="0 0 20 20"><path fill="currentColor" fill-opacity=".4" d="M11.25 10.833c0 .41-.196.772-.5 1v1.084a.75.75 0 0 1-1.5 0v-1.083a1.25 1.25 0 1 1 2-1"/><path fill="currentColor" fill-opacity=".4" d="M10 1.667A4.083 4.083 0 0 0 5.918 5.75v.168a3.335 3.335 0 0 0-2.583 3.249v5A3.333 3.333 0 0 0 6.667 17.5h6.667a3.333 3.333 0 0 0 3.333-3.333v-5a3.335 3.335 0 0 0-2.583-3.249V5.75a4.083 4.083 0 0 0-4.083-4.083m2.584 4.166H7.417V5.75a2.583 2.583 0 0 1 5.167 0zm-7.75 3.334c0-1.013.82-1.834 1.833-1.834h6.667c1.013 0 1.833.821 1.833 1.834v5c0 1.012-.82 1.833-1.833 1.833H6.667a1.833 1.833 0 0 1-1.833-1.833z"/></symbol><symbol id="x-more" viewBox="0 0 20 20"><path d="M5 10a1.25 1.25 0 1 1-2.5 0A1.25 1.25 0 0 1 5 10M11.25 10a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0M16.25 11.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5"/></symbol><symbol id="x-play-s" viewBox="0 0 12 12"><path fill="#fff" d="m4.401 2.13 5.14 3.06a.947.947 0 0 1 0 1.621L4.401 9.87a.924.924 0 0 1-1.273-.334A.95.95 0 0 1 3 9.059V2.941C3 2.42 3.416 2 3.93 2c.166 0 .328.045.471.13"></path></symbol></svg>
 <div class="cmenu" id="cmenu"></div>
 <div class="handle" id="handle" title="编辑栏：点击开关，或拖动拉出"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 2 5 5-5 5"/></svg></div>
-<div class="dock" id="dock"><button class="ed" data-a="drawer">编辑</button><button class="up" data-a="upload">＋ 上传封面</button><span class="n" id="dockN"></span><button class="clr" data-a="clear" hidden>清空</button></div>
+<div class="dock" id="dock"><button class="ed" data-a="drawer">编辑</button><button class="up" data-a="upload">＋ 上传封面</button><span class="n" id="dockN"></span><button class="clr" data-a="clear" hidden>清空</button><span class="sy" id="sync"></span></div>
 <div class="dropmask" id="dropmask">松手添加封面</div>
 <input type="file" id="filePosts" accept="image/*" multiple hidden>
 <input type="file" id="fileOne" accept="image/*" hidden>
@@ -547,7 +552,8 @@ const DEFAULT = {
 let st = structuredClone(DEFAULT);
 const urlCache = new Map();
 const blobURL = (b) => { if(!b) return null; if(!urlCache.has(b)) urlCache.set(b, URL.createObjectURL(b)); return urlCache.get(b); };
-const imgURL = (x) => !x ? null : (typeof x==='string' ? x : blobURL(x));
+const alias = new Map(); // shared image URL → local blob URL, so a cover you just uploaded doesn't flash while it downloads
+const imgURL = (x) => !x ? null : (typeof x==='string' ? (alias.get(x)||x) : blobURL(x));
 
 const idb = (()=>{ let p; const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('ig-cover-preview',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}));
   return { get:async k=>{const db=await open();return new Promise((res,rej)=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});},
@@ -571,13 +577,131 @@ async function presetData(key){
     red: j.red ? {...DEFAULT.red, ...j.red, avatar:j.red.avatar?base+j.red.avatar:null, seq:null,
       posts:(j.red.postsFrom==='yt'?j.yt.posts:j.red.posts).map((q,i)=>({id:key+'_r'+i, src:base+q.src, w:q.w, h:q.h, name:q.name, type:'reel', title:q.title, likes:q.likes??Math.round((q.views||0)*(j.red.likeRatio||.05)), pinned:false, px:50, py:50}))} : structuredClone(DEFAULT.red) };
 }
-async function clientData(id){ const c=clients.find(x=>x.id===id); let d=await idb.get('client:'+id); if(!d) d = c?.preset ? await presetData(c.preset) : blankClient(); return d; }
+/* ================= shared sync: everyone sees the same clients & covers =================
+   Data lives in the GitHub repo AXJL4877/ig-cover-data, written through a small Cloudflare worker that holds the key.
+   clients.json = the client list, clients/<id>.json = one client's data, img/<sha>.jpg = images (raw.githubusercontent.com).
+   Edits push ~1s after you stop; others pick them up within ~15s. Two people editing the same client merge (uploads from both are kept).
+   If the worker can't be reached the page falls back to "this browser only" (the old behaviour). A client marked 仅本机 lives only here. */
+const SYNC='https://ig-cover-sync.axjl4877.workers.dev';
+const RAW='https://raw.githubusercontent.com/AXJL4877/ig-cover-data/main/img/';
+const sync={seen:new Set(), on:false, list:{sha:null,base:null}, cli:{}, snap:{}, dirty:new Set(), t:0, langQ:false, prefetch:{}};
+const blobRemote=new WeakMap();
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const plain=o=>JSON.parse(JSON.stringify(o));
+const isO=x=>x!==null&&typeof x==='object'&&!(x instanceof Blob);
+function eq(a,b){ if(a===b) return true; if(!isO(a)||!isO(b)||Array.isArray(a)!==Array.isArray(b)) return false;
+  const ka=Object.keys(a).filter(k=>a[k]!==undefined), kb=Object.keys(b).filter(k=>b[k]!==undefined);
+  return ka.length===kb.length && ka.every(k=>eq(a[k],b[k])); }
+const idArr=a=>Array.isArray(a)&&a.every(x=>isO(x)&&typeof x.id==='string');
+/* three-way merge: b = last synced, m = mine, t = theirs. Lists of things with ids merge item by item; otherwise mine wins a real clash */
+function merge3(b,m,t,append){
+  if(eq(m,t)||eq(t,b)) return m; if(eq(m,b)) return t;
+  if(idArr(m)&&idArr(t)){ const B=new Map((idArr(b)?b:[]).map(x=>[x.id,x])), M=new Set(m.map(x=>x.id)), T=new Map(t.map(x=>[x.id,x]));
+    const fresh=t.filter(x=>!B.has(x.id)&&!M.has(x.id));                      // they added
+    const kept=m.filter(x=>!(B.has(x.id)&&!T.has(x.id))).map(x=>T.has(x.id)?merge3(B.get(x.id),x,T.get(x.id)):x); // drop what they deleted
+    return append?[...kept,...fresh]:[...fresh,...kept]; }                      // new covers go top-left, new clients at the end
+  if(isO(m)&&isO(t)&&!Array.isArray(m)&&!Array.isArray(t)){ const r={};
+    for(const k of new Set([...Object.keys(m),...Object.keys(t)])){ const v=merge3(isO(b)?b[k]:undefined,m[k],t[k]); if(v!==undefined) r[k]=v; } return r; }
+  return m;
+}
+function findBlobs(o,out=new Set()){ if(o instanceof Blob) out.add(o); else if(isO(o)) for(const v of Object.values(o)) findBlobs(v,out); return out; }
+function swapBlobs(o){ if(!isO(o)) return; for(const k of Object.keys(o)){ const v=o[k]; if(v instanceof Blob){ const u=blobRemote.get(v); if(u) o[k]=u; } else swapBlobs(v); } }
+async function api(path,opt={}){ const r=await fetch(SYNC+path,{cache:'no-store',...opt}); let j=null; try{ j=await r.json(); }catch{} return {ok:r.ok,status:r.status,j}; }
+const putJSON=(path,data,sha)=>api('/json?path='+encodeURIComponent(path),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({data,sha})});
+const b64of=b=>new Promise((res,rej)=>{ const f=new FileReader(); f.onload=()=>res(String(f.result).split(',')[1]); f.onerror=()=>rej(f.error); f.readAsDataURL(b); });
+async function uploadBlob(b){
+  const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer()))].slice(0,20).map(x=>x.toString(16).padStart(2,'0')).join('');
+  const name=hash+'.'+({'image/png':'png','image/webp':'webp','image/gif':'gif'}[b.type]||'jpg'), body=await b64of(b);
+  for(let i=0;;i++){ let r; try{ r=await api('/img/'+name,{method:'PUT',headers:{'Content-Type':'text/plain'},body}); }catch(e){ r={status:0}; }
+    if(r.ok) break; if(i>=5||(r.status>=400&&r.status<500&&r.status!==429)) throw new Error('图片上传失败（'+r.status+'）'); await sleep(2500*2**i); }
+  const u=RAW+name; alias.set(u,blobURL(b)); blobRemote.set(b,u); return u;
+}
+async function pool(items,n,fn){ let i=0; await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{ while(i<items.length) await fn(items[i++]); })); }
+function setSync(s,txt){ const e=document.getElementById('sync'); if(!e) return; e.dataset.s=s;
+  e.textContent= txt || ({ok:'已同步',wait:'待同步…',up:'同步中…',err:'同步失败，稍后自动重试',off:'仅本机（连不上共享服务）',local:'仅本机'}[s]||''); }
+const isLocal=id=>!!clients.find(x=>x.id===id)?.local;
+function markDirty(k){ if(!sync.on||(k!=='list'&&isLocal(k))) return; sync.dirty.add(k); setSync('wait'); clearTimeout(sync.t); sync.t=setTimeout(pushAll,1000); }
+let pushP=null;
+function pushAll(){ clearTimeout(sync.t); if(pushP) return pushP;
+  pushP=(async()=>{ try{ while(sync.dirty.size){ const ks=[...sync.dirty].sort((a,b)=>(b==='list')-(a==='list')); sync.dirty.clear();
+      for(const [i,k] of ks.entries()){ try{ k==='list'?await pushList():await pushClient(k); }
+        catch(e){ console.warn(e); ks.slice(i).forEach(x=>sync.dirty.add(x)); setSync('err',e.message.startsWith('图片')?e.message+'，稍后自动重试':''); sync.t=setTimeout(pushAll,15000); return; } } }
+    setSync(isLocal(curId)?'local':'ok'); } finally{ pushP=null; } })();
+  return pushP;
+}
+const listData=()=>({clients:clients.filter(c=>!c.local).map(({id,name,preset})=>preset?{id,name,preset}:{id,name})});
+async function pushList(){
+  for(let i=0;i<5;i++){ const data=listData(); if(sync.list.base&&eq(data,sync.list.base)) return;
+    const r=await putJSON('clients.json',data,sync.list.sha);
+    if(r.ok){ sync.seen.add(sync.list.sha); sync.list.sha=r.j.sha; sync.list.base=data; return; }
+    if(r.status!==409) throw new Error('保存失败 '+r.status);
+    const cur=r.j.current; const merged=merge3(sync.list.base?.clients, data.clients, cur?cur.data.clients:[], true);
+    sync.seen.add(sync.list.sha); sync.list={sha:cur?.sha||null, base:cur?.data||null}; setClients(merged); await sleep(500*(i+1));
+  }
+  throw new Error('保存冲突');
+}
+async function pushClient(id){
+  const live=()=> id===curId ? pick(st,CLIENT_KEYS) : sync.snap[id];
+  for(let i=0;i<8;i++){
+    let d=live(); if(!d) return;
+    const todo=[...findBlobs(d)].filter(b=>!blobRemote.has(b));
+    if(todo.length){ let n=0; setSync('up',`上传图片 0/${todo.length}`); await pool(todo,3,async b=>{ await uploadBlob(b); setSync('up',`上传图片 ${++n}/${todo.length}`); }); }
+    d=live(); if(!d) return; swapBlobs(d); if(findBlobs(d).size) continue;     // more were added meanwhile
+    const c=sync.cli[id]||(sync.cli[id]={sha:null,base:null});
+    const data=plain(d); if(id===curId&&sync.langQ&&c.base?.lang) data.lang=c.base.lang; // ?lang= in the link is a view setting, not an edit
+    if(c.base&&eq(data,c.base)){ delete sync.snap[id]; return; }
+    setSync('up','保存中…');
+    const r=await putJSON(`clients/${id}.json`,data,c.sha);
+    if(r.ok){ sync.seen.add(c.sha); c.sha=r.j.sha; c.base=data; delete sync.snap[id]; return; }
+    if(r.status!==409) throw new Error('保存失败 '+r.status);
+    const cur=r.j.current, merged=merge3(c.base, live(), cur?cur.data:{});       // someone else saved first: fold their changes in, then try again
+    sync.seen.add(c.sha); sync.cli[id]={sha:cur?.sha||null, base:cur?.data||null};
+    if(id===curId){ if(!eq(merged,live())) applyClient(merged); } else sync.snap[id]=merged;
+    await sleep(500*(i+1));
+  }
+  throw new Error('保存冲突');
+}
+function setClients(shared){ clients=[...shared, ...clients.filter(c=>c.local&&!shared.some(x=>x.id===c.id))];
+  if(cmenu.classList.contains('on')) renderMenu(); syncClientUI();
+  if(!clients.some(c=>c.id===curId)&&clients.length){ toast('这个甲方已被别人删除'); curId=null; switchClient(clients[0].id); } }
+/* put a client's data on screen without touching view settings */
+function applyClient(d){ const sel=st.selected;
+  Object.assign(st, blankClient(), d, {profile:{...DEFAULT.profile,...(d.profile||{})}, yt:{...DEFAULT.yt,...(d.yt||{})}, red:{...DEFAULT.red,...(d.red||{})}});
+  st.selected = DS().posts.some(p=>p.id===sel) ? sel : null;
+  render(); updateDock(); syncClientUI(); if(st.drawer&&!panel.contains(document.activeElement)) renderPanel(); }
+async function poll(){
+  if(!sync.on||document.hidden||pushP||sync.dirty.size||drag) return;
+  const id=curId; let r; try{ r=await api('/pull?c='+encodeURIComponent(id)); }catch{ return; }
+  if(!r.ok||pushP||sync.dirty.size||drag||id!==curId) return;
+  const {list,client}=r.j;
+  if(list&&list.sha!==sync.list.sha&&!sync.seen.has(list.sha)){ sync.seen.add(sync.list.sha); sync.list={sha:list.sha,base:list.data}; setClients(list.data.clients); }
+  if(client&&!isLocal(id)&&client.sha!==sync.cli[id]?.sha&&!sync.seen.has(client.sha)){ sync.seen.add(sync.cli[id]?.sha); sync.cli[id]={sha:client.sha,base:client.data}; applyClient(structuredClone(client.data)); }
+}
+setInterval(poll,15000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) poll(); });
+addEventListener('beforeunload',e=>{ if(sync.dirty.size||pushP){ e.preventDefault(); e.returnValue=''; } });
+document.addEventListener('error',e=>{ const t=e.target; if(t.tagName==='IMG'&&t.src.startsWith(RAW)) t.src=SYNC+'/img/'+t.src.slice(RAW.length); },true); // raw host hiccup → fetch through the worker
+/* save a client that isn't on screen (new / copy) */
+async function storeClient(id,d){ if(sync.on&&!isLocal(id)){ sync.snap[id]=d; sync.cli[id]={sha:null,base:null}; markDirty(id); } else await idb.set('client:'+id,d); }
+
+async function clientData(id){ const c=clients.find(x=>x.id===id);
+  if(sync.snap[id]) return sync.snap[id];
+  if(sync.on&&!c?.local){
+    let f=sync.prefetch[id]; delete sync.prefetch[id];
+    if(f===undefined){ const r=await api('/json?path='+encodeURIComponent(`clients/${id}.json`)); if(!r.ok) throw new Error('读取失败 '+r.status); f=r.j.file; }
+    if(f){ sync.cli[id]={sha:f.sha,base:f.data}; return structuredClone(f.data); }
+    sync.cli[id]={sha:null,base:null,fresh:true};                                  // nobody saved this one yet
+    return c?.preset ? await presetData(c.preset) : blankClient();
+  }
+  let d=await idb.get('client:'+id); if(!d) d = c?.preset ? await presetData(c.preset) : blankClient(); return d; }
 async function loadClient(id){ const d=await clientData(id); const c=clients.find(x=>x.id===id);
   if(c?.preset && (!d.yt?.posts || !d.red?.posts)){ const pd=await presetData(c.preset); if(!d.yt?.posts) d.yt=pd.yt; if(!d.red?.posts) d.red=pd.red; } // older saves: fill in new platforms
-  Object.assign(st, blankClient(), d, {profile:{...DEFAULT.profile,...(d.profile||{})}, yt:{...DEFAULT.yt,...(d.yt||{})}, red:{...DEFAULT.red,...(d.red||{})}, selected:null}); curId=id; }
+  Object.assign(st, blankClient(), d, {profile:{...DEFAULT.profile,...(d.profile||{})}, yt:{...DEFAULT.yt,...(d.yt||{})}, red:{...DEFAULT.red,...(d.red||{})}, selected:null}); curId=id;
+  const sc=sync.cli[id]; if(sc?.fresh){ delete sc.fresh; sc.base=plain(pick(st,CLIENT_KEYS)); } } // untouched preset: no need to write it
 /* per-platform cover set: a platform with its own list (e.g. a preset's real YouTube Shorts) uses it, otherwise the shared uploads */
 function DS(){ const x=st[st.platform]; return (st.platform!=='ig' && x && Array.isArray(x.posts)) ? x : st; }
-const doSave=()=>Promise.all([idb.set('ui',pick(st,UI_KEYS)), idb.set('clients',clients), idb.set('current',curId), curId&&idb.set('client:'+curId,pick(st,CLIENT_KEYS))]).catch(e=>toast('保存失败：'+e.message));
+const doSave=()=>{ const shared=sync.on&&curId&&!isLocal(curId);
+  if(sync.on){ markDirty('list'); if(shared) markDirty(curId); }
+  return Promise.all([idb.set('ui',pick(st,UI_KEYS)), idb.set('clients',sync.on?clients.filter(c=>c.local):clients), idb.set('current',curId), curId&&!shared&&idb.set('client:'+curId,pick(st,CLIENT_KEYS))]).catch(e=>toast('保存失败：'+e.message)); };
 let saveT; const save=()=>{clearTimeout(saveT);saveT=setTimeout(doSave,300);};
 const flushSave=()=>{clearTimeout(saveT);return doSave();};
 
@@ -1157,7 +1281,7 @@ panel.addEventListener('click',e=>{
   const sg=e.target.closest('.seg[data-seg] button');
   if(sg){ const key=sg.parentElement.dataset.seg, v=sg.dataset.v;
     if(key==='type'){ const p=DS().posts.find(x=>x.id===st.selected); p.type=v; save(); render(); renderPanel(); return; }
-    st[key]=v; if(key==='themePref') applyTheme(); save(); renderPanel(); key==='view'?setView():restage.has(key)?remount():render(); return; }
+    st[key]=v; if(key==='lang') sync.langQ=false; if(key==='themePref') applyTheme(); save(); renderPanel(); key==='view'?setView():restage.has(key)?remount():render(); return; }
   const a=e.target.closest('[data-a]')?.dataset.a; if(!a) return;
   if(a==='unsel'){ st.selected=null; render(); renderPanel(); }
   if(a==='delSel'){ const ds=DS(); ds.posts=ds.posts.filter(p=>p.id!==st.selected); st.selected=null; save(); render(); renderPanel(); updateDock(); }
@@ -1185,7 +1309,7 @@ fileOne.addEventListener('change',async()=>{
 
 document.getElementById('topbar').addEventListener('click',e=>{
   const btn=e.target.closest('button[data-v]'); if(!btn) return; const g=btn.closest('.grp').dataset.g;
-  if(st[g]===btn.dataset.v) return; st[g]=btn.dataset.v; save(); renderPanel();
+  if(st[g]===btn.dataset.v) return; st[g]=btn.dataset.v; if(g==='lang') sync.langQ=false; save(); renderPanel();
   if(g==='view') setView(); else { remount(); updateDock(); }
 });
 
@@ -1199,8 +1323,8 @@ function syncClientUI(){
 }
 function renderMenu(){
   cmenu.innerHTML=`<div class="hd">甲方列表 · ${clients.length}</div>`+clients.map(c=>`<div class="it ${c.id===curId?'cur':''}" data-cid="${c.id}">
-      <span class="cav">${initials(c.name)}</span><span class="nm">${esc(c.name)}</span>${c.preset?'<span class="tag">预设</span>':''}
-      <span class="ops"><button data-op="rename" title="重命名">✎</button><button data-op="dup" title="复制一份">⧉</button>${c.preset?'<button data-op="restore" title="恢复原始数据">↺</button>':''}<button class="dz" data-op="del" title="删除">✕</button></span></div>`).join('')+
+      <span class="cav">${initials(c.name)}</span><span class="nm">${esc(c.name)}</span>${c.local?'<span class="tag">仅本机</span>':c.preset?'<span class="tag">预设</span>':''}
+      <span class="ops">${c.local&&sync.on?'<button data-op="share" title="共享给所有人">⇪</button>':''}<button data-op="rename" title="重命名">✎</button><button data-op="dup" title="复制一份">⧉</button>${c.preset?'<button data-op="restore" title="恢复原始数据">↺</button>':''}<button class="dz" data-op="del" title="删除">✕</button></span></div>`).join('')+
     `<hr><div class="it act" data-op="new"><span class="cav" style="background:#3a3f46">＋</span><span class="nm">新建甲方</span></div>
      <div class="it act" data-op="link"><span class="cav" style="background:#3a3f46">🔗</span><span class="nm">复制当前甲方链接</span></div>`;
 }
@@ -1210,21 +1334,30 @@ document.addEventListener('click',e=>{ if(!e.target.closest('#cmenu,#clBtn')) op
 async function switchClient(id){
   if(id===curId){ openMenu(false); return; }
   await flushSave(); panes.classList.add('swap'); openMenu(false);
-  await loadClient(id); await doSave(); syncClientUI();
+  if(curId&&(sync.dirty.has(curId)||pushP)) sync.snap[curId]=pick(st,CLIENT_KEYS);
+  try{ await loadClient(id); }catch(e){ toast(e.message); panes.classList.remove('swap'); return; }
+  setSync(isLocal(id)?'local':sync.on?'ok':'off'); await doSave(); syncClientUI();
   setTimeout(()=>{ mountStage(); renderPanel(); updateDock(); requestAnimationFrame(()=>requestAnimationFrame(()=>panes.classList.remove('swap'))); },180);
 }
 cmenu.addEventListener('click',async e=>{
   e.stopPropagation();
   const it=e.target.closest('[data-cid]'), opEl=e.target.closest('[data-op]'), op=opEl?.dataset.op, id=it?.dataset.cid;
   if(op==='new'){ const name=prompt('新甲方名称'); if(!name?.trim()) return; const nid=uid(); const d=blankClient(); d.profile.username=name.trim().toLowerCase().replace(/\s+/g,'.'); d.profile.name=name.trim();
-    clients.push({id:nid,name:name.trim()}); await idb.set('client:'+nid,d); await switchClient(nid); return; }
-  if(op==='link'){ const u=new URL(location.href); u.searchParams.set('client',curId); try{ await navigator.clipboard.writeText(u.href); toast(clients.find(c=>c.id===curId)?.preset?'已复制链接，甲方打开就是这个预览':'已复制链接（自建甲方的数据只存在本机浏览器）'); }catch{ prompt('复制这个链接',u.href); } return; }
+    clients.push({id:nid,name:name.trim()}); await storeClient(nid,d); await switchClient(nid); return; }
+  if(op==='link'){ const u=new URL(location.href); u.searchParams.set('client',curId); try{ await navigator.clipboard.writeText(u.href); toast(sync.on&&!isLocal(curId)?'已复制链接，别人打开看到的是同一份':clients.find(c=>c.id===curId)?.preset?'已复制链接（打开是原始预设，本机改动别人看不到）':'已复制链接（这个甲方只存在本机，别人打不开）'); }catch{ prompt('复制这个链接',u.href); } return; }
   if(!id) return;
   const c=clients.find(x=>x.id===id);
   if(op==='rename'){ const n=prompt('重命名',c.name); if(!n?.trim()) return; c.name=n.trim(); await doSave(); renderMenu(); syncClientUI(); return; }
-  if(op==='dup'){ await flushSave(); const d=structuredClone(id===curId?pick(st,CLIENT_KEYS):await clientData(id)); const nid=uid(); clients.splice(clients.indexOf(c)+1,0,{id:nid,name:c.name+' 副本'}); await idb.set('client:'+nid,d); await doSave(); renderMenu(); toast('已复制'); return; }
-  if(op==='restore'){ if(!confirm(`把「${c.name}」恢复为原始数据？`)) return; await idb.del('client:'+id); if(id===curId){ await loadClient(id); await doSave(); remount(); renderPanel(); updateDock(); syncClientUI(); } toast('已恢复'); renderMenu(); return; }
-  if(op==='del'){ if(clients.length<2){ toast('至少保留一个甲方'); return; } if(!confirm(`删除甲方「${c.name}」及其全部封面？`)) return;
+  if(op==='dup'){ await flushSave(); const d=structuredClone(id===curId?pick(st,CLIENT_KEYS):await clientData(id)); const nid=uid(); clients.splice(clients.indexOf(c)+1,0,{id:nid,name:c.name+' 副本'}); await storeClient(nid,d); await doSave(); renderMenu(); toast('已复制'); return; }
+  if(op==='restore'){ if(!confirm(`把「${c.name}」恢复为原始数据？${sync.on&&!c.local?'（所有人看到的都会恢复）':''}`)) return;
+    if(sync.on&&!c.local){ if(id!==curId) await switchClient(id); Object.assign(st,await presetData(c.preset),{selected:null}); await flushSave(); remount(); renderPanel(); updateDock(); toast('已恢复'); return; }
+    await idb.del('client:'+id); if(id===curId){ await loadClient(id); await doSave(); remount(); renderPanel(); updateDock(); syncClientUI(); } toast('已恢复'); renderMenu(); return; }
+  if(op==='share'){ if(!confirm(`把「${c.name}」共享出去？之后所有打开这个网站的人都能看到和编辑。`)) return;
+    const d=id===curId?pick(st,CLIENT_KEYS):await idb.get('client:'+id)||blankClient(); const nid=uid();
+    Object.assign(c,{id:nid}); delete c.local; await storeClient(nid,d); await idb.del('client:'+id);
+    if(id===curId){ curId=nid; syncClientUI(); }
+    await doSave(); renderMenu(); toast('正在共享，图片多的话要传一会儿'); pushAll(); return; }
+  if(op==='del'){ if(clients.length<2){ toast('至少保留一个甲方'); return; } if(!confirm(`删除甲方「${c.name}」及其全部封面？${sync.on&&!c.local?'（所有人都会看不到）':''}`)) return;
     clients=clients.filter(x=>x.id!==id); await idb.del('client:'+id);
     if(id===curId){ curId=null; await switchClient(clients[0].id); } else { await doSave(); renderMenu(); } return; }
   switchClient(id);
@@ -1245,12 +1378,32 @@ panes.addEventListener('click',e=>{
     if(legacy) ui=pick(legacy,UI_KEYS);
     if(ui) Object.assign(st, ui, {secs:{...DEFAULT.secs,...(ui.secs||{})}});
     if(legacy && legacy.posts?.length){ clients.unshift({id:'mine',name:'我的账号'}); await idb.set('client:mine',pick(legacy,CLIENT_KEYS)); }
-    for(const [k,v] of Object.entries(PRESETS)) if(!clients.some(c=>c.preset===k||c.id===k)) clients.push({id:k,name:v.name,preset:k});
     const q=new URLSearchParams(location.search).get('client'), last=await idb.get('current');
+    let pull=null; if(SYNC){ try{ const ac=new AbortController(); setTimeout(()=>ac.abort(),8000); pull=await api('/pull?c='+encodeURIComponent(q||last||''),{signal:ac.signal}); }catch(e){ console.warn(e); } }
+    if(pull?.ok){ sync.on=true;
+      const presetList=Object.entries(PRESETS).map(([k,v])=>({id:k,name:v.name,preset:k}));
+      const shared=pull.j.list ? pull.j.list.data.clients : presetList;
+      sync.list={sha:pull.j.list?.sha||null, base:{clients:shared}};
+      if(!await idb.get('shared')){                                   // first visit since sharing started: what was only in this browser stays here, marked 仅本机
+        for(const c of clients){ if(c.local||(!c.preset&&shared.some(x=>x.id===c.id))) continue;
+          const d=await idb.get('client:'+c.id); if(!d) continue;
+          if(c.preset){ const pd=await presetData(c.preset).catch(()=>null), K=['posts','highlights','profile','seq','yt','red'];
+            if(pd && eq(pick(d,K),pick(pd,K))) continue;              // never changed: nothing to keep
+            const nid=uid(); await idb.set('client:'+nid,d); await idb.del('client:'+c.id); c.id=nid; c.name+='（本机改动）'; delete c.preset; }
+          c.local=true; }
+        await idb.set('shared',1); }
+      clients=[...shared, ...clients.filter(c=>c.local&&!shared.some(x=>x.id===c.id))];
+      if(pull.j.client!==undefined && (q||last)) sync.prefetch[q||last]=pull.j.client;
+    } else {
+      if(SYNC) setTimeout(()=>toast('连不上共享服务，现在的改动只存在本机'),600);
+      for(const [k,v] of Object.entries(PRESETS)) if(!clients.some(c=>c.preset===k||c.id===k)) clients.push({id:k,name:v.name,preset:k});
+    }
+    if(!clients.length) clients=Object.entries(PRESETS).map(([k,v])=>({id:k,name:v.name,preset:k}));
     curId = clients.some(c=>c.id===q) ? q : clients.some(c=>c.id===last) ? last : clients[0].id;
     await loadClient(curId);
-    const qp=new URLSearchParams(location.search); if(['ig','yt','red'].includes(qp.get('platform'))) st.platform=qp.get('platform'); if(['zh','en'].includes(qp.get('lang'))) st.lang=qp.get('lang');
+    const qp=new URLSearchParams(location.search); if(['ig','yt','red'].includes(qp.get('platform'))) st.platform=qp.get('platform'); if(['zh','en'].includes(qp.get('lang'))&&qp.get('lang')!==st.lang){ st.lang=qp.get('lang'); sync.langQ=true; }
   }catch(e){ console.warn(e); }
+  setSync(isLocal(curId)?'local':sync.on?'ok':'off');
   applyTheme(); syncClientUI(); mountStage(); updateDock(); setDW(st.drawer&&!SOLO?PW:0,false); renderPanel(); doSave();
 })();
 </script>

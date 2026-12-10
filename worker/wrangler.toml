@@ -1,0 +1,17 @@
+name = "ig-cover-sync"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+OWNER = "AXJL4877"
+REPO = "ig-cover-data"
+BRANCH = "main"
+
+# 每个 IP 每分钟最多 120 次写入，防刷
+[[ratelimits]]
+name = "RL"
+namespace_id = "4877"
+simple = { limit = 120, period = 60 }
+
+# GH_TOKEN 是 secret：npx wrangler secret put GH_TOKEN（只授权 ig-cover-data 的 Contents 读写）
