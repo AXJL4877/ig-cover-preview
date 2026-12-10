@@ -31,6 +31,24 @@ html.live .handle svg{transition:none}
 .topbar button:hover{color:#e8eaed}
 .topbar button.on{background:#3a3f46;color:#fff}
 .topbar .pi{width:16px;height:16px;display:block;flex:none}
+.topbar .cl{color:#fff;padding:6px 12px 6px 6px}
+.cav{width:20px;height:20px;border-radius:50%;background:#4a5df9;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;overflow:hidden;flex:none}
+.cav img{width:100%;height:100%;object-fit:cover}
+.cmenu{position:fixed;z-index:60;width:280px;background:rgba(32,34,38,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:6px;box-shadow:0 16px 44px rgba(0,0,0,.5);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top left;pointer-events:none;transition:opacity .16s ease,transform .16s ease}
+.cmenu.on{opacity:1;transform:none;pointer-events:auto}
+.cmenu .hd{font-size:11px;color:#9aa0a6;padding:6px 8px 4px;letter-spacing:.04em}
+.cmenu .it{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:9px;cursor:pointer;font-size:13px;color:#e8eaed}
+.cmenu .it:hover{background:#2c3035}
+.cmenu .it.cur{background:rgba(74,93,249,.16)}
+.cmenu .it .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmenu .tag{font-size:10px;color:#9aa0a6;border:1px solid #3a3f46;border-radius:4px;padding:0 4px;flex:none}
+.cmenu .ops{display:none;gap:1px;flex:none}
+.cmenu .it:hover .ops{display:flex}
+.cmenu .ops button{background:none;border:0;color:#9aa0a6;padding:3px 5px;border-radius:5px;cursor:pointer;font-size:12px;line-height:1}
+.cmenu .ops button:hover{background:#3a3f46;color:#fff}
+.cmenu .ops button.dz:hover{color:#ff8b8e}
+.cmenu hr{border:0;border-top:1px solid #2c3035;margin:6px 4px}
+.cmenu .act{color:#c9cdd3}
 .soon{margin:auto;text-align:center;color:var(--ui-sub);max-width:420px}
 .soon .ic{width:64px;height:64px;margin:0 auto 16px}
 .soon .ic svg{width:64px;height:64px}
@@ -158,9 +176,9 @@ details.sec>.bd{padding:0 0 10px;animation:secin .25s ease}
 .pcv .pill .me img{width:100%;height:100%;object-fit:cover}
 .pcv .main{padding-top:30px;font-size:14px;line-height:18px}
 .pcv header{margin:0 auto;position:relative;padding-bottom:2px}
-.pcv .top{display:flex;align-items:flex-start}
-.pcv .avatar{position:relative;width:150px;height:150px;flex:none;margin-top:47px;margin-right:28px}
-.pcv .info{flex:1;min-width:0;margin-top:17px}
+.pcv .top{display:flex;align-items:center}
+.pcv .avatar{position:relative;width:150px;height:150px;flex:none;margin-right:28px}
+.pcv .info{flex:1;min-width:0;padding:17px 0 4px}
 .pcv .uname{display:flex;align-items:center;height:30px}
 .pcv .uname .u{font-size:24px;line-height:30px;font-weight:700}
 .pcv .uname .vf{margin-left:8px}
@@ -173,12 +191,17 @@ details.sec>.bd{padding:0 0 10px;animation:secin .25s ease}
 .pcv .cat+.bio{margin-top:4px}
 .pcv .link{margin-top:8px;display:flex;align-items:flex-start;gap:4px;font-weight:600}
 .pcv .link svg{margin-top:0}
-.pcv .btns{display:flex;gap:8px;margin-top:28px}
+.pcv .btns{display:flex;gap:8px;margin-top:24px}
 .pcv .btns .b{height:44px;border-radius:12px;background:rgb(var(--btn));display:flex;align-items:center;justify-content:center;padding:0 16px;font-weight:600;flex:1 1 32px;gap:4px;white-space:nowrap}
 .pcv .btns .b:first-child{flex-basis:60px}
 .pcv .btns .b.blue{background:rgb(74,93,249);color:#fff}
 .pcv .btns .b.sq{flex:none;width:44px;padding:0}
-.pcv .hls{display:flex;gap:10px;margin-top:46.5px;padding-left:13.7px}
+.pcv .hlwrap{position:relative;margin-top:46.5px}
+.pcv .hls{display:flex;gap:10px;padding-left:13.7px;overflow:hidden;scroll-behavior:smooth}
+.pcv .hl{flex:none}
+.pcv .hlnav{position:absolute;top:31.5px;width:24px;height:24px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.92);color:#262626;box-shadow:0 0 5px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.pcv .hlnav.next{right:8px}.pcv .hlnav.prev{left:6px}
+.pcv .hlnav[hidden]{display:none}
 .pcv .hl{width:87px}
 .pcv .hl .r{position:relative;width:87px;height:87px}
 .pcv .hl .lb{margin:7.5px 1px 0;font-size:12px;line-height:16px;font-weight:600;text-align:center}
@@ -215,7 +238,9 @@ details.sec>.bd{padding:0 0 10px;animation:secin .25s ease}
 .mv .btns .b{flex:1;height:32px;border-radius:8px;background:rgb(var(--btn));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;gap:6.3px;white-space:nowrap}
 .mv .btns .b.blue{background:rgb(74,93,249);color:#fff}
 .mv .btns .b.sq{flex:none;width:32px}
-.mv .hls{display:flex;gap:18px;padding-left:14px;margin-top:18.67px}
+.mv .hls{display:flex;gap:18px;padding:0 14px;margin-top:18.67px;overflow-x:auto;scrollbar-width:none}
+.mv .hls::-webkit-scrollbar{display:none}
+.mv .hl{flex:none}
 .mv .hl{width:64px;position:relative}
 .mv .hl .r{position:relative;width:64px;height:64px}
 .mv .hl .lb{position:relative;left:-6px;width:76px;margin-top:2.17px;font-size:12px;line-height:16px;text-align:center}
@@ -265,6 +290,7 @@ body.sorting,body.sorting *{cursor:grabbing!important;user-select:none!important
   </main>
 </div>
 <div class="topbar" id="topbar">
+  <div class="grp"><button class="cl" id="clBtn" title="甲方列表"><span class="cav" id="clAv"></span><span id="clName"></span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
   <div class="grp" data-g="platform">
     <button data-v="ig"><svg class="pi" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.982c2.937 0 3.285.011 4.445.064a6.087 6.087 0 0 1 2.042.379 3.408 3.408 0 0 1 1.265.823 3.408 3.408 0 0 1 .823 1.265 6.087 6.087 0 0 1 .379 2.042c.053 1.16.064 1.508.064 4.445s-.011 3.285-.064 4.445a6.087 6.087 0 0 1-.379 2.042 3.643 3.643 0 0 1-2.088 2.088 6.087 6.087 0 0 1-2.042.379c-1.16.053-1.508.064-4.445.064s-3.285-.011-4.445-.064a6.087 6.087 0 0 1-2.043-.379 3.408 3.408 0 0 1-1.264-.823 3.408 3.408 0 0 1-.823-1.265 6.087 6.087 0 0 1-.379-2.042c-.053-1.16-.064-1.508-.064-4.445s.011-3.285.064-4.445a6.087 6.087 0 0 1 .379-2.042 3.408 3.408 0 0 1 .823-1.265 3.408 3.408 0 0 1 1.265-.823 6.087 6.087 0 0 1 2.042-.379c1.16-.053 1.508-.064 4.445-.064M12 1c-2.987 0-3.362.013-4.535.066a8.074 8.074 0 0 0-2.67.511 5.392 5.392 0 0 0-1.949 1.27 5.392 5.392 0 0 0-1.269 1.948 8.074 8.074 0 0 0-.51 2.67C1.012 8.638 1 9.013 1 12s.013 3.362.066 4.535a8.074 8.074 0 0 0 .511 2.67 5.392 5.392 0 0 0 1.27 1.949 5.392 5.392 0 0 0 1.948 1.269 8.074 8.074 0 0 0 2.67.51C8.638 22.988 9.013 23 12 23s3.362-.013 4.535-.066a8.074 8.074 0 0 0 2.67-.511 5.625 5.625 0 0 0 3.218-3.218 8.074 8.074 0 0 0 .51-2.67C22.988 15.362 23 14.987 23 12s-.013-3.362-.066-4.535a8.074 8.074 0 0 0-.511-2.67 5.392 5.392 0 0 0-1.27-1.949 5.392 5.392 0 0 0-1.948-1.269 8.074 8.074 0 0 0-2.67-.51C15.362 1.012 14.987 1 12 1Zm0 5.351A5.649 5.649 0 1 0 17.649 12 5.649 5.649 0 0 0 12 6.351Zm0 9.316A3.667 3.667 0 1 1 15.667 12 3.667 3.667 0 0 1 12 15.667Zm5.872-10.859a1.32 1.32 0 1 0 1.32 1.32 1.32 1.32 0 0 0-1.32-1.32Z"/></svg>Instagram</button>
     <button data-v="yt"><svg class="pi" viewBox="0 0 24 24"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0033"/><path d="m10 8.8 5.6 3.2-5.6 3.2Z" fill="#fff"/></svg>YouTube</button>
@@ -274,6 +300,7 @@ body.sorting,body.sorting *{cursor:grabbing!important;user-select:none!important
     <button data-v="both">双端</button><button data-v="pc">桌面端</button><button data-v="m">移动端</button>
   </div>
 </div>
+<div class="cmenu" id="cmenu"></div>
 <div class="handle" id="handle" title="编辑栏：点击开关，或拖动拉出"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 2 5 5-5 5"/></svg></div>
 <div class="dock" id="dock"><button class="ed" data-a="drawer">编辑</button><button class="up" data-a="upload">＋ 上传封面</button><span class="n" id="dockN"></span><button class="clr" data-a="clear" hidden>清空</button></div>
 <div class="dropmask" id="dropmask">松手添加封面</div>
@@ -341,7 +368,7 @@ const PHONES = { '16pro':{n:'iPhone 16 Pro / 17 Pro',w:402,h:874}, '16promax':{n
 const PCS = [[1280,800],[1366,768],[1440,900],[1536,864],[1680,1050],[1920,1080]];
 const DEFAULT = {
   platform:'ig', view:'both', themePref:'auto', seq:null, theme:'light', lang:'zh', pc:'1440x900', phone:'16pro', drawer:false, secs:{cur:true,view:true},
-  statusBar:true, tabBar:false, pill:true, translate:false, placeholders:12, selected:null,
+  statusBar:true, tabBar:false, pill:true, translate:false, filler:true, placeholders:12, selected:null,
   profile:{ username:'your.brand', verified:true, name:'Your Brand', category:'数字创作者',
     bio:'AI 视频创作工作室\n合作请私信 @your.brand\n\n每周更新新作品 👇', link:'yourbrand.com/portfolio', linkMore:0,
     posts:'128', followers:'2.1万', following:'56', relation:'following', story:'unseen', avatar:null },
@@ -351,11 +378,31 @@ const DEFAULT = {
 let st = structuredClone(DEFAULT);
 const urlCache = new Map();
 const blobURL = (b) => { if(!b) return null; if(!urlCache.has(b)) urlCache.set(b, URL.createObjectURL(b)); return urlCache.get(b); };
+const imgURL = (x) => !x ? null : (typeof x==='string' ? x : blobURL(x));
 
 const idb = (()=>{ let p; const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('ig-cover-preview',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}));
   return { get:async k=>{const db=await open();return new Promise((res,rej)=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});},
+           del:async k=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=res;t.onerror=()=>rej(t.error);});},
            set:async (k,v)=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error);});} };})();
-let saveT; const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>idb.set('state',{...st,selected:null}).catch(e=>toast('保存失败：'+e.message)),300);};
+/* ---- clients (甲方): each keeps its own account / covers / order; UI prefs are global ---- */
+const UI_KEYS=['platform','view','themePref','pc','phone','drawer','secs'];
+const CLIENT_KEYS=['lang','statusBar','tabBar','pill','translate','filler','profile','highlights','posts','seq'];
+const PRESETS={ capcut:{name:'CapCut',base:'presets/capcut/'} };
+let clients=[], curId=null;
+const pick=(o,keys)=>{ const r={}; for(const k of keys) if(o[k]!==undefined) r[k]=o[k]; return r; };
+const blankClient=()=>pick(structuredClone(DEFAULT),CLIENT_KEYS);
+async function presetData(key){
+  const base=PRESETS[key].base, j=await (await fetch(base+'preset.json',{cache:'no-cache'})).json();
+  return { lang:j.lang||'en', filler:false, statusBar:true, tabBar:false, pill:true, translate:false, seq:null,
+    profile:{...DEFAULT.profile,...j.profile, avatar: j.profile.avatar?base+j.profile.avatar:null},
+    highlights:j.highlights.map((h,i)=>({id:'h'+i,name:h.name,img:h.img?base+h.img:null})),
+    posts:j.posts.map((q,i)=>({id:key+'_'+i, src:base+q.src, w:q.w, h:q.h, name:q.name, type:q.type, pinned:!!q.pinned, px:50, py:50})) };
+}
+async function clientData(id){ const c=clients.find(x=>x.id===id); let d=await idb.get('client:'+id); if(!d) d = c?.preset ? await presetData(c.preset) : blankClient(); return d; }
+async function loadClient(id){ const d=await clientData(id); Object.assign(st, blankClient(), d, {profile:{...DEFAULT.profile,...(d.profile||{})}, selected:null}); curId=id; }
+const doSave=()=>Promise.all([idb.set('ui',pick(st,UI_KEYS)), idb.set('clients',clients), idb.set('current',curId), curId&&idb.set('client:'+curId,pick(st,CLIENT_KEYS))]).catch(e=>toast('保存失败：'+e.message));
+let saveT; const save=()=>{clearTimeout(saveT);saveT=setTimeout(doSave,300);};
+const flushSave=()=>{clearTimeout(saveT);return doSave();};
 
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const bioHTML = s => esc(s).replace(/(^|[\s(])([@#][\p{L}\p{N}_.]+)/gu,(m,a,b)=>`${a}<span class="lnk">${b.replace(/\.$/,'')}</span>${b.endsWith('.')?'.':''}`);
@@ -383,7 +430,7 @@ function gridKeys(mode){
   const pins=st.posts.filter(p=>p.pinned).slice(0,3).map(p=>'p:'+p.id);       // pinned stay first, like IG
   keys=[...pins,...keys.filter(k=>!pins.includes(k))];
   let maxF=-1,nf=0; for(const k of keys) if(k[0]==='f'){ nf++; maxF=Math.max(maxF,+k.slice(2)); }
-  while(nf<fillCount[mode]){ keys.push('f:'+(++maxF)); nf++; }
+  if(st.filler!==false) while(nf<fillCount[mode]){ keys.push('f:'+(++maxF)); nf++; }
   return keys;
 }
 function gridItems(mode){ const pm=new Map(st.posts.map(p=>[p.id,p])); return gridKeys(mode).map(k=>k[0]==='f'?{f:+k.slice(2)}:{p:pm.get(k.slice(2))}); }
@@ -409,7 +456,7 @@ function fillerURL(i){
 
 /* ================= shared pieces ================= */
 function avatarHTML(size, ring, gap){ // size = outer box
-  const pr=st.profile, src=blobURL(pr.avatar);
+  const pr=st.profile, src=imgURL(pr.avatar);
   const img = src?`<img src="${src}">`:`<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" fill="rgb(219,219,219)"/><circle cx="50" cy="38" r="17" fill="#fff"/><path d="M18 92c4-18 17-28 32-28s28 10 32 28Z" fill="#fff"/></svg>`;
   if(pr.story==='none') { const inner=size-2*(ring+gap); return `<div class="av-img" style="left:${ring+gap}px;top:${ring+gap}px;width:${inner}px;height:${inner}px">${img}</div>`; }
   const ringBg = pr.story==='seen' ? 'background:rgb(var(--sep))' : '';
@@ -417,19 +464,19 @@ function avatarHTML(size, ring, gap){ // size = outer box
   return `<div class="ring ${pr.story==='unseen'?'unseen':''}" style="inset:0;${ringBg}"><div class="gap" style="inset:${ring}px"></div></div><div class="av-img" style="left:${ring+gap}px;top:${ring+gap}px;width:${inner}px;height:${inner}px">${img}</div>`;
 }
 function hlCircle(h, box, ringInset, ringW, imgSize, ringVar){
-  const src=blobURL(h.img)||fillerURL(900+(h.id.charCodeAt(1)||0)); const off=(box-imgSize)/2;
+  const src=imgURL(h.img)||fillerURL(900+(h.id.charCodeAt(1)||0)); const off=(box-imgSize)/2;
   return `<div class="ring" style="inset:${ringInset}px;background:rgb(var(${ringVar}))"><div class="gap" style="inset:${ringW}px"></div></div>
     <div class="av-img" style="left:${off}px;top:${off}px;width:${imgSize}px;height:${imgSize}px">${src?`<img src="${src}">`:''}</div>`;
 }
 function tileHTML(it, mode){
   if(it.f!=null) return `<div class="tile" data-k="f:${it.f}" data-f="${it.f}"><img draggable="false" src="${fillerURL(it.f)}"></div>`;
-  const p=it.p, src=blobURL(p.blob);
+  const p=it.p, src=imgURL(p.blob||p.src);
   let ov='';
   const pc = mode==='pc';
   if(p.pinned) ov = `<div class="ov" style="${pc?'top:8px;right:8.5px':'top:6.6px;right:6.9px'}">${I.pin(pc?20:18)}</div>`;
   else if(p.type==='reel') ov = `<div class="ov" style="${pc?'top:8px;right:8.5px':'top:6.4px;right:8px'}">${I.clip(pc?20:15)}</div>`;
   else if(p.type==='carousel') ov = `<div class="ov" style="${pc?'top:8px;right:8.5px':'top:6.4px;right:7.5px'}">${I.carousel(pc?20:16)}</div>`;
-  return `<div class="tile ${st.selected===p.id?'sel':''}" data-id="${p.id}" data-k="p:${p.id}"><img draggable="false" src="${src}" style="object-position:${p.px??50}% ${p.py??50}%">${ov}<button class="del" data-del="${p.id}" title="删除">×</button></div>`;
+  return `<div class="tile ${st.selected===p.id?'sel':''}" data-id="${p.id}" data-k="p:${p.id}"><img draggable="false" loading="lazy" decoding="async" src="${src}" style="object-position:${p.px??50}% ${p.py??50}%">${ov}<button class="del" data-del="${p.id}" title="删除">×</button></div>`;
 }
 function buttonsHTML(mode){
   const t=L[st.lang], r=st.profile.relation, m=mode==='m';
@@ -446,7 +493,7 @@ function renderPC(vw, vh){
   const pr=st.profile, t=L[st.lang], {gridW,cols,headerW}=pcLayout(vw);
   const tileW=(gridW-cols)/cols;
   const navTop = vh/2-224;
-  const me = blobURL(pr.avatar);
+  const me = imgURL(pr.avatar);
   const side = `<div class="side">
     <div class="ic" style="top:40px">${I.logo(24)}</div>
     ${['home','reels','msg','search','notif'].map((k,i)=>`<div class="ic" style="top:${navTop+i*56}px">${I[k](24)}</div>`).join('')}
@@ -456,7 +503,9 @@ function renderPC(vw, vh){
   const pill = st.pill?`<div class="pill">${I.msg(24)}<div class="t">${t.pill}</div><div class="me">${me?`<img src="${me}">`:''}</div></div>`:'';
   const bio = pr.bio?`<div class="bio">${bioHTML(pr.bio)}</div>`:'';
   const link = pr.link?`<div class="link">${I.link(16)}<span>${esc(pr.link)}${+pr.linkMore?t.more(+pr.linkMore):''}</span></div>`:'';
-  const hls = st.highlights.length?`<div class="hls">${st.highlights.map(h=>`<div class="hl"><div class="r">${hlCircle(h,87,1,3,72,'--hlRing')}</div><div class="lb ell">${esc(h.name)}</div></div>`).join('')}</div>`:'';
+  const chev=d=>`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  const hls = st.highlights.length?`<div class="hlwrap"><div class="hls">${st.highlights.map(h=>`<div class="hl"><div class="r">${hlCircle(h,87,1,3,72,'--hlRing')}</div><div class="lb ell">${esc(h.name)}</div></div>`).join('')}</div>
+    <button class="hlnav prev" hidden>${chev('m15 5-7 7 7 7')}</button><button class="hlnav next" ${st.highlights.length>7?'':'hidden'}>${chev('m9 5 7 7-7 7')}</button></div>`:'';
   const items = gridItems('pc');
   const main = `<div class="main"><header style="width:${headerW}px">
       <div class="top"><div class="avatar"><div style="position:absolute;left:-7.5px;top:-7.5px;width:165px;height:165px">${avatarHTML(165,3.5,4)}</div></div>
@@ -491,7 +540,7 @@ function renderM(W, H){
     ${hls}
     <div class="tabs"><div class="tab on">${I.postsTab(24)}</div><div class="tab">${I.mReelsTab()}</div><div class="tab">${I.reposts(24)}</div><div class="tab">${I.tagged(24)}</div><div class="uline" style="left:${tabW/2-20}px"></div></div>
     <div class="grid">${gridItems('m').map(it=>tileHTML(it,'m')).join('')}</div>`;
-  const me=blobURL(pr.avatar);
+  const me=imgURL(pr.avatar);
   const fixed = `<div class="topfix">
       <div class="nav"><div style="left:31.5px">${I.mBack()}</div>
         <div class="title"><span class="ell">${esc(pr.username)}</span>${pr.verified?I.verified(15.5):''}</div>
@@ -575,7 +624,7 @@ function render(){
 
 /* infinite scroll: load more filler covers near the bottom, like IG */
 function autoLoad(o){
-  const sc=o.sc; if(sc.scrollTop+sc.clientHeight < sc.scrollHeight-900) return;
+  const sc=o.sc; if(st.filler===false || sc.scrollTop+sc.clientHeight < sc.scrollHeight-900) return;
   const grid=sc.querySelector('.grid'); if(!grid) return;
   const cols = o.key==='pc' ? pcLayout(o.vw).cols : 3; const n=cols*4; const fs=[...grid.querySelectorAll('[data-f]')].map(x=>+x.dataset.f); const start=fs.length?Math.max(...fs)+1:0;
   fillCount[o.key]+=n;
@@ -707,13 +756,13 @@ function renderPanel(){
   const p=st.posts.find(x=>x.id===st.selected);
   let cur='';
   if(p){ const r=p.w/p.h, crop=Math.abs(r-.75)>.01, axis=r>.75?'px':'py';
-    cur=sec('cur',`当前封面 · 第 ${gridKeys('m').indexOf('p:'+p.id)+1} 格`,`<div class="cur"><div class="th"><img src="${blobURL(p.blob)}" style="object-position:${p.px??50}% ${p.py??50}%"></div>
+    cur=sec('cur',`当前封面 · 第 ${gridKeys('m').indexOf('p:'+p.id)+1} 格`,`<div class="cur"><div class="th"><img src="${imgURL(p.blob||p.src)}" style="object-position:${p.px??50}% ${p.py??50}%"></div>
       <div class="meta"><div class="nm" title="${esc(p.name)}">${esc(p.name)}</div><div>${p.w}×${p.h} ${crop?`<span class="warn">· 网格${r>.75?'左右':'上下'}会被裁</span>`:'· 3:4 ✓'}</div>
       ${segP('type',[['post','图片'],['reel','Reels'],['carousel','多图']],p)}
       <label class="chk" style="margin:0"><input type="checkbox" data-c="pinned" ${p.pinned?'checked':''}>置顶（最多 3 张，排最前）</label></div></div>
       ${crop?`<div class="row"><label>${r>.75?'水平':'垂直'}裁切</label><input type="range" min="0" max="100" value="${p[axis]??50}" data-c="${axis}" style="flex:1"></div>`:''}
       <div style="display:flex;gap:6px"><button class="btn sm" data-a="replace">替换图片</button><button class="btn sm danger" data-a="delSel">删除</button><button class="btn sm" data-a="unsel" style="margin-left:auto">取消选中</button></div>`); }
-  panel.innerHTML=`<h1>编辑栏</h1><p class="hint">${p?'':'点网格里的封面可单独调整；'}按住封面拖动排序。图片只存在本机浏览器。</p>
+  panel.innerHTML=`<h1>编辑栏 · ${esc(clients.find(c=>c.id===curId)?.name||'')}</h1><p class="hint">${p?'':'点网格里的封面可单独调整；'}按住封面拖动排序。图片只存在本机浏览器。</p>
   ${cur}
   ${sec('view','视图与设备',`
     <div class="row"><label>视图</label>${segP('view',[['both','并排'],['pc','PC'],['m','手机']])}</div>
@@ -722,7 +771,7 @@ function renderPanel(){
     <div class="row"><label>PC 窗口</label><select data-s="pc">${PCS.map(([w,h])=>`<option value="${w}x${h}" ${st.pc===`${w}x${h}`?'selected':''}>${w}×${h}${w<1400?' · 3列':w<1740?' · 4列':' · 5列'}</option>`).join('')}</select></div>
     <div class="row"><label>手机</label><select data-s="phone">${Object.entries(PHONES).map(([k,ph])=>`<option value="${k}" ${st.phone===k?'selected':''}>${ph.n}</option>`).join('')}</select></div>`)}
   ${sec('profile','账号资料',`
-    <div class="avatar-pick"><div class="th" data-a="avatar" title="换头像">${pr.avatar?`<img src="${blobURL(pr.avatar)}">`:''}</div>
+    <div class="avatar-pick"><div class="th" data-a="avatar" title="换头像">${pr.avatar?`<img src="${imgURL(pr.avatar)}">`:''}</div>
       <div style="flex:1"><div class="row" style="margin:0 0 6px"><label>故事圈</label><select data-p="story"><option value="unseen" ${pr.story==='unseen'?'selected':''}>彩色（有新快拍）</option><option value="seen" ${pr.story==='seen'?'selected':''}>灰色（已看）</option><option value="none" ${pr.story==='none'?'selected':''}>无</option></select></div>
       <span style="font-size:11px;color:var(--ui-sub)">点圆圈换头像</span></div></div>
     ${fld('username','用户名')}<label class="chk"><input type="checkbox" data-p="verified" ${pr.verified?'checked':''}>蓝 V 认证</label>
@@ -731,14 +780,15 @@ function renderPanel(){
     ${fld('link','链接')}${fld('linkMore','更多链接数','0 = 不显示')}
     ${fld('posts','帖子数')}${fld('followers','粉丝数','如 2.1万 / 21K')}${fld('following','关注数')}
     <div class="row"><label>访客视角</label><select data-p="relation"><option value="following" ${pr.relation==='following'?'selected':''}>已关注 · 发消息</option><option value="follow" ${pr.relation==='follow'?'selected':''}>关注（蓝）· 发消息</option><option value="self" ${pr.relation==='self'?'selected':''}>自己的主页</option></select></div>`)}
-  ${sec('hl','精选快拍',`${st.highlights.map(h=>`<div class="hl-item" data-hid="${h.id}"><div class="th" data-a="hlImg">${h.img?`<img src="${blobURL(h.img)}">`:'+'}</div><input type="text" data-h="name" value="${esc(h.name)}"><button class="btn sm danger" data-a="hlDel">✕</button></div>`).join('')}
+  ${sec('hl','精选快拍',`${st.highlights.map(h=>`<div class="hl-item" data-hid="${h.id}"><div class="th" data-a="hlImg">${h.img?`<img src="${imgURL(h.img)}">`:'+'}</div><input type="text" data-h="name" value="${esc(h.name)}"><button class="btn sm danger" data-a="hlDel">✕</button></div>`).join('')}
     <button class="btn sm" data-a="hlAdd">+ 添加精选</button>`)}
   ${sec('show','显示',`<div class="chks">
     <label class="chk"><input type="checkbox" data-s="statusBar" ${st.statusBar?'checked':''}>手机状态栏/灵动岛</label>
     <label class="chk"><input type="checkbox" data-s="tabBar" ${st.tabBar?'checked':''}>手机底部导航栏</label>
     <label class="chk"><input type="checkbox" data-s="translate" ${st.translate?'checked':''}>手机"查看翻译"</label>
-    <label class="chk"><input type="checkbox" data-s="pill" ${st.pill?'checked':''}>PC 右下角消息浮窗</label></div>`)}
-  ${sec('data','数据',`<div style="display:flex;gap:6px"><button class="btn sm danger" data-a="clearPosts">清空封面</button><button class="btn sm danger" data-a="resetAll">全部重置</button></div>`)}`;
+    <label class="chk"><input type="checkbox" data-s="pill" ${st.pill?'checked':''}>PC 右下角消息浮窗</label>
+    <label class="chk"><input type="checkbox" data-s="filler" ${st.filler!==false?'checked':''}>自动补位封面（往下滑无限加载）</label></div>`)}
+  ${sec('data','数据',`<div style="display:flex;gap:6px"><button class="btn sm danger" data-a="clearPosts">清空封面</button><button class="btn sm danger" data-a="resetAll">${clients.find(c=>c.id===curId)?.preset?'恢复原始数据':'清空此甲方'}</button></div>`)}`;
   panel.scrollTop=keep;
 }
 const restage=new Set(['view','themePref','pc','phone']);
@@ -769,7 +819,8 @@ panel.addEventListener('click',e=>{
   if(a==='hlDel'){ st.highlights=st.highlights.filter(h=>h.id!==e.target.closest('[data-hid]').dataset.hid); save(); renderPanel(); render(); }
   if(a==='hlAdd'){ st.highlights.push({id:uid(),name:'新精选',img:null}); save(); renderPanel(); render(); }
   if(a==='clearPosts' && confirm('清空所有已上传的封面？')){ st.posts=[]; st.seq=null; st.selected=null; save(); renderPanel(); render(); updateDock(); }
-  if(a==='resetAll' && confirm('重置全部设置和图片？')){ const d=st.drawer; st=structuredClone(DEFAULT); st.drawer=d; applyTheme(); save(); renderPanel(); remount(); updateDock(); }
+  if(a==='resetAll'){ const c=clients.find(x=>x.id===curId); if(!confirm(c?.preset?`把「${c.name}」恢复为原始数据？（你的改动和上传会清掉）`:`清空「${c?.name}」的资料和封面？`)) return;
+    (async()=>{ const d=c?.preset?await presetData(c.preset):blankClient(); Object.assign(st,d,{selected:null}); await flushSave(); renderPanel(); remount(); updateDock(); })(); }
 });
 fileOne.addEventListener('change',async()=>{
   const f=fileOne.files[0]; fileOne.value=''; if(!f||!oneTarget) return;
@@ -786,10 +837,68 @@ document.getElementById('topbar').addEventListener('click',e=>{
   if(g==='view' && st.platform==='ig') setView(); else if(g==='view') syncTopbar(); else remount();
 });
 
+/* ================= client (甲方) list ================= */
+const cmenu=document.getElementById('cmenu'), clBtn=document.getElementById('clBtn');
+const initials=n=>(n||'?').trim().slice(0,1).toUpperCase();
+function syncClientUI(){
+  const c=clients.find(x=>x.id===curId); document.getElementById('clName').textContent=c?.name||'';
+  const av=imgURL(st.profile.avatar); document.getElementById('clAv').innerHTML=av?`<img src="${av}">`:initials(c?.name);
+  const u=new URL(location.href); u.searchParams.set('client',curId); history.replaceState(null,'',u);
+}
+function renderMenu(){
+  cmenu.innerHTML=`<div class="hd">甲方列表 · ${clients.length}</div>`+clients.map(c=>`<div class="it ${c.id===curId?'cur':''}" data-cid="${c.id}">
+      <span class="cav">${initials(c.name)}</span><span class="nm">${esc(c.name)}</span>${c.preset?'<span class="tag">预设</span>':''}
+      <span class="ops"><button data-op="rename" title="重命名">✎</button><button data-op="dup" title="复制一份">⧉</button>${c.preset?'<button data-op="restore" title="恢复原始数据">↺</button>':''}<button class="dz" data-op="del" title="删除">✕</button></span></div>`).join('')+
+    `<hr><div class="it act" data-op="new"><span class="cav" style="background:#3a3f46">＋</span><span class="nm">新建甲方</span></div>
+     <div class="it act" data-op="link"><span class="cav" style="background:#3a3f46">🔗</span><span class="nm">复制当前甲方链接</span></div>`;
+}
+function openMenu(on){ if(on){ renderMenu(); const r=clBtn.getBoundingClientRect(); cmenu.style.left=r.left+'px'; cmenu.style.top=(r.bottom+8)+'px'; } cmenu.classList.toggle('on',on); }
+clBtn.addEventListener('click',e=>{ e.stopPropagation(); openMenu(!cmenu.classList.contains('on')); });
+document.addEventListener('click',e=>{ if(!e.target.closest('#cmenu,#clBtn')) openMenu(false); });
+async function switchClient(id){
+  if(id===curId){ openMenu(false); return; }
+  await flushSave(); panes.classList.add('swap'); openMenu(false);
+  await loadClient(id); await doSave(); syncClientUI();
+  setTimeout(()=>{ mountStage(); renderPanel(); updateDock(); requestAnimationFrame(()=>requestAnimationFrame(()=>panes.classList.remove('swap'))); },180);
+}
+cmenu.addEventListener('click',async e=>{
+  e.stopPropagation();
+  const it=e.target.closest('[data-cid]'), opEl=e.target.closest('[data-op]'), op=opEl?.dataset.op, id=it?.dataset.cid;
+  if(op==='new'){ const name=prompt('新甲方名称'); if(!name?.trim()) return; const nid=uid(); const d=blankClient(); d.profile.username=name.trim().toLowerCase().replace(/\s+/g,'.'); d.profile.name=name.trim();
+    clients.push({id:nid,name:name.trim()}); await idb.set('client:'+nid,d); await switchClient(nid); return; }
+  if(op==='link'){ const u=new URL(location.href); u.searchParams.set('client',curId); try{ await navigator.clipboard.writeText(u.href); toast(clients.find(c=>c.id===curId)?.preset?'已复制链接，甲方打开就是这个预览':'已复制链接（自建甲方的数据只存在本机浏览器）'); }catch{ prompt('复制这个链接',u.href); } return; }
+  if(!id) return;
+  const c=clients.find(x=>x.id===id);
+  if(op==='rename'){ const n=prompt('重命名',c.name); if(!n?.trim()) return; c.name=n.trim(); await doSave(); renderMenu(); syncClientUI(); return; }
+  if(op==='dup'){ await flushSave(); const d=structuredClone(id===curId?pick(st,CLIENT_KEYS):await clientData(id)); const nid=uid(); clients.splice(clients.indexOf(c)+1,0,{id:nid,name:c.name+' 副本'}); await idb.set('client:'+nid,d); await doSave(); renderMenu(); toast('已复制'); return; }
+  if(op==='restore'){ if(!confirm(`把「${c.name}」恢复为原始数据？`)) return; await idb.del('client:'+id); if(id===curId){ await loadClient(id); await doSave(); remount(); renderPanel(); updateDock(); syncClientUI(); } toast('已恢复'); renderMenu(); return; }
+  if(op==='del'){ if(clients.length<2){ toast('至少保留一个甲方'); return; } if(!confirm(`删除甲方「${c.name}」及其全部封面？`)) return;
+    clients=clients.filter(x=>x.id!==id); await idb.del('client:'+id);
+    if(id===curId){ curId=null; await switchClient(clients[0].id); } else { await doSave(); renderMenu(); } return; }
+  switchClient(id);
+});
+
+/* highlight arrows on desktop */
+panes.addEventListener('click',e=>{
+  const b=e.target.closest('.hlnav'); if(!b) return; e.stopPropagation();
+  const w=b.closest('.hlwrap'), h=w.querySelector('.hls'); h.scrollBy({left:(b.classList.contains('next')?1:-1)*(h.clientWidth-97),behavior:'smooth'});
+  setTimeout(()=>{ w.querySelector('.prev').hidden=h.scrollLeft<4; w.querySelector('.next').hidden=h.scrollLeft+h.clientWidth>=h.scrollWidth-4; },420);
+},true);
+
 /* ================= boot ================= */
 (async()=>{
-  try{ const saved=await idb.get('state'); if(saved){ st={...structuredClone(DEFAULT),...saved,profile:{...DEFAULT.profile,...(saved.profile||{})},secs:{...DEFAULT.secs,...(saved.secs||{})},selected:null}; } }catch(e){ console.warn(e); }
-  applyTheme(); mountStage(); updateDock(); setDW(st.drawer&&!SOLO?PW:0,false); renderPanel();
+  try{
+    let ui=await idb.get('ui'); clients=await idb.get('clients')||[];
+    const legacy=!ui ? await idb.get('state') : null;          // older single-account data → becomes a client
+    if(legacy) ui=pick(legacy,UI_KEYS);
+    if(ui) Object.assign(st, ui, {secs:{...DEFAULT.secs,...(ui.secs||{})}});
+    if(legacy && legacy.posts?.length){ clients.unshift({id:'mine',name:'我的账号'}); await idb.set('client:mine',pick(legacy,CLIENT_KEYS)); }
+    for(const [k,v] of Object.entries(PRESETS)) if(!clients.some(c=>c.preset===k||c.id===k)) clients.push({id:k,name:v.name,preset:k});
+    const q=new URLSearchParams(location.search).get('client'), last=await idb.get('current');
+    curId = clients.some(c=>c.id===q) ? q : clients.some(c=>c.id===last) ? last : clients[0].id;
+    await loadClient(curId);
+  }catch(e){ console.warn(e); }
+  applyTheme(); syncClientUI(); mountStage(); updateDock(); setDW(st.drawer&&!SOLO?PW:0,false); renderPanel(); doSave();
 })();
 </script>
 </body>
