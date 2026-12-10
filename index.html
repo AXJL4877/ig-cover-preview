@@ -106,10 +106,14 @@ details.sec>.bd{padding:0 0 10px;animation:secin .25s ease}
 .toolbar select{background:var(--ui-field);border:1px solid var(--ui-line);border-radius:6px;padding:4px 6px}
 .toolbar .sp{flex:1}
 .toolbar .lbl{color:var(--ui-sub);font-size:12px;margin-left:6px}
-.panes{flex:1;min-height:0;display:flex;gap:24px;padding:60px 20px 76px;align-items:flex-start;justify-content:center;overflow:hidden}
-.pane{display:flex;flex-direction:column;align-items:center;min-width:0;height:100%}
-.pane.pc{flex:1}
-.pane .cap{font-size:12px;color:var(--ui-sub);margin-bottom:8px;white-space:nowrap}
+.panes{flex:1;min-height:0;display:flex;gap:0;padding:60px 20px 76px;align-items:center;justify-content:center;overflow:hidden;transition:opacity .2s ease,transform .2s ease}
+.panes.swap{opacity:0;transform:scale(.985)}
+.pane{display:flex;flex-direction:column;align-items:center;flex:none;padding:0 12px;overflow:hidden}
+.pane.off{opacity:0;padding:0;pointer-events:none}
+.pane .cap{font-size:12px;color:var(--ui-sub);margin-bottom:8px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.panes.anim .pane{transition:width .5s cubic-bezier(.22,.8,.2,1),padding .5s cubic-bezier(.22,.8,.2,1),opacity .35s ease}
+.panes.anim .holder{transition:width .5s cubic-bezier(.22,.8,.2,1),height .5s cubic-bezier(.22,.8,.2,1)}
+.panes.anim .scaled{transition:transform .5s cubic-bezier(.22,.8,.2,1)}
 .pane .holder{position:relative;flex:none}
 .pane .scaled{position:absolute;left:0;top:0;transform-origin:0 0}
 .browser{border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #2c3035,0 20px 60px rgba(0,0,0,.45);background:#202124}
@@ -513,8 +517,7 @@ function mountStage(){
     panes.innerHTML=`<div class="soon"><div class="ic">${ic}</div><h3>${PLAT[st.platform]} 主页模拟</h3><p>切换已就绪，具体页面等你提供参考后按 1:1 复刻。<br>${st.posts.length?`已上传的 ${st.posts.length} 张封面会直接沿用。`:''}</p></div>`;
     return;
   }
-  const view = SOLO || (innerWidth<900?'m':st.view);
-  const showPC = view!=='m', showM = view!=='pc';
+  const showPC = !SOLO || SOLO==='pc', showM = !SOLO || SOLO==='m';
   if(showPC){
     const {w,h}=pcSize();
     const pane=document.createElement('div'); pane.className='pane pc';
@@ -531,17 +534,37 @@ function mountStage(){
     mounted.m={key:'m',pane, w:SOLO?ph.w:ph.w+26, h:SOLO?ph.h:ph.h+26, el:pane.querySelector('.ig'), sc:pane.querySelector('.scroller'), fx:pane.querySelector('.fx'), vw:ph.w, vh:ph.h};
   }
   for(const o of Object.values(mounted)){ fillCount[o.key]=Math.max(fillCount[o.key], o.key==='pc'?36:30); o.sc.addEventListener('scroll',()=>autoLoad(o),{passive:true}); }
-  render(); fit();
+  render(); fit(false);
 }
-function fit(){
+function curView(){ return SOLO || (innerWidth<900?'m':st.view); }
+let animT;
+function fit(animate){
   if(!mounted) return;
-  if(SOLO){ for(const o of Object.values(mounted)){ o.s=1; const h=o.pane.querySelector('.holder'); h.style.width=o.w+'px'; h.style.height=o.h+'px'; } return; }
-  const r=panes.getBoundingClientRect(), cs=getComputedStyle(panes); const availH=r.height-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-26; let availW=r.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
-  const parts=[];
-  if(mounted.m){ const m=mounted.m; const s=Math.min(1,availH/m.h); m.s=s; parts.push(m); }
-  if(mounted.pc){ const p=mounted.pc; const used = mounted.m? mounted.m.w*mounted.m.s+16 : 0; const s=Math.min(1,(availW-used)/p.w, availH/p.h); p.s=s; parts.push(p); }
-  for(const o of parts){ const h=o.pane.querySelector('.holder'); h.style.width=o.w*o.s+'px'; h.style.height=o.h*o.s+'px'; o.pane.querySelector('.scaled').style.transform=`scale(${o.s})`; o.pane.querySelector('.sc').textContent=`缩放 ${Math.round(o.s*100)}%`; o.pane.style.flex = o===mounted.pc?'1':'none'; }
+  const all=Object.values(mounted); if(!all.length) return;
+  if(SOLO){ for(const o of all){ o.s=1; const h=o.pane.querySelector('.holder'); h.style.width=o.w+'px'; h.style.height=o.h+'px'; } return; }
+  if(animate){ panes.classList.add('anim'); clearTimeout(animT); animT=setTimeout(()=>panes.classList.remove('anim'),560); }
+  const view=curView(), vis=all.filter(o=>view==='both'||view===o.key);
+  const r=panes.getBoundingClientRect(), cs=getComputedStyle(panes);
+  const availH=r.height-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-26;
+  const availW=r.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-24*vis.length;
+  const m=vis.find(o=>o.key==='m'), pc=vis.find(o=>o.key==='pc');
+  if(m) m.s=Math.min(1,availH/m.h, availW/m.w);
+  if(pc) pc.s=Math.min(1,(availW-(m?m.w*m.s:0))/pc.w, availH/pc.h);
+  for(const o of all){
+    const on=vis.includes(o);
+    o.pane.classList.toggle('off',!on);
+    if(!on){ o.pane.style.width='0px'; continue; }
+    const w=o.w*o.s, h=o.h*o.s;
+    o.pane.style.width=(w+24)+'px';
+    const hd=o.pane.querySelector('.holder'); hd.style.width=w+'px'; hd.style.height=h+'px';
+    o.pane.querySelector('.scaled').style.transform=`scale(${o.s})`;
+    o.pane.querySelector('.sc').textContent=`缩放 ${Math.round(o.s*100)}%`;
+  }
 }
+/* view switch: no rebuild, just animate sizes; platform/theme/device: cross-fade rebuild */
+function setView(){ syncTopbar(); fit(true); }
+let swapT;
+function remount(){ panes.classList.add('swap'); clearTimeout(swapT); swapT=setTimeout(()=>{ mountStage(); requestAnimationFrame(()=>requestAnimationFrame(()=>panes.classList.remove('swap'))); },200); }
 new ResizeObserver(()=>fit()).observe(panes);
 
 function render(){
@@ -563,7 +586,7 @@ function autoLoad(o){
 const mq=matchMedia('(prefers-color-scheme: dark)');
 const qTheme=new URLSearchParams(location.search).get('theme');
 function applyTheme(){ st.theme = qTheme || (st.themePref==='auto' ? (mq.matches?'dark':'light') : st.themePref); }
-mq.addEventListener('change',()=>{ applyTheme(); mountStage(); });
+mq.addEventListener('change',()=>{ applyTheme(); remount(); });
 
 function updateDock(){ const n=st.posts.length; document.getElementById('dockN').textContent = n?`已放 ${n} 张 · 按住封面拖动排序`:''; document.querySelector('.dock .clr').hidden=!n; }
 const filePosts=document.getElementById('filePosts');
@@ -659,7 +682,7 @@ panes.addEventListener('click',e=>{ if(suppressClick) return; const d=e.target.c
   st.selected = st.selected===t.dataset.id ? null : t.dataset.id; render(); renderPanel();
   if(st.selected && !st.drawer) toast('已选中 · 打开左侧编辑栏可调整这张封面');
 });
-let lastNarrow=innerWidth<900; addEventListener('resize',()=>{ const n=innerWidth<900; if(n!==lastNarrow){ lastNarrow=n; mountStage(); } });
+let lastNarrow=innerWidth<900; addEventListener('resize',()=>{ const n=innerWidth<900; if(n!==lastNarrow){ lastNarrow=n; setView(); } });
 
 /* ================= edit drawer (click to toggle, or drag the handle to pull it out progressively) ================= */
 const app=document.querySelector('.app'), handle=document.getElementById('handle'), PW=340; let dw=0;
@@ -730,13 +753,13 @@ panel.addEventListener('input',e=>{
 });
 panel.addEventListener('change',e=>{
   const el=e.target; if(!el.dataset.s) return;
-  st[el.dataset.s]= el.type==='checkbox'?el.checked:el.value; save(); restage.has(el.dataset.s)?mountStage():render();
+  st[el.dataset.s]= el.type==='checkbox'?el.checked:el.value; save(); restage.has(el.dataset.s)?remount():render();
 });
 panel.addEventListener('click',e=>{
   const sg=e.target.closest('.seg[data-seg] button');
   if(sg){ const key=sg.parentElement.dataset.seg, v=sg.dataset.v;
     if(key==='type'){ const p=st.posts.find(x=>x.id===st.selected); p.type=v; save(); render(); renderPanel(); return; }
-    st[key]=v; if(key==='themePref') applyTheme(); save(); renderPanel(); restage.has(key)?mountStage():render(); return; }
+    st[key]=v; if(key==='themePref') applyTheme(); save(); renderPanel(); key==='view'?setView():restage.has(key)?remount():render(); return; }
   const a=e.target.closest('[data-a]')?.dataset.a; if(!a) return;
   if(a==='unsel'){ st.selected=null; render(); renderPanel(); }
   if(a==='delSel'){ st.posts=st.posts.filter(p=>p.id!==st.selected); st.selected=null; save(); render(); renderPanel(); updateDock(); }
@@ -746,7 +769,7 @@ panel.addEventListener('click',e=>{
   if(a==='hlDel'){ st.highlights=st.highlights.filter(h=>h.id!==e.target.closest('[data-hid]').dataset.hid); save(); renderPanel(); render(); }
   if(a==='hlAdd'){ st.highlights.push({id:uid(),name:'新精选',img:null}); save(); renderPanel(); render(); }
   if(a==='clearPosts' && confirm('清空所有已上传的封面？')){ st.posts=[]; st.seq=null; st.selected=null; save(); renderPanel(); render(); updateDock(); }
-  if(a==='resetAll' && confirm('重置全部设置和图片？')){ const d=st.drawer; st=structuredClone(DEFAULT); st.drawer=d; applyTheme(); save(); renderPanel(); mountStage(); updateDock(); }
+  if(a==='resetAll' && confirm('重置全部设置和图片？')){ const d=st.drawer; st=structuredClone(DEFAULT); st.drawer=d; applyTheme(); save(); renderPanel(); remount(); updateDock(); }
 });
 fileOne.addEventListener('change',async()=>{
   const f=fileOne.files[0]; fileOne.value=''; if(!f||!oneTarget) return;
@@ -759,7 +782,8 @@ fileOne.addEventListener('change',async()=>{
 
 document.getElementById('topbar').addEventListener('click',e=>{
   const btn=e.target.closest('button[data-v]'); if(!btn) return; const g=btn.closest('.grp').dataset.g;
-  if(st[g]===btn.dataset.v) return; st[g]=btn.dataset.v; save(); mountStage(); renderPanel();
+  if(st[g]===btn.dataset.v) return; st[g]=btn.dataset.v; save(); renderPanel();
+  if(g==='view' && st.platform==='ig') setView(); else if(g==='view') syncTopbar(); else remount();
 });
 
 /* ================= boot ================= */
