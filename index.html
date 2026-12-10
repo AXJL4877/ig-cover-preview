@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IG 封面预览器 · PC / 手机</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
+<title>封面预览器 · Instagram / YouTube / 小红书</title>
 <style>
 :root{
   --ui-bg:#151719; --ui-panel:#1d2023; --ui-line:#2c3035; --ui-text:#e8eaed; --ui-sub:#9aa0a6; --ui-acc:#4a5df9; --ui-field:#25292e;
@@ -30,6 +32,7 @@ html.live .handle svg{transition:none}
 .topbar button{border:0;background:none;color:#9aa0a6;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
 .topbar button:hover{color:#e8eaed}
 .topbar button.on{background:#3a3f46;color:#fff}
+.topbar button.dis{opacity:.32;pointer-events:none}
 .topbar .pi{width:16px;height:16px;display:block;flex:none}
 .topbar .cl{color:#fff;padding:6px 12px 6px 6px}
 .cav{width:20px;height:20px;border-radius:50%;background:#4a5df9;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;overflow:hidden;flex:none}
@@ -158,6 +161,7 @@ details.sec>.bd{padding:0 0 10px;animation:secin .25s ease}
 .ig .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
 .ig .tile .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgb(var(--tileTxt));font-size:13px;font-weight:600}
 .ig .tile .ov{position:absolute;color:#fff;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.35))}
+.ig .grid{position:relative}
 .ig .tile.sel::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px #4a5df9;pointer-events:none}
 .ig .tile.dropbefore::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#4a5df9;z-index:3}
 .ig .tile.dragging{opacity:.4}
@@ -213,10 +217,10 @@ details.sec>.bd{padding:0 0 10px;animation:secin .25s ease}
 /* ---------- Mobile (iOS app) ---------- */
 .device{position:relative;border-radius:68px;background:#0b0b0c;padding:13px;box-shadow:0 0 0 1.5px #3b3d41,0 0 0 3px #1a1b1d,0 30px 80px rgba(0,0,0,.5)}
 .device .screen{position:relative;border-radius:55px;overflow:hidden}
-.mv .island{position:absolute;top:11px;left:50%;width:125px;height:37px;margin-left:-62.5px;background:#000;border-radius:20px;z-index:30}
-.mv .sbar{position:absolute;left:0;right:0;top:0;height:54px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 32px 0 50px;font-weight:600;font-size:17px;letter-spacing:-.2px}
-.mv .sbar .t{width:54px;text-align:center;margin-top:3px}
-.mv .sbar .r{display:flex;gap:6px;align-items:center;margin-top:3px}
+.phn .island{position:absolute;top:11px;left:50%;width:125px;height:37px;margin-left:-62.5px;background:#000;border-radius:20px;z-index:30}
+.phn .sbar{position:absolute;left:0;right:0;top:0;height:54px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 32px 0 50px;font-weight:600;font-size:17px;letter-spacing:-.2px}
+.phn .sbar .t{width:54px;text-align:center;margin-top:3px}
+.phn .sbar .r{display:flex;gap:6px;align-items:center;margin-top:3px}
 .mv .topfix{position:absolute;left:0;right:0;top:0;height:120px;background:rgb(var(--bg));z-index:10}
 .mv .nav{position:absolute;left:0;right:0;top:54px;height:66px}
 .mv .nav>*{position:absolute;top:50%;transform:translateY(-50%)}
@@ -254,9 +258,170 @@ details.sec>.bd{padding:0 0 10px;animation:secin .25s ease}
 .mv .tbar>div{flex:1;display:flex;justify-content:center}
 .mv .tbar .me{width:26px;height:26px;border-radius:50%;overflow:hidden;background:rgb(var(--btn))}
 .mv .tbar .me img{width:100%;height:100%;object-fit:cover}
-.mv .homeind{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:rgb(var(--t1));z-index:25}
+.phn .homeind{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:rgb(var(--t1));z-index:25}
+
+/* ---------- YouTube (shared) ---------- */
+.ig.ytx.light{--bg:255,255,255;--t1:15,15,15;--t2:96,96,96;--sep:229,229,229;--tile:242,242,242;--link:6,95,212;--chip:rgba(0,0,0,.05);--gline:rgba(0,0,0,.1);--sbB:211,211,211;--sbBtn:248,248,248;--mic:242,242,242;--sinB:rgba(0,0,0,.1)}
+.ig.ytx.dark{--bg:15,15,15;--t1:241,241,241;--t2:170,170,170;--sep:63,63,63;--tile:39,39,39;--link:62,166,255;--chip:rgba(255,255,255,.1);--gline:rgba(255,255,255,.2);--sbB:48,48,48;--sbBtn:34,34,34;--mic:39,39,39;--sinB:rgba(255,255,255,.2)}
+.ytx .tile,.rdx .tile{background:none;overflow:visible}
+.ytx .tile .th,.rdx .tile .th{position:relative;overflow:hidden;background:rgb(var(--tile))}
+.ytx .tile.sel::after,.rdx .tile.sel::after{display:none}
+.ytx .tile.sel .th::after,.rdx .tile.sel .th::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px #4a5df9;border-radius:inherit;z-index:2;pointer-events:none}
+.ytx svg:not([fill]){fill:currentColor}
+.ytx .clamp2,.rdx .clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* ---------- YouTube desktop ---------- */
+.ytv{font-family:Roboto,Arial,sans-serif;font-size:14px;line-height:20px}
+.ytv .mast{position:absolute;left:0;right:0;top:0;height:56px;background:rgb(var(--bg));z-index:6}
+.ytv .mast>*{position:absolute}
+.ytv .ib{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.ytv .ylogo{top:18px;left:72px;width:93px;height:20px;color:rgb(var(--t1))}
+.ytv .sbox{top:8px;height:40px;border:1px solid rgb(var(--sbB));border-right:0;border-radius:40px 0 0 40px;display:flex;align-items:center;padding-left:16px;font-size:16px;color:rgb(136,136,136);background:rgb(var(--bg))}
+.ytv.dark .sbox{background:rgb(18,18,18)}
+.ytv .sbtn{top:8px;width:64px;height:40px;border:1px solid rgb(var(--sbB));border-radius:0 40px 40px 0;background:rgb(var(--sbBtn));display:flex;align-items:center;justify-content:center}
+.ytv .mic{top:8px;background:rgb(var(--mic))}
+.ytv .sin{top:10px;height:36px;right:16px;border:1px solid var(--sinB);border-radius:18px;display:flex;align-items:center;gap:6px;padding:0 15px 0 11px;font-weight:500;color:rgb(var(--link));white-space:nowrap}
+.ytv .guide{position:absolute;left:0;top:56px;bottom:0;width:240px;background:rgb(var(--bg));z-index:5;overflow:hidden;padding-top:12px}
+.ytv .gi{display:flex;align-items:center;height:40px;margin:0 12px;padding:0 12px;border-radius:10px;gap:24px;white-space:nowrap}
+.ytv .gi svg{flex:none}
+.ytv .gsep{height:1px;background:var(--gline);margin:12px 0}
+.ytv .gh{font-size:16px;line-height:22px;font-weight:700;padding:6px 24px 4px}
+.ytv .gpromo{padding:4px 32px 4px}
+.ytv .gpromo .b{margin-top:12px;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 15px 0 11px;border:1px solid var(--sinB);border-radius:20px;color:rgb(var(--link));font-weight:500}
+.ytv .mini{position:absolute;left:0;top:56px;bottom:0;width:72px;background:rgb(var(--bg));z-index:5;padding-top:4px}
+.ytv .mini>div{margin:0 4px;height:74px;display:flex;flex-direction:column;align-items:center;padding-top:16px;gap:6px;font-size:10px;line-height:14px;border-radius:10px}
+.ytv .ymain{position:relative;padding-top:56px}
+.ytv .ybanner{border-radius:12px;background:rgb(var(--tile)) center/cover no-repeat}
+.ytv .yhdr{position:relative;height:216px}
+.ytv .yav{position:absolute;left:0;top:34px;width:160px;height:160px;border-radius:50%;overflow:hidden;background:rgb(var(--tile))}
+.ytv .yav img,.ytm .yav img{width:100%;height:100%;object-fit:cover;display:block}
+.ytv .yinf{position:absolute;left:176px;top:0;right:0}
+.ytv .yinf>*{position:absolute;left:0;white-space:nowrap}
+.ytv .ytitle{top:19px;height:44px;display:flex;align-items:center;gap:9px;font:700 36px/44px "Roboto Condensed","YouTube Sans",Roboto,Arial,sans-serif;letter-spacing:-.4px}
+.ytv .ytitle svg{width:22px;height:22px;flex:none;color:rgb(var(--t2))}
+.ytv .ymeta{top:68px;color:rgb(var(--t2))}
+.ytv .ymeta b{font-weight:500;color:rgb(var(--t1))}
+.ytv .ymeta i{font-style:normal;margin:0 4px}
+.ytv .ydesc{top:100px;color:rgb(var(--t2));max-width:600px;overflow:hidden;text-overflow:ellipsis}
+.ytv .ydesc b,.ytv .ylinks b{font-weight:500;color:rgb(var(--t1))}
+.ytv .ylinks{top:132px;display:flex;align-items:center;gap:4px}
+.ytv .ylinks svg{width:16px;height:16px;color:rgb(var(--link))}
+.ytv .ylinks a{color:rgb(var(--link))}
+.ytv .ysub{top:164px;height:40px;border-radius:20px;padding:0 16px;display:flex;align-items:center;background:rgb(var(--t1));color:rgb(var(--bg));font-weight:500}
+.ytv .ytabs{display:flex;gap:24px;height:48px}
+.ytv .ytab{min-width:48px;position:relative;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:22px;font-weight:500;color:rgb(var(--t2))}
+.ytv .ytab.on{color:rgb(var(--t1))}
+.ytv .ytab.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:rgb(var(--t1))}
+.ytv .ydiv{position:absolute;height:1px;background:var(--gline)}
+.ytv .chips{display:flex;gap:8px;margin-top:16px;padding-left:14px}
+.ytv .chip{height:32px;padding:0 12px;border-radius:8px;display:flex;align-items:center;font-weight:500;background:var(--chip)}
+.ytv .chip.on{background:rgb(var(--t1));color:rgb(var(--bg))}
+.ytv .grid{display:grid;column-gap:4px;row-gap:4px;margin-top:24px;padding-bottom:60px}
+.ytv .tile{min-height:389.9px}
+.ytv .tile .th{border-radius:8px;aspect-ratio:2/3}
+.ytv .ym{position:relative;padding-right:36px}
+.ytv .ym .tt{margin-top:8px;font-size:16px;line-height:22px;font-weight:500}
+.ytv .ym .vv{margin-top:4px;color:rgb(var(--t2))}
+.ytv .ym .kb{position:absolute;right:-4px;top:4px;width:36px;height:36px;display:flex;align-items:center;justify-content:center}
+.ytv .ym .kb svg{width:24px;height:24px}
+/* ---------- YouTube iOS app ---------- */
+.ytm{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif}
+.ytm .ynav{position:absolute;left:0;right:0;top:0;height:104px;background:rgb(var(--bg));z-index:10}
+.ytm .ynav>*{position:absolute}
+.ytm .ynav .tt{left:48px;top:66px;font-size:23px;line-height:32px;font-weight:700;opacity:0;transition:opacity .2s;max-width:250px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ytm.scr .ynav .tt{opacity:1}
+.ytm .scroller{top:104px}
+.ytm .ybanner{margin:2px 16px 0;height:102px;border-radius:12px;background:rgb(var(--tile)) center/cover no-repeat}
+.ytm .yh{position:relative;height:222px}
+.ytm .yh>*{position:absolute}
+.ytm .yav{left:16px;top:12px;width:72px;height:72px;border-radius:50%;overflow:hidden;background:rgb(var(--tile))}
+.ytm .ynm{left:104px;top:13px;right:16px;display:flex;align-items:center;gap:8px;font-size:33px;line-height:40px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
+.ytm .ynm span{overflow:hidden;text-overflow:ellipsis}
+.ytm .ynm svg{width:17px;height:17px;flex:none}
+.ytm .yhd{left:104px;top:58px;right:8px;display:flex;align-items:center;font-size:15px;line-height:20px;letter-spacing:-.24px;white-space:nowrap}
+.ytm .yhd b{font-weight:600;margin-right:12px}
+.ytm .yhd span{display:flex;align-items:center;gap:2px;margin-right:12px}
+.ytm .yhd svg{width:15px;height:15px}
+.ytm .ydesc{left:16px;right:16px;top:96px;font-size:15px;line-height:17.7px;letter-spacing:-.24px;color:rgb(var(--t2))}
+.ytm .ydesc b{color:rgb(var(--t1));font-weight:600}
+.ytm .ylink{left:16px;right:16px;top:143px;display:flex;align-items:center;gap:5px;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.24px;white-space:nowrap}
+.ytm .ylink svg{width:17px;height:17px}
+.ytm .ysub{left:16px;right:16px;top:174.7px;height:40px;border-radius:20px;background:rgb(var(--t1));color:rgb(var(--bg));display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600}
+.ytm .ytabs{position:sticky;top:0;z-index:5;display:flex;height:48px;background:rgb(var(--bg));border-bottom:1px solid rgb(var(--sep))}
+.ytm .ytab{min-width:71.7px;padding:0 12.9px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:500;color:rgb(var(--t2));position:relative;white-space:nowrap}
+.ytm .ytab.on{color:rgb(var(--t1))}
+.ytm .ytab.on i{position:absolute;bottom:-1px;height:3px;border-radius:2px;background:rgb(var(--t1))}
+.ytm .chips{display:flex;gap:8px;padding:0 16px;margin-top:16.7px}
+.ytm .chip{height:32px;padding:0 10.3px;border-radius:8px;display:flex;align-items:center;font-size:16px;font-weight:600;background:var(--chip)}
+.ytm .chip.on{background:rgb(var(--t1));color:rgb(var(--bg))}
+.ytm .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:8px;padding-bottom:110px}
+.ytm .tile .th{aspect-ratio:3/5}
+.ytm .tile .vw{position:absolute;left:8.5px;bottom:7px;color:#fff;font-size:15px;line-height:18px;font-weight:500;text-shadow:0 0 3px rgba(0,0,0,.45);z-index:1;white-space:nowrap}
+.ytm .tile .km{position:absolute;right:8px;top:14px;color:#fff;z-index:1;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.4))}
+.ytm .gbar{position:absolute;left:21px;right:21px;bottom:32.7px;height:53.7px;border-radius:27px;background:rgba(250,250,250,.66);backdrop-filter:blur(16px) saturate(1.7);-webkit-backdrop-filter:blur(16px) saturate(1.7);box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.14),inset 0 1px 1px rgba(255,255,255,.8);display:flex;z-index:12}
+.ytm.dark .gbar{background:rgba(48,48,48,.62);box-shadow:0 0 0 .5px rgba(255,255,255,.1),0 8px 24px rgba(0,0,0,.4)}
+.ytm .gbar>div{flex:1;display:flex;align-items:center;justify-content:center;position:relative}
+.ytm .gbar>div.on::before{content:"";position:absolute;inset:4px 3px;border-radius:23px;background:rgba(0,0,0,.06)}
+.ytm.dark .gbar>div.on::before{background:rgba(255,255,255,.1)}
+.ytm .gbar svg{position:relative;width:26px;height:26px}
+.ytm .gbar .me{width:26px;height:26px;border-radius:50%;overflow:hidden;background:rgb(var(--tile));position:relative}
+.ytm .gbar .me img{width:100%;height:100%;object-fit:cover}
+/* ---------- 小红书 desktop ---------- */
+.ig.rdx.light{--bg:255,255,255;--t1:51,51,51;--tile:242,242,242;--sbg:rgba(0,0,0,.03);--tabOn:rgba(0,0,0,.03)}
+.ig.rdx.dark{--bg:10,10,10;--t1:255,255,255;--tile:30,30,30;--sbg:rgba(255,255,255,.08);--tabOn:rgba(255,255,255,.08)}
+.rdv{font-family:system-ui,-apple-system,"PingFang SC","Segoe UI",Roboto,"Noto Sans",sans-serif;font-size:14px}
+.rdv svg:not([fill]){fill:currentColor}
+.rdv .rtop{position:absolute;left:0;right:0;top:0;height:72px;background:rgb(var(--bg));z-index:6}
+.rdv .rtop>*{position:absolute}
+.rdv .rlogo{top:20px;height:32px;display:flex;align-items:center;gap:6px}
+.rdv .rlogo img{height:32px;display:block}
+.rdv .rlogo span{font-size:27px;font-weight:700;letter-spacing:-.5px}
+.rdv .rsearch{top:16px;height:40px;border-radius:999px;background:var(--sbg);display:flex;align-items:center;padding:0 16px;font-size:16px;color:rgba(var(--t1),.3)}
+.rdv .rsearch svg{position:absolute;right:12px;top:8px;width:24px;height:24px;color:rgba(var(--t1),.8)}
+.rdv .rright{top:26px;display:flex;gap:32px;font-size:16px;line-height:20px;color:rgba(var(--t1),.8)}
+.rdv .rside{position:absolute;top:72px;bottom:0;background:rgb(var(--bg));z-index:5;padding-top:16px}
+.rdv .rside .it{display:flex;align-items:center;height:48px;margin-bottom:8px;padding-left:16px;gap:12px;border-radius:999px;font-size:16px;font-weight:600;color:rgb(var(--t1))}
+.rdv .rside .it svg{width:24px;height:24px;flex:none}
+.rdv .rside .it .me{width:24px;height:24px;border-radius:50%;overflow:hidden;background:rgb(var(--tile));flex:none}
+.rdv .rside .it .me img{width:100%;height:100%;object-fit:cover;display:block}
+.rdv .rside .bt{position:absolute;left:0;right:0;bottom:69px}
+.rdv .rmain{position:relative;padding-top:72px}
+.rdv .rh{position:relative;display:flex}
+.rdv .rav{flex:none;display:flex;justify-content:center}
+.rdv .rav div{border-radius:50%;overflow:hidden;background:rgb(var(--tile));box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.rdv .rav img{width:100%;height:100%;object-fit:cover;display:block}
+.rdv .rinf{flex:1;min-width:0;margin-left:32px;position:relative}
+.rdv .rname{font-size:24px;line-height:28.8px;font-weight:600;padding-right:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rdv .rids{margin-top:8px;font-size:12px;line-height:14.4px;color:rgba(var(--t1),.6)}
+.rdv .rids span+span{margin-left:12px}
+.rdv .rdesc{margin-top:16px;line-height:19.6px;white-space:pre-wrap;word-wrap:break-word}
+.rdv .rint{margin-top:20px;display:flex;gap:16px;line-height:16.8px}
+.rdv .rint b{font-weight:500}
+.rdv .rint span{margin-left:4px;color:rgba(var(--t1),.6)}
+.rdv .rbtns{position:absolute;right:0;top:0;display:flex;gap:8px}
+.rdv .rfollow{min-width:80px;height:40px;padding:0 16px;border-radius:999px;background:#ff2e4d;color:#fff;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.rdv .rmore{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:rgba(var(--t1),.8)}
+.rdv .rtabs{display:flex;justify-content:center;margin-top:16px;height:40px}
+.rdv .rtab{display:flex;align-items:center;gap:0;padding:0 16px;border-radius:20px;font-size:16px;color:rgba(var(--t1),.8)}
+.rdv .rtab.on{background:var(--tabOn);font-weight:600;color:rgb(var(--t1))}
+.rdv .rtab svg{width:24px;height:24px}
+.rdv .grid{margin-top:17px;padding-bottom:60px}
+.rdv .grid .tile{position:absolute;left:0;top:0}
+.rdv .grid.ready .tile{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.rdv .grid.ready .tile.drag-src{transition:none}
+.rdv .tile .th{border-radius:16px}
+.rdv .tile .pl{position:absolute;right:12px;top:12px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;z-index:1}
+.rdv .tile .pl svg{width:12px;height:12px}
+.rdv .tile .ft{padding:12px 12px 0}
+.rdv .tile .tt{line-height:19.6px;font-weight:500}
+.rdv .tile .au{display:flex;align-items:center;height:20px;margin-top:8px;font-size:12px;color:rgba(var(--t1),.8)}
+.rdv .tile .au .ai{width:20px;height:20px;border-radius:50%;overflow:hidden;flex:none;background:rgb(var(--tile))}
+.rdv .tile .au .ai img{position:static;width:100%;height:100%;object-fit:cover;display:block}
+.rdv .tile .au .an{margin-left:6px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rdv .tile .au .lk{display:flex;align-items:center;gap:4px;margin-left:8px}
+.rdv .tile .au .lk svg{width:16px;height:16px}
 .solo .panel,.solo .toolbar,.solo .cap,.solo .browser .chrome{display:none}
 .solo .panes{padding:0;gap:0;justify-content:flex-start}
+.solo .pane{padding:0}
 .solo .device{padding:0;border-radius:0;box-shadow:none;background:none}.solo .device .screen{border-radius:0}
 .solo .browser{border-radius:0;box-shadow:none}
 .dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(32,34,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:6px 6px 6px 6px;z-index:50;box-shadow:0 8px 30px rgba(0,0,0,.35)}
@@ -299,7 +464,9 @@ body.sorting,body.sorting *{cursor:grabbing!important;user-select:none!important
   <div class="grp" data-g="view">
     <button data-v="both">双端</button><button data-v="pc">桌面端</button><button data-v="m">移动端</button>
   </div>
+  <div class="grp" data-g="lang"><button data-v="zh">中文</button><button data-v="en">EN</button></div>
 </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="x-home" viewBox="0 0 24 24"><path fill="currentColor" d="M20.768 7.934a4 4 0 0 0-1.825-2.153l-5-2.778-.055-.03a4 4 0 0 0-3.83.03l-5 2.778A4 4 0 0 0 3 9.278v7.646q0 .1.005.2A4 4 0 0 0 7 20.924h10q.1 0 .2-.005a4 4 0 0 0 3.8-3.995V9.243a4 4 0 0 0-.232-1.309m-9.776-3.452a2 2 0 0 1 2.016 0l5.2 3.033a2 2 0 0 1 .992 1.728v7.881a2 2 0 0 1-2 2H6.8a2 2 0 0 1-2-2V9.243a2 2 0 0 1 .992-1.728z"></path><path fill="currentColor" fill-rule="evenodd" d="M9.72 14.883h-.001l-.002-.003-.003-.003-.004-.006-.007-.008-.001-.002.001.002z" clip-rule="evenodd"></path><path fill="currentColor" d="m9.703 14.863-.001-.002zl.047.045a1.7 1.7 0 0 0 .33.222c.33.176.934.394 1.92.394s1.59-.218 1.92-.394a1.7 1.7 0 0 0 .377-.268.9.9 0 0 1 1.423 1.102l-.035.044-.056.065q-.067.076-.183.18a3.5 3.5 0 0 1-.679.465c-.606.324-1.503.606-2.767.606s-2.16-.282-2.767-.606c-.301-.16-.523-.327-.679-.465a2.5 2.5 0 0 1-.24-.245l-.034-.044a.9.9 0 0 1 1.423-1.101m.016.02-.002-.003-.003-.003-.004-.006-.007-.008z"></path></symbol><symbol id="x-red" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.2a8.2 8.2 0 1 1 0-16.4 8.2 8.2 0 0 1 0 16.4m0 1.8c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10"></path><path fill="currentColor" d="M15.26 12.432a.5.5 0 0 0 0-.864L10.752 8.94a.5.5 0 0 0-.752.432v5.259a.5.5 0 0 0 .752.432z"></path></symbol><symbol id="x-live" viewBox="0 0 24 24"><g ><path d="M10.166 3.5h-.133c-1.734 0-3.128 0-4.223.147-1.134.153-2.082.478-2.833 1.23-.752.751-1.077 1.699-1.23 2.833C1.6 8.805 1.6 10.198 1.6 11.933v.133c0 1.735 0 3.128.147 4.223.153 1.134.478 2.082 1.23 2.834.751.751 1.699 1.077 2.833 1.23 1.095.146 2.489.146 4.224.146h.132c1.735 0 3.128 0 4.223-.147 1.135-.152 2.082-.478 2.834-1.23.672-.671 1.005-1.503 1.177-2.49q.46.245.86.395c.607.223 1.3.33 1.964-.049.727-.413.973-1.147 1.076-1.842.1-.674.1-1.562.1-2.612v-1.049c0-1.05 0-1.938-.1-2.611-.103-.696-.35-1.43-1.076-1.843-.664-.378-1.357-.272-1.964-.048a7 7 0 0 0-.86.394c-.172-.987-.505-1.819-1.177-2.49-.752-.752-1.7-1.077-2.834-1.23-1.095-.147-2.488-.147-4.223-.147M4.249 6.15c.362-.362.866-.593 1.801-.719.961-.13 2.233-.131 4.05-.131s3.088.002 4.05.131c.934.126 1.439.357 1.8.718.47.47.714 1.174.802 2.729l.083 1.477 1.274-.753c.821-.486 1.366-.79 1.774-.94.194-.072.31-.09.373-.091.049-.001.065.007.08.015.012.008.03.018.06.075.038.075.086.214.124.467.078.525.08 1.278.08 2.42v.903c0 1.142-.002 1.895-.08 2.42-.038.254-.085.393-.124.467-.03.057-.048.068-.061.075-.014.008-.03.016-.079.015a1.2 1.2 0 0 1-.373-.09c-.408-.15-.953-.454-1.774-.94l-1.274-.754-.083 1.477c-.088 1.555-.333 2.26-.802 2.729-.361.361-.866.592-1.8.718-.962.13-2.234.131-4.05.131-1.817 0-3.089-.002-4.05-.13-.935-.127-1.44-.358-1.8-.72-.362-.36-.593-.865-.719-1.8-.129-.96-.13-2.233-.13-4.05s.001-3.088.13-4.049c.126-.935.357-1.44.718-1.8M11.7 9.123c.636.37 1.177.685 1.574.98.404.298.809.679.974 1.237.127.43.127.888 0 1.318-.165.557-.57.938-.974 1.237-.397.294-.938.609-1.574.98l-.089.05c-.643.376-1.19.694-1.645.896-.463.206-.999.371-1.569.236a2.32 2.32 0 0 1-1.148-.66c-.404-.425-.53-.97-.586-1.474-.054-.496-.054-1.128-.054-1.873v-.103c0-.744 0-1.377.054-1.872.056-.504.182-1.05.586-1.474.31-.327.71-.557 1.148-.66.57-.136 1.106.03 1.569.235.455.202 1.002.52 1.645.895zm-2.464.698c-.305-.135-.41-.13-.423-.13a.53.53 0 0 0-.26.15c-.008.011-.064.1-.1.43-.043.385-.044.918-.044 1.728s.001 1.342.044 1.727c.036.33.092.419.1.43.07.074.16.126.26.15.014.001.118.005.423-.13.353-.157.814-.424 1.514-.832.692-.403 1.146-.668 1.454-.896.287-.212.319-.302.318-.302v.001a.53.53 0 0 0 0-.297c.004.015-.009-.072-.318-.3-.308-.228-.762-.494-1.454-.897-.7-.408-1.16-.675-1.514-.832"></path></g></symbol><symbol id="x-creator" viewBox="0 0 24 24"><path fill="currentColor" d="M16 4.8A4.2 4.2 0 0 1 20.2 9v6a4.2 4.2 0 0 1-4.2 4.2H8A4.2 4.2 0 0 1 3.8 15V9A4.2 4.2 0 0 1 8 4.8zM8 3a6 6 0 0 0-6 6v6a6 6 0 0 0 6 6h8a6 6 0 0 0 6-6V9a6 6 0 0 0-6-6z"></path><path fill="currentColor" d="M11.1 15a.9.9 0 1 0 1.8 0v-2.1H15a.9.9 0 1 0 0-1.8h-2.1V9a.9.9 0 1 0-1.8 0v2.1H9a.9.9 0 0 0 0 1.8h2.1z"></path></symbol><symbol id="x-notification" viewBox="0 0 24 24"><path fill="currentcolor" d="M20.16 13.9v-2.7c0-3.18-1.99-6.07-4.98-7.3C14.58 2.75 13.35 2 12 2s-2.58.75-3.18 1.9c-3 1.23-4.98 4.12-4.98 7.3v2.69C2.77 14.26 2 15.26 2 16.42c0 1.48 1.24 2.68 2.76 2.68H8.5c.28 1.64 1.73 2.9 3.5 2.9s3.22-1.26 3.5-2.9h3.74c1.52 0 2.76-1.2 2.76-2.68 0-1.16-.77-2.15-1.84-2.52M12 20.2c-.74 0-1.36-.46-1.6-1.1h3.19c-.23.64-.85 1.1-1.59 1.1m7.24-2.9H4.76c-.5 0-.9-.39-.9-.88 0-.48.41-.88.91-.88.51 0 .93-.4.93-.9V11.2c0-2.56 1.67-4.88 4.14-5.76.26-.09.46-.29.56-.54.24-.66.89-1.1 1.61-1.1s1.37.44 1.61 1.1c.09.25.3.45.56.54 2.48.88 4.14 3.19 4.14 5.76v3.44c0 .5.42.9.94.9.5 0 .9.39.9.88a.91.91 0 0 1-.92.88"></path></symbol><symbol id="x-im_chat_tab" viewBox="0 0 24 24"><path fill="currentColor" d="M9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2m-4-8.2c-4.612 0-8.2 3.29-8.2 7.183 0 1.797.572 3.297 2.116 5.286a16.7 16.7 0 0 0 2.608 2.687c.698.567 1.282.929 1.663 1.105a9.974 9.974 0 0 0 .105-.715l.03-.304a.9.9 0 0 1 .968-.902q.353.027.71.027c4.612 0 8.2-3.29 8.2-7.184S16.612 3.8 12 3.8M2 10.983C2 5.894 6.608 2 12 2s10 3.894 10 8.983c0 5.08-4.592 8.97-9.973 8.984l-.023.147-.038.219c-.025.15-.05.304-.076.425-.037.176-.104.464-.28.715-.23.327-.574.504-.957.525-.306.017-.607-.068-.852-.153-.644-.223-1.509-.758-2.413-1.492a18.5 18.5 0 0 1-2.894-2.98C2.784 15.168 2 13.29 2 10.982"></path></symbol><symbol id="x-me" viewBox="0 0 25 24"><path fill="currentColor" d="M15.95 7.5a3.7 3.7 0 1 1-7.4 0 3.7 3.7 0 0 1 7.4 0m1.8 0a5.5 5.5 0 1 0-11 0 5.5 5.5 0 0 0 11 0M2.25 21.005c0-3.4 2.756-6.155 6.155-6.155h7.69c3.4 0 6.155 2.755 6.155 6.155v.093a.9.9 0 0 1-1.8 0v-.093a4.355 4.355 0 0 0-4.355-4.355h-7.69a4.355 4.355 0 0 0-4.355 4.355v.093a.9.9 0 1 1-1.8 0v-.093"/></symbol><symbol id="x-menu" viewBox="0 0 20 20"><path d="M3.25 4.167h13.5a.75.75 0 0 1 0 1.5H3.25a.75.75 0 0 1 0-1.5M3.25 9.25h13.5a.75.75 0 0 1 0 1.5H3.25a.75.75 0 0 1 0-1.5M16.75 14.333H3.25a.75.75 0 0 0 0 1.5h13.5a.75.75 0 0 0 0-1.5"></path></symbol><symbol id="x-search" viewBox="0 0 24 24"><path d="M11.5 3a8.5 8.5 0 0 1 6.613 13.84l3.023 3.024a.9.9 0 1 1-1.272 1.272l-3.024-3.023A8.5 8.5 0 1 1 11.5 3m0 15.2a6.7 6.7 0 1 0 0-13.4 6.7 6.7 0 0 0 0 13.4"></path></symbol><symbol id="x-like" viewBox="0 0 16 16"><path fill="currentColor" fill-opacity=".8" d="M3.256 3.913a3.083 3.083 0 0 0-.003 4.397L8 12.998l4.743-4.684a3.085 3.085 0 0 0 .001-4.4c-.6-.593-1.4-.914-2.233-.914a3.17 3.17 0 0 0-1.91.635L8 4.087l-.601-.452A3.17 3.17 0 0 0 5.489 3c-.834 0-1.634.321-2.233.913m10.19 5.111-4.748 4.69a.996.996 0 0 1-1.397 0L2.549 9.02a4.083 4.083 0 0 1 .004-5.82A4.17 4.17 0 0 1 5.488 2c.907 0 1.787.29 2.512.835A4.17 4.17 0 0 1 10.51 2c1.093 0 2.146.422 2.936 1.202a4.085 4.085 0 0 1 0 5.822"></path></symbol><symbol id="x-lock" viewBox="0 0 20 20"><path fill="currentColor" fill-opacity=".4" d="M11.25 10.833c0 .41-.196.772-.5 1v1.084a.75.75 0 0 1-1.5 0v-1.083a1.25 1.25 0 1 1 2-1"/><path fill="currentColor" fill-opacity=".4" d="M10 1.667A4.083 4.083 0 0 0 5.918 5.75v.168a3.335 3.335 0 0 0-2.583 3.249v5A3.333 3.333 0 0 0 6.667 17.5h6.667a3.333 3.333 0 0 0 3.333-3.333v-5a3.335 3.335 0 0 0-2.583-3.249V5.75a4.083 4.083 0 0 0-4.083-4.083m2.584 4.166H7.417V5.75a2.583 2.583 0 0 1 5.167 0zm-7.75 3.334c0-1.013.82-1.834 1.833-1.834h6.667c1.013 0 1.833.821 1.833 1.834v5c0 1.012-.82 1.833-1.833 1.833H6.667a1.833 1.833 0 0 1-1.833-1.833z"/></symbol><symbol id="x-more" viewBox="0 0 20 20"><path d="M5 10a1.25 1.25 0 1 1-2.5 0A1.25 1.25 0 0 1 5 10M11.25 10a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0M16.25 11.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5"/></symbol><symbol id="x-play-s" viewBox="0 0 12 12"><path fill="#fff" d="m4.401 2.13 5.14 3.06a.947.947 0 0 1 0 1.621L4.401 9.87a.924.924 0 0 1-1.273-.334A.95.95 0 0 1 3 9.059V2.941C3 2.42 3.416 2 3.93 2c.166 0 .328.045.471.13"></path></symbol></svg>
 <div class="cmenu" id="cmenu"></div>
 <div class="handle" id="handle" title="编辑栏：点击开关，或拖动拉出"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 2 5 5-5 5"/></svg></div>
 <div class="dock" id="dock"><button class="ed" data-a="drawer">编辑</button><button class="up" data-a="upload">＋ 上传封面</button><span class="n" id="dockN"></span><button class="clr" data-a="clear" hidden>清空</button></div>
@@ -374,6 +541,8 @@ const DEFAULT = {
     posts:'128', followers:'2.1万', following:'56', relation:'following', story:'unseen', avatar:null },
   highlights:[{id:'h1',name:'作品集',img:null},{id:'h2',name:'幕后',img:null},{id:'h3',name:'合作',img:null}],
   posts:[],
+  yt:{name:'',handle:'',verified:true,subs:'',videos:'',desc:'',link:'',linkMore:'',banner:null,avatar:null},
+  red:{name:'',redId:'',ip:'',desc:'',follows:'',fans:'',likes:'',avatar:null},
 };
 let st = structuredClone(DEFAULT);
 const urlCache = new Map();
@@ -386,7 +555,7 @@ const idb = (()=>{ let p; const open=()=>p||(p=new Promise((res,rej)=>{const r=i
            set:async (k,v)=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error);});} };})();
 /* ---- clients (甲方): each keeps its own account / covers / order; UI prefs are global ---- */
 const UI_KEYS=['platform','view','themePref','pc','phone','drawer','secs'];
-const CLIENT_KEYS=['lang','statusBar','tabBar','pill','translate','filler','profile','highlights','posts','seq'];
+const CLIENT_KEYS=['lang','statusBar','tabBar','pill','translate','filler','profile','highlights','posts','seq','yt','red'];
 const PRESETS={ capcut:{name:'CapCut',base:'presets/capcut/'} };
 let clients=[], curId=null;
 const pick=(o,keys)=>{ const r={}; for(const k of keys) if(o[k]!==undefined) r[k]=o[k]; return r; };
@@ -396,10 +565,18 @@ async function presetData(key){
   return { lang:j.lang||'en', filler:false, statusBar:true, tabBar:false, pill:true, translate:false, seq:null,
     profile:{...DEFAULT.profile,...j.profile, avatar: j.profile.avatar?base+j.profile.avatar:null},
     highlights:j.highlights.map((h,i)=>({id:'h'+i,name:h.name,img:h.img?base+h.img:null})),
-    posts:j.posts.map((q,i)=>({id:key+'_'+i, src:base+q.src, w:q.w, h:q.h, name:q.name, type:q.type, pinned:!!q.pinned, px:50, py:50})) };
+    posts:j.posts.map((q,i)=>({id:key+'_'+i, src:base+q.src, w:q.w, h:q.h, name:q.name, type:q.type, pinned:!!q.pinned, px:50, py:50})),
+    yt: j.yt ? {...DEFAULT.yt, ...j.yt, banner:j.yt.banner?base+j.yt.banner:null, avatar:j.yt.avatar?base+j.yt.avatar:null, seq:null,
+      posts:j.yt.posts.map((q,i)=>({id:key+'_y'+i, src:base+q.src, w:q.w, h:q.h, name:q.name, type:'reel', title:q.title, views:q.views, pinned:false, px:50, py:50}))} : structuredClone(DEFAULT.yt),
+    red: j.red ? {...DEFAULT.red, ...j.red, avatar:j.red.avatar?base+j.red.avatar:null, seq:null,
+      posts:(j.red.postsFrom==='yt'?j.yt.posts:j.red.posts).map((q,i)=>({id:key+'_r'+i, src:base+q.src, w:q.w, h:q.h, name:q.name, type:'reel', title:q.title, likes:q.likes??Math.round((q.views||0)*(j.red.likeRatio||.05)), pinned:false, px:50, py:50}))} : structuredClone(DEFAULT.red) };
 }
 async function clientData(id){ const c=clients.find(x=>x.id===id); let d=await idb.get('client:'+id); if(!d) d = c?.preset ? await presetData(c.preset) : blankClient(); return d; }
-async function loadClient(id){ const d=await clientData(id); Object.assign(st, blankClient(), d, {profile:{...DEFAULT.profile,...(d.profile||{})}, selected:null}); curId=id; }
+async function loadClient(id){ const d=await clientData(id); const c=clients.find(x=>x.id===id);
+  if(c?.preset && (!d.yt?.posts || !d.red?.posts)){ const pd=await presetData(c.preset); if(!d.yt?.posts) d.yt=pd.yt; if(!d.red?.posts) d.red=pd.red; } // older saves: fill in new platforms
+  Object.assign(st, blankClient(), d, {profile:{...DEFAULT.profile,...(d.profile||{})}, yt:{...DEFAULT.yt,...(d.yt||{})}, red:{...DEFAULT.red,...(d.red||{})}, selected:null}); curId=id; }
+/* per-platform cover set: a platform with its own list (e.g. a preset's real YouTube Shorts) uses it, otherwise the shared uploads */
+function DS(){ const x=st[st.platform]; return (st.platform!=='ig' && x && Array.isArray(x.posts)) ? x : st; }
 const doSave=()=>Promise.all([idb.set('ui',pick(st,UI_KEYS)), idb.set('clients',clients), idb.set('current',curId), curId&&idb.set('client:'+curId,pick(st,CLIENT_KEYS))]).catch(e=>toast('保存失败：'+e.message));
 let saveT; const save=()=>{clearTimeout(saveT);saveT=setTimeout(doSave,300);};
 const flushSave=()=>{clearTimeout(saveT);return doSave();};
@@ -423,17 +600,17 @@ async function importImage(file){
 function orderedPosts(){ const pin=st.posts.filter(p=>p.pinned).slice(0,3); const rest=st.posts.filter(p=>!pin.includes(p)); return [...pin,...rest]; }
 const fillCount={pc:0,m:0};
 function gridKeys(mode){
-  const pm=new Set(st.posts.map(p=>p.id));
-  let keys=(st.seq||[]).filter(k=>k[0]==='f'||pm.has(k.slice(2)));
+  const ds=DS(), pm=new Set(ds.posts.map(p=>p.id));
+  let keys=(ds.seq||[]).filter(k=>k[0]==='f'||pm.has(k.slice(2)));
   const inSeq=new Set(keys);
-  keys=[...st.posts.filter(p=>!inSeq.has('p:'+p.id)).map(p=>'p:'+p.id), ...keys]; // fresh uploads go top-left
-  const pins=st.posts.filter(p=>p.pinned).slice(0,3).map(p=>'p:'+p.id);       // pinned stay first, like IG
+  keys=[...ds.posts.filter(p=>!inSeq.has('p:'+p.id)).map(p=>'p:'+p.id), ...keys]; // fresh uploads go top-left
+  const pins=st.platform==='ig'?ds.posts.filter(p=>p.pinned).slice(0,3).map(p=>'p:'+p.id):[];       // pinned stay first, like IG
   keys=[...pins,...keys.filter(k=>!pins.includes(k))];
   let maxF=-1,nf=0; for(const k of keys) if(k[0]==='f'){ nf++; maxF=Math.max(maxF,+k.slice(2)); }
   if(st.filler!==false) while(nf<fillCount[mode]){ keys.push('f:'+(++maxF)); nf++; }
   return keys;
 }
-function gridItems(mode){ const pm=new Map(st.posts.map(p=>[p.id,p])); return gridKeys(mode).map(k=>k[0]==='f'?{f:+k.slice(2)}:{p:pm.get(k.slice(2))}); }
+function gridItems(mode){ const pm=new Map(DS().posts.map(p=>[p.id,p])); return gridKeys(mode).map(k=>k[0]==='f'?{f:+k.slice(2)}:{p:pm.get(k.slice(2))}); }
 /* filler covers: generated locally (seeded), so the grid looks like a real, full profile */
 const fillCache=new Map();
 const PALS=[['#1d2b3a','#e8b86d','#f3e9d2'],['#0f0f12','#c7372f','#f1e3d3'],['#2d3a2e','#a9b18f','#efe8da'],['#f2e8dc','#c98b6b','#3b2a24'],['#121826','#4a5df9','#a7b4ff'],['#e9e4f0','#9a8fb5','#2f2940'],['#0b1f1c','#2f8f7c','#d8f0e8'],['#2a1c14','#d07a3a','#f6d7b0'],['#f4f1ea','#1c1c1c','#b9b2a6'],['#1a1a1a','#d4ff3a','#f5f5f5'],['#3a0f22','#ff5c8a','#ffd6e2'],['#dfe8ef','#5d7f99','#1f2d38'],['#141414','#8c8c8c','#e6e6e6'],['#2b2118','#e2c08d','#7a5a3a'],['#06263f','#f0a04b','#f7e6c4'],['#f7d9c4','#e07a5f','#3d405b']];
@@ -521,7 +698,7 @@ function renderPC(vw, vh){
     <div class="tabs" style="width:${gridW}px"><div class="tab on">${I.postsTab(24)}</div><div class="tab">${I.reels(24)}</div><div class="tab">${I.reposts(24)}</div><div class="tab">${I.tagged(24)}</div></div>
     <div class="grid" style="width:${gridW}px;grid-template-columns:repeat(${cols},${tileW}px);grid-auto-rows:${tileW*4/3}px">${items.map(it=>tileHTML(it,'pc')).join('')}</div>
   </div>`;
-  return {fixed: side+pill, body: main};
+  return {fixed: side+pill, body: main, cols, tile:it=>tileHTML(it,'pc')};
 }
 
 /* ================= Mobile render ================= */
@@ -547,7 +724,156 @@ function renderM(W, H){
         <div style="left:299px">${I.mBell()}</div><div style="left:${W-46}px">${I.mMore()}</div></div></div>
     ${st.statusBar?`<div class="island"></div><div class="sbar"><div class="t">9:41</div><div class="r">${I.sbSignal()}${I.sbWifi()}${I.sbBatt()}</div></div><div class="homeind"></div>`:''}
     ${st.tabBar?`<div class="tbar"><div>${I.home(26)}</div><div>${I.reels(26)}</div><div>${I.msg(26)}</div><div>${I.search(26)}</div><div><div class="me">${me?`<img src="${me}">`:''}</div></div></div>`:''}`;
-  return {fixed, body};
+  return {fixed, body, cols:3, tile:it=>tileHTML(it,'m')};
+}
+
+/* ================= numbers / text helpers shared by YouTube & 小红书 ================= */
+const fl=(x,d)=>{const k=10**d; return String(Math.floor(x*k+1e-7)/k);};
+function fmtN(v, lang){ const s=String(v??'').trim(); if(!/^\d+$/.test(s)) return s; const n=+s;
+  if(lang==='zh'){ if(n<1e4) return String(n); if(n<1e8) return fl(n/1e4,1)+'万'; return fl(n/1e8,1)+'亿'; }
+  if(n<1e3) return String(n); if(n<1e6){ const k=n/1e3; return fl(k,k<10?1:0)+'K'; } if(n<1e9){ const m=n/1e6; return fl(m,m<10?2:m<100?1:0)+'M'; } return fl(n/1e9,1)+'B'; }
+const hash=s=>{ let h=2166136261; for(const c of String(s)){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return h>>>0; };
+const seeded=(s,a,b)=>a+Math.floor((hash(s)%10007)/10007*(b-a));
+const FT={ zh:['新作品预告','幕后花絮｜拍摄现场','30 秒看懂这个技巧','本周精选合集','一镜到底挑战','客户案例分享','新功能上手体验','创作日常 vlog','这个转场怎么做？','封面设计思路分享'],
+           en:['New drop preview','Behind the scenes','Learn this trick in 30 seconds','Weekly highlights','One-take challenge','Client case study','Hands-on with new features','A day in the studio','How to make this transition','Our cover design process'] };
+const postTitle=(it)=> it.p ? (it.p.title || (it.p.name||'').replace(/\.[a-z0-9]+$/i,'')) : FT[st.lang][it.f%FT[st.lang].length];
+const postViews=(it)=> it.p ? (it.p.views ?? seeded(it.p.id,900,260000)) : seeded('f'+it.f,900,260000);
+const postLikes=(it)=> it.p ? (it.p.likes ?? seeded('l'+it.p.id,12,9800)) : seeded('lf'+it.f,12,9800);
+function ytP(){ const y=st.yt||{}, p=st.profile; return { name:y.name||p.name||p.username, handle:y.handle||('@'+p.username), verified:y.verified??p.verified, subs:y.subs||p.followers, videos:y.videos||p.posts,
+  desc:y.desc||p.bio, link:y.link||p.link, linkMore:+(y.linkMore||p.linkMore||0), banner:y.banner, avatar:y.avatar||p.avatar }; }
+function rdP(){ const r=st.red||{}, p=st.profile; return { name:r.name||p.name||p.username, redId:r.redId||p.username, ip:r.ip||(st.lang==='zh'?'上海':'Shanghai'), desc:r.desc||p.bio,
+  follows:r.follows||p.following, fans:r.fans||p.followers, likes:r.likes||'', avatar:r.avatar||p.avatar }; }
+const imgTag=(x)=>{ const u=imgURL(x); return u?`<img src="${u}">`:''; };
+const tileImg=(it)=> it.f!=null ? `<img draggable="false" src="${fillerURL(it.f)}">` : `<img draggable="false" loading="lazy" decoding="async" src="${imgURL(it.p.blob||it.p.src)}" style="object-position:${it.p.px??50}% ${it.p.py??50}%">`;
+const tileOpen=(it, extra='')=> it.f!=null ? `<div class="tile ${extra}" data-k="f:${it.f}" data-f="${it.f}">` : `<div class="tile ${extra} ${st.selected===it.p.id?'sel':''}" data-id="${it.p.id}" data-k="p:${it.p.id}">`;
+const tileDel=(it)=> it.p ? `<button class="del" data-del="${it.p.id}" title="删除">×</button>` : '';
+
+/* ================= YouTube ================= */
+const YI = {"home": "<svg viewBox=\"0 0 24 24\"><path d=\"m11.485 2.143-8 4.8-2 1.2a1 1 0 001.03 1.714L3 9.567V20a2 2 0 002 2h6v-7h2v7h6a2 2 0 002-2V9.567l.485.29a1 1 0 001.03-1.714l-2-1.2-8-4.8a1 1 0 00-1.03 0ZM5 8.366l7-4.2 7 4.2V20h-4v-5.5a1.5 1.5 0 00-1.5-1.5h-3A1.5 1.5 0 009 14.5V20H5V8.366Z\"></path></svg>", "shorts": "<svg viewBox=\"0 0 24 24\"><path d=\"m13.467 1.19-8 4.7a5 5 0 00-.255 8.46 5 5 0 005.32 8.462l8-4.7a5 5 0 00.258-8.462 5 5 0 001.641-6.464l-.12-.217a5 5 0 00-6.844-1.78m5.12 2.79a2.999 2.999 0 01-1.067 4.107l-1.327.78a1 1 0 00.096 1.775l.943.423a3 3 0 01.288 5.323l-8 4.7a3 3 0 01-3.039-5.173l1.327-.78a1 1 0 00-.097-1.775l-.942-.423a3 3 0 01-.288-5.323l8-4.7a3 3 0 014.106 1.066ZM15 12l-5-3v6l5-3Z\"></path></svg>", "subs": "<svg viewBox=\"0 0 24 24\"><path d=\"M18 1H6a2 2 0 00-2 2h16a2 2 0 00-2-2Zm3 4H3a2 2 0 00-2 2v13a2 2 0 002 2h18a2 2 0 002-2V7a2 2 0 00-2-2ZM3 20V7h18v13H3Zm13-6.5L10 10v7l6-3.5Z\"></path></svg>", "you": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1Zm0 2a9 9 0 016.447 15.276 7 7 0 00-12.895 0A9 9 0 0112 3Zm0 2a4 4 0 100 8 4 4 0 000-8Zm0 2a2 2 0 110 4 2 2 0 010-4Zm-.1 9.001L11.899 16a5 5 0 014.904 3.61A8.96 8.96 0 0112 21a8.96 8.96 0 01-4.804-1.391 5 5 0 014.704-3.608Z\"></path></svg>", "hist": "<svg viewBox=\"0 0 24 24\"><path d=\"M8.76 1.487a11 11 0 11-7.54 12.706 1 1 0 011.96-.4 9 9 0 0014.254 5.38A9 9 0 0016.79 4.38 9 9 0 004.518 7H7a1 1 0 010 2H1V3a1 1 0 012 0v2.678a11 11 0 015.76-4.192ZM12 6a1 1 0 00-1 1v5.58l.504.288 3.5 2a1 1 0 10.992-1.736L13 11.42V7a1 1 0 00-1-1Z\"></path></svg>", "music": "<svg viewBox=\"0 0 24 24\"><path d=\"M11 2.766v10.99a4.5 4.5 0 101.994 3.976L13 17.5V9.2l5.485 3.292A1 1 0 0020 11.634V6.966a1 1 0 00-.485-.857l-7-4.2A1 1 0 0011 2.766Zm2 4.102V4.533l5 3v2.335l-5-3ZM8.5 15a2.5 2.5 0 110 5.001A2.5 2.5 0 018.5 15Z\"></path></svg>", "movies": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 3H4a3 3 0 00-2.587 1.485l-.001.003-.01.015-.072.133-.037.077a3.046 3.046 0 00-.264.869l-.002.011-.011.1-.005.063-.005.06A3.004 3.004 0 001 6v12a3 3 0 003 3h16a3 3 0 003-3V6a3 3 0 00-3-3ZM4 5h1.986l2 2-2 2H3v-.686L4.313 7 3.04 5.725A1 1 0 014 5Zm13.315 2-2-2h3.67l2 2-2 2h-3.67l2-2Zm-6.5 0L8.814 5h3.672l2 2-2 2H8.815l2-2ZM3 18v-7h18v7a1 1 0 01-1 1H4a1 1 0 01-1-1Z\"></path></svg>", "live": "<svg viewBox=\"0 0 24 24\"><path clip-rule=\"evenodd\" d=\"M18.364 4.224a1 1 0 011.414 0 11 11 0 010 15.557 1 1 0 01-1.414-1.414 9 9 0 000-12.729 1 1 0 010-1.414ZM4.222 4.222a1 1 0 011.414 1.415 9 9 0 000 12.728 1 1 0 11-1.414 1.414 11.002 11.002 0 010-15.557Zm3.181 3.181a1.002 1.002 0 011.415 1.415 4.503 4.503 0 00-.975 4.904c.226.545.558 1.042.975 1.46a1.001 1.001 0 01-1.415 1.414 6.502 6.502 0 010-9.193Zm7.779 0c.39-.39 1.024-.39 1.415 0a6.5 6.5 0 010 9.193 1.001 1.001 0 01-1.415-1.415 4.5 4.5 0 000-6.363 1.001 1.001 0 010-1.415ZM12 10a2 2 0 110 4 2 2 0 010-4Z\" fill-rule=\"evenodd\"></path></svg>", "chev": "<svg viewBox=\"0 0 24 24\"><path d=\"M18.707 8.793a1 1 0 00-1.414 0L12 14.086 6.707 8.793a1 1 0 10-1.414 1.414L12 16.914l6.707-6.707a1 1 0 000-1.414Z\"></path></svg>", "premium": "<svg viewBox=\"0 0 24 24\"><g><path fill=\"#FF0033\" d=\"M21.58,7.19c-0.23-0.86-0.91-1.54-1.77-1.77C18.25,5,12,5,12,5S5.75,5,4.19,5.42 C3.33,5.65,2.65,6.33,2.42,7.19C2,8.75,2,12,2,12s0,3.25,0.42,4.81c0.23,0.86,0.91,1.54,1.77,1.77C5.75,19,12,19,12,19 s6.25,0,7.81-0.42c0.86-0.23,1.54-0.91,1.77-1.77C22,15.25,22,12,22,12S22,8.75,21.58,7.19z\"></path><polygon fill=\"#FFFFFF\" points=\"10,15 15,12 10,9 \"></polygon></g></svg>", "tv": "<svg viewBox=\"0 0 24 24\"><g><path fill=\"#FF0033\" d=\"M21,17H3c-0.55,0-1-0.45-1-1V6c0-0.55,0.45-1,1-1h18c0.55,0,1,0.45,1,1v10C22,16.55,21.55,17,21,17z M19,19.2v-0.9c0-0.17-0.13-0.3-0.3-0.3H5.3C5.13,18,5,18.13,5,18.3v0.9c0,0.17,0.13,0.3,0.3,0.3h13.4C18.87,19.5,19,19.37,19,19.2 z\"></path><polygon fill=\"#FFFFFF\" points=\"10,14 15,11 10,8 \"></polygon></g></svg>", "ytmusic": "<svg viewBox=\"0 0 24 24\"><g><circle id=\"XMLID_4814__yt82\" fill=\"#FF0033\" cx=\"12\" cy=\"12\" r=\"11\"></circle><path fill=\"#FFFFFF\" d=\"M12,6.25c3.17,0,5.75,2.58,5.75,5.75s-2.58,5.75-5.75,5.75S6.25,15.17,6.25,12S8.83,6.25,12,6.25 M12,5.25 c-3.73,0-6.75,3.02-6.75,6.75s3.02,6.75,6.75,6.75s6.75-3.02,6.75-6.75S15.73,5.25,12,5.25L12,5.25z\"></path><polygon fill=\"#FFFFFF\" points=\"10,15 15,12 10,9 \"></polygon></g></svg>", "kids": "<svg viewBox=\"0 0 24 24\"><g><g><path fill=\"#FF0033\" d=\"M22.64,13.2c-0.01-1.04-0.62-5.98-0.9-6.74c-0.19-0.5-0.58-1.4-1.31-1.95c-0.94-0.7-1.7-0.83-2.68-0.85 C17.06,3.64,6.12,5.03,4.79,5.51C3.8,5.88,3.03,6.35,2.42,6.95c-0.99,0.98-1.18,1.93-1.02,3.6c0.14,1.52,0.85,6.55,1.21,7.59 c0.39,1.15,1.11,2.03,2.3,2.16c3.62,0.39,4.48-1.6,12.9-1.58c2.55,0.01,3.82-1.11,4.35-2.08C22.77,15.49,22.65,13.99,22.64,13.2z\"></path><path fill=\"#212121\" d=\"M17.47,4.04C17.47,4.04,17.48,4.04,17.47,4.04c0.94,0.02,1.67,0.14,2.56,0.81 c0.7,0.53,1.08,1.39,1.25,1.86c0.28,0.73,0.85,5.44,0.86,6.43c0.01,0.76,0.12,2.19-0.47,3.28c-0.5,0.92-1.71,1.98-4.13,1.98 c-0.01,0-0.01,0-0.02,0c-0.04,0-0.07,0-0.11,0c-7.23,0-8.55,1.56-11.33,1.56c-0.27,0-0.56-0.02-0.87-0.05 c-1.13-0.12-1.82-0.96-2.19-2.06c-0.34-0.99-1.01-5.79-1.15-7.24c-0.15-1.6,0.03-2.51,0.98-3.44c0.58-0.57,1.32-1.02,2.27-1.37 C6.38,5.35,16.73,4.04,17.47,4.04 M17.47,3.2c-0.47,0-3.53,0.37-6.09,0.72C8.82,4.27,5.6,4.75,4.84,5.03 c-1.06,0.39-1.9,0.9-2.56,1.56C1.05,7.8,0.9,9.06,1.05,10.7c0.12,1.27,0.8,6.28,1.19,7.43c0.53,1.55,1.55,2.48,2.89,2.62 c0.33,0.04,0.64,0.05,0.96,0.05c1.17,0,2.1-0.25,3.18-0.54c1.69-0.45,3.8-1.02,8.15-1.02l0.11,0l0.02,0 c1.07,0,3.68-0.24,4.86-2.42c0.63-1.17,0.6-2.59,0.58-3.43c0-0.09,0-0.18-0.01-0.26c-0.01-1.01-0.59-5.85-0.92-6.72 c-0.38-1-0.89-1.75-1.53-2.23c-1.05-0.79-1.94-0.96-3.04-0.98l-0.01,0L17.47,3.2L17.47,3.2z\"></path></g><g><path fill=\"#FFFFFF\" d=\"M15.28,11.85c-0.03,0.02-0.05,0.03-0.08,0.05c-0.21,0.14-0.42,0.28-0.63,0.43 c-0.49,0.33-3.33,2.26-3.33,2.26c-0.24,0.18-0.7,0.47-0.87,0.38c-0.17-0.09-0.23-0.72-0.27-1.02l-0.01-0.07 c-0.05-0.36-0.46-3.83-0.51-4.21C9.56,9.56,9.5,9.17,9.62,9.08c0.13-0.1,0.47,0.01,0.58,0.05c0.66,0.21,3.93,1.35,4.95,1.86 c0.03,0.02,0.06,0.03,0.1,0.04c0.15,0.06,0.35,0.15,0.35,0.39C15.6,11.65,15.42,11.76,15.28,11.85z\"></path><path fill=\"#212121\" d=\"M10.04,9.59c1.14,0.38,3.77,1.32,5.01,1.87c-0.15,0.1-0.3,0.2-0.45,0.3c-0.58,0.39-3.94,2.68-3.94,2.68 l-0.02,0.01l-0.02,0.01c0,0,0,0,0,0c0-0.03-0.01-0.05-0.01-0.07l-0.02-0.13l-0.01-0.08c-0.04-0.31-0.31-2.58-0.48-3.94 C10.08,9.98,10.06,9.76,10.04,9.59 M9.4,8.56c-0.07,0-0.14,0.01-0.18,0.05c-0.15,0.11-0.07,0.58-0.05,0.7 c0.05,0.45,0.54,4.56,0.6,4.99l0.01,0.08c0.05,0.36,0.12,1.1,0.33,1.21c0.03,0.01,0.06,0.02,0.1,0.02c0.25,0,0.68-0.28,0.93-0.47 c0,0,3.36-2.29,3.94-2.68c0.25-0.17,0.5-0.34,0.75-0.51c0.03-0.02,0.06-0.04,0.1-0.06c0.17-0.1,0.38-0.23,0.38-0.5 c-0.01-0.29-0.24-0.39-0.41-0.46c-0.04-0.02-0.08-0.03-0.11-0.05c-1.21-0.61-5.09-1.96-5.87-2.21C9.8,8.63,9.58,8.56,9.4,8.56 L9.4,8.56z\"></path></g></g></svg>", "labs": "<svg viewBox=\"2.88 6.03 18.25 18.25\"><path fill=\"#FB233A\" d=\"M14.877 8.315a.679.679 0 0 1 0 1.358h-.219v2.197l3.406 6.374c.915 1.713-.37 3.756-2.362 3.756H8.298c-1.992 0-3.276-2.043-2.361-3.756l3.405-6.374V9.673h-.217a.679.679 0 0 1 0-1.358h5.752zm-4.206 3.868l-.074.139-.325.609a6.226 6.226 0 0 0 4.098 1.2l-.967-1.809-.074-.139v-2.51h-2.658v2.51z\"></path><path fill=\"#FFF\" d=\"M10.725 19.233l3.182-1.693-3.182-1.693v3.386z\"></path></svg>", "burger": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 5H4a1 1 0 000 2h16a1 1 0 100-2Zm0 6H4a1 1 0 000 2h16a1 1 0 000-2Zm0 6H4a1 1 0 000 2h16a1 1 0 000-2Z\"></path></svg>", "search": "<svg viewBox=\"0 0 24 24\"><path d=\"M11 2a9 9 0 105.641 16.01.966.966 0 00.152.197l3.5 3.5a1 1 0 101.414-1.414l-3.5-3.5a1 1 0 00-.197-.153A8.96 8.96 0 0020 11a9 9 0 00-9-9Zm0 2a7 7 0 110 14 7 7 0 010-14Z\"></path></svg>", "mic": "<svg viewBox=\"0 0 24 24\"><path d=\"M18.063 14.5a1 1 0 111.73 1A8.998 8.998 0 0113 19.942V22a1 1 0 11-2 0v-2.058A8.999 8.999 0 014.206 15.5l.866-.5.865-.5a7.002 7.002 0 0012.125 0ZM12 1a5 5 0 015 5v5a5 5 0 01-10 0V6a5 5 0 015-5ZM4.572 14.134a1 1 0 011.365.366l-1.731 1a1 1 0 01.366-1.366ZM12 3a3 3 0 00-3 3v5a3 3 0 106 0V6a3 3 0 00-3-3Z\"></path></svg>", "kebab": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 4a2 2 0 100 4 2 2 0 000-4Zm0 6a2 2 0 100 4 2 2 0 000-4Zm0 6a2 2 0 100 4 2 2 0 000-4Z\"></path></svg>", "verified": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1Zm5.707 7.293a1 1 0 010 1.414L10 17.414l-3.707-3.707a1 1 0 111.414-1.414L10 14.586l6.293-6.293a1 1 0 011.414 0Z\"></path></svg>", "link": "<svg viewBox=\"0 0 24 24\"><path d=\"M9 18c.226 0 .448-.012.667-.037A8.001 8.001 0 018.07 16H7a4 4 0 110-8h2a4 4 0 014 4 2 2 0 001.668 1.973A5.999 5.999 0 009 6H7a6 6 0 100 12h2Zm8 0a6 6 0 100-12h-2c-.225 0-.448.012-.667.036A8 8 0 0115.93 8H17a4 4 0 110 8h-2a4 4 0 01-4-4 2 2 0 00-1.668-1.973A6 6 0 0015 18h2Z\"></path></svg>", "logo": "<svg width=\"93\" height=\"20\" viewBox=\"0 0 93 20\"><g><path d=\"M14.4848 20C14.4848 20 23.5695 20 25.8229 19.4C27.0917 19.06 28.0459 18.08 28.3808 16.87C29 14.65 29 9.98 29 9.98C29 9.98 29 5.34 28.3808 3.14C28.0459 1.9 27.0917 0.94 25.8229 0.61C23.5695 0 14.4848 0 14.4848 0C14.4848 0 5.42037 0 3.17711 0.61C1.9286 0.94 0.954148 1.9 0.59888 3.14C0 5.34 0 9.98 0 9.98C0 9.98 0 14.65 0.59888 16.87C0.954148 18.08 1.9286 19.06 3.17711 19.4C5.42037 20 14.4848 20 14.4848 20Z\" fill=\"#FF0033\"></path><path d=\"M19 10L11.5 5.75V14.25L19 10Z\" fill=\"#fff\"></path></g><g fill=\"currentColor\"><path d=\"M37.1384 18.8999V13.4399L40.6084 2.09994H38.0184L36.6984 7.24994C36.3984 8.42994 36.1284 9.65994 35.9284 10.7999H35.7684C35.6584 9.79994 35.3384 8.48994 35.0184 7.22994L33.7384 2.09994H31.1484L34.5684 13.4399V18.8999H37.1384Z\"></path><path d=\"M44.1003 6.29994C41.0703 6.29994 40.0303 8.04994 40.0303 11.8199V13.6099C40.0303 16.9899 40.6803 19.1099 44.0403 19.1099C47.3503 19.1099 48.0603 17.0899 48.0603 13.6099V11.8199C48.0603 8.44994 47.3803 6.29994 44.1003 6.29994ZM45.3903 14.7199C45.3903 16.3599 45.1003 17.3899 44.0503 17.3899C43.0203 17.3899 42.7303 16.3499 42.7303 14.7199V10.6799C42.7303 9.27994 42.9303 8.02994 44.0503 8.02994C45.2303 8.02994 45.3903 9.34994 45.3903 10.6799V14.7199Z\"></path><path d=\"M52.2713 19.0899C53.7313 19.0899 54.6413 18.4799 55.3913 17.3799H55.5013L55.6113 18.8999H57.6012V6.53994H54.9613V16.4699C54.6812 16.9599 54.0312 17.3199 53.4212 17.3199C52.6512 17.3199 52.4113 16.7099 52.4113 15.6899V6.53994H49.7812V15.8099C49.7812 17.8199 50.3613 19.0899 52.2713 19.0899Z\"></path><path d=\"M62.8261 18.8999V4.14994H65.8661V2.09994H57.1761V4.14994H60.2161V18.8999H62.8261Z\"></path><path d=\"M67.8728 19.0899C69.3328 19.0899 70.2428 18.4799 70.9928 17.3799H71.1028L71.2128 18.8999H73.2028V6.53994H70.5628V16.4699C70.2828 16.9599 69.6328 17.3199 69.0228 17.3199C68.2528 17.3199 68.0128 16.7099 68.0128 15.6899V6.53994H65.3828V15.8099C65.3828 17.8199 65.9628 19.0899 67.8728 19.0899Z\"></path><path d=\"M80.6744 6.26994C79.3944 6.26994 78.4744 6.82994 77.8644 7.73994H77.7344C77.8144 6.53994 77.8744 5.51994 77.8744 4.70994V1.43994H75.3244L75.3144 12.1799L75.3244 18.8999H77.5444L77.7344 17.6999H77.8044C78.3944 18.5099 79.3044 19.0199 80.5144 19.0199C82.5244 19.0199 83.3844 17.2899 83.3844 13.6099V11.6999C83.3844 8.25994 82.9944 6.26994 80.6744 6.26994ZM80.7644 13.6099C80.7644 15.9099 80.4244 17.2799 79.3544 17.2799C78.8544 17.2799 78.1644 17.0399 77.8544 16.5899V9.23994C78.1244 8.53994 78.7244 8.02994 79.3944 8.02994C80.4744 8.02994 80.7644 9.33994 80.7644 11.7299V13.6099Z\"></path><path d=\"M92.6517 11.4999C92.6517 8.51994 92.3517 6.30994 88.9217 6.30994C85.6917 6.30994 84.9717 8.45994 84.9717 11.6199V13.7899C84.9717 16.8699 85.6317 19.1099 88.8417 19.1099C91.3817 19.1099 92.6917 17.8399 92.5417 15.3799L90.2917 15.2599C90.2617 16.7799 89.9117 17.3999 88.9017 17.3999C87.6317 17.3999 87.5717 16.1899 87.5717 14.3899V13.5499H92.6517V11.4999ZM88.8617 7.96994C90.0817 7.96994 90.1717 9.11994 90.1717 11.0699V12.0799H87.5717V11.0699C87.5717 9.13994 87.6517 7.96994 88.8617 7.96994Z\"></path></g></svg>"};
+const yi=(k,sz)=>YI[k].replace('<svg ',`<svg width="${sz||24}" height="${sz||24}" `);
+const YL={
+  zh:{search:'搜索', signin:'登录', promo:'登录即可给视频点赞、发表评论并订阅内容。', g1:['首页','Shorts','订阅'], you:'我', hist:'历史记录', explore:'探索', ex:['音乐','影视','直播','展开'],
+      more:'更多 YouTube 产品与功能', mo:['免费试用 Premium','YouTube TV','YouTube Music','YouTube Kids','YouTube Labs'], subs:n=>`${n}位订阅者`, vids:n=>`${n} 个视频`, moreTxt:'…更多', mMoreTxt:'...更多',
+      links:n=>`和另外 ${n} 个链接`, sub:'订阅', tabs:['首页','视频','Shorts','播放列表','帖子'], chips:['最新','最热门','最早'], views:n=>`${n}次观看`, mini:['首页','Shorts','订阅','我']},
+  en:{search:'Search', signin:'Sign in', promo:'Sign in to like videos, comment, and subscribe.', g1:['Home','Shorts','Subscriptions'], you:'You', hist:'History', explore:'Explore', ex:['Music','Movies & TV','Live','Show more'],
+      more:'More from YouTube', mo:['Try Premium for $0','YouTube TV','YouTube Music','YouTube Kids','YouTube Labs'], subs:n=>`${n} subscribers`, vids:n=>`${n} videos`, moreTxt:'...more', mMoreTxt:'...more',
+      links:n=>`and ${n} more links`, sub:'Subscribe', tabs:['Home','Videos','Shorts','Playlists','Posts'], chips:['Latest','Popular','Oldest'], views:n=>`${n} views`, mini:['Home','Shorts','Subscriptions','You']},
+};
+function ytLayout(vw){ const full=vw>=1313, gw=full?240:72, avail=vw-gw; const n=Math.max(2,Math.min(6,Math.floor((avail-48)/214))); const cw=214*n, left=gw+(avail-cw)/2;
+  const off=n===6?4:6, step=(cw-2*off)/n; return {full,gw,n,cw,left,off,step,w:step-4}; }
+function ytTilePC(it){
+  return `${tileOpen(it)}<div class="th">${tileImg(it)}</div><div class="ym"><div class="tt clamp2">${esc(postTitle(it))}</div><div class="vv">${YL[st.lang].views(fmtN(postViews(it),st.lang))}</div><div class="kb">${yi('kebab')}</div></div>${tileDel(it)}</div>`;
+}
+function renderYtPC(vw, vh){
+  const t=YL[st.lang], y=ytP(), L=ytLayout(vw);
+  const sbX=(vw-692)/2-8;
+  const mast=`<div class="mast"><div class="ib" style="left:16px;top:8px">${yi('burger')}</div><div class="ylogo">${YI.logo}</div>
+    <div class="sbox" style="left:${sbX+36}px;width:536px">${t.search}</div><div class="sbtn" style="left:${sbX+572}px">${yi('search')}</div><div class="ib mic" style="left:${sbX+652}px">${yi('mic')}</div>
+    <div class="ib" style="right:129px;top:8px">${yi('kebab')}</div><div class="sin">${yi('you')}${t.signin}</div></div>`;
+  const gi=(ic,l)=>`<div class="gi">${ic}<span>${l}</span></div>`;
+  const guide = L.full ? `<div class="guide">${gi(yi('home'),t.g1[0])}${gi(yi('shorts'),t.g1[1])}${gi(yi('subs'),t.g1[2])}<div class="gsep"></div>
+      ${gi(yi('you'),t.you)}${gi(yi('hist'),t.hist)}<div class="gsep"></div>
+      <div class="gpromo">${t.promo}<br><span class="b">${yi('you')}${t.signin}</span></div><div class="gsep"></div>
+      <div class="gh">${t.explore}</div>${gi(yi('music'),t.ex[0])}${gi(yi('movies'),t.ex[1])}${gi(yi('live'),t.ex[2])}${gi(yi('chev'),t.ex[3])}<div class="gsep"></div>
+      <div class="gh">${t.more}</div>${['premium','tv','ytmusic','kids','labs'].map((k,i)=>gi(yi(k),t.mo[i])).join('')}</div>`
+    : `<div class="mini">${['home','shorts','subs','you'].map((k,i)=>`<div>${yi(k)}<span>${t.mini[i]}</span></div>`).join('')}</div>`;
+  const bh = y.banner ? L.cw/6.2 : 0, B = 56 + (bh || -18);
+  const banner = y.banner ? `<div class="ybanner" style="height:${bh}px;background-image:url('${imgURL(y.banner)}')"></div>` : `<div style="height:${B-56}px"></div>`;
+  const first=(y.desc||'').split('\n')[0];
+  const hdr=`<div class="yhdr"><div class="yav">${imgTag(y.avatar)}</div><div class="yinf">
+      <div class="ytitle"><span>${esc(y.name)}</span>${y.verified?yi('verified'):''}</div>
+      <div class="ymeta"><b>${esc(y.handle)}</b><i>•</i>${t.subs(esc(fmtN(y.subs,st.lang)))}<i>•</i>${t.vids(esc(fmtN(y.videos,st.lang)))}</div>
+      ${first?`<div class="ydesc">${esc(first)} <b>${t.moreTxt}</b></div>`:''}
+      ${y.link?`<div class="ylinks">${yi('link')}<a>${esc(y.link)}</a>${y.linkMore?`<b>${t.links(y.linkMore)}</b>`:''}</div>`:''}
+      <div class="ysub">${t.sub}</div></div></div>`;
+  const tabs=`<div class="ytabs">${t.tabs.map((x,i)=>`<div class="ytab ${i===2?'on':''}">${x}</div>`).join('')}<div class="ytab">${yi('search')}</div></div>`;
+  const chips=`<div class="chips">${t.chips.map((x,i)=>`<div class="chip ${i?'':'on'}">${x}</div>`).join('')}</div>`;
+  const grid=`<div class="grid" style="padding-left:${L.off}px;grid-template-columns:repeat(${L.n},${L.w}px)">${gridItems('pc').map(ytTilePC).join('')}</div>`;
+  const body=`<div class="ydiv" style="left:${L.gw}px;width:${vw-L.gw}px;top:${B+216+47}px"></div><div class="ymain" style="margin-left:${L.left}px;width:${L.cw}px">${banner}${hdr}${tabs}${chips}${grid}</div>`;
+  return {fixed: mast+guide, body, cols:L.n, tile:ytTilePC};
+}
+const YM={
+  back:()=>`<svg width="12" height="21" viewBox="0 0 12 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 1.3 1.4 10.5l9.2 9.2"/></svg>`,
+  people:()=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.6"/><path d="M2.6 20.2c.7-3.6 3.3-6 6.4-6s5.7 2.4 6.4 6"/><path d="M15.3 4.6a3.4 3.4 0 0 1 0 6.6M18.6 14.7c1.6.9 2.6 2.8 3 5.5"/></svg>`,
+  video:()=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M10 8.9v6.2l5.2-3.1Z" fill="currentColor" stroke="none"/></svg>`,
+  dots:()=>`<svg width="14" height="4" viewBox="0 0 14 4" fill="currentColor"><circle cx="2" cy="2" r="1.8"/><circle cx="7" cy="2" r="1.8"/><circle cx="12" cy="2" r="1.8"/></svg>`,
+  homeF:()=>`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 21V10.08l8-6.96 8 6.96V21h-6.25v-6.5h-3.5V21Z"/></svg>`,
+  plus:()=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.6"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg>`,
+};
+function ytTileM(it){
+  return `${tileOpen(it)}<div class="th">${tileImg(it)}<div class="km">${YM.dots()}</div><div class="vw">${YL[st.lang].views(fmtN(postViews(it),st.lang))}</div></div>${tileDel(it)}</div>`;
+}
+function renderYtM(W, H){
+  const t=YL[st.lang], y=ytP();
+  const nav=`<div class="ynav"><div style="left:16.7px;top:73px">${YM.back()}</div><div class="tt">${esc(y.name)}</div>
+      <div style="left:${W-84}px;top:72px">${yi('search')}</div><div style="left:${W-40.5}px;top:72px">${yi('kebab')}</div></div>`;
+  const sb = st.statusBar?`<div class="island"></div><div class="sbar"><div class="t">9:41</div><div class="r">${I.sbSignal()}${I.sbWifi()}${I.sbBatt()}</div></div><div class="homeind"></div>`:'';
+  const me = imgURL(st.profile.avatar);
+  const bar = `<div class="gbar"><div class="on">${YM.homeF()}</div><div>${yi('shorts')}</div><div>${YM.plus()}</div><div><div class="me">${me?`<img src="${me}">`:''}</div></div></div>`;
+  const banner = y.banner ? `<div class="ybanner" style="background-image:url('${imgURL(y.banner)}')"></div>` : '';
+  const desc = (y.desc||'').replace(/\n+/g,' ');
+  const head = `<div class="yh" style="${y.banner?'':'margin-top:-4px'}"><div class="yav">${imgTag(y.avatar)}</div>
+      <div class="ynm"><span>${esc(y.name)}</span>${y.verified?yi('verified'):''}</div>
+      <div class="yhd"><b>${esc(y.handle)}</b><span>${YM.people()}${esc(fmtN(y.subs,st.lang))}</span><span>${YM.video()}${esc(fmtN(y.videos,st.lang))}</span></div>
+      ${desc?`<div class="ydesc clamp2" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(desc)} <b>${t.mMoreTxt}</b></div>`:''}
+      ${y.link?`<div class="ylink">${yi('link')}<span>${esc(y.link)}${y.linkMore?' '+t.links(y.linkMore):''}</span></div>`:''}
+      <div class="ysub">${t.sub}</div></div>`;
+  const tabs=`<div class="ytabs">${t.tabs.map((x,i)=>`<div class="ytab ${i===2?'on':''}"><span>${x}</span>${i===2?'<i></i>':''}</div>`).join('')}</div>`;
+  const chips=`<div class="chips">${t.chips.map((x,i)=>`<div class="chip ${i?'':'on'}">${x}</div>`).join('')}</div>`;
+  const body=`${banner}${head}${tabs}${chips}<div class="grid">${gridItems('m').map(ytTileM).join('')}</div>`;
+  return {fixed: nav+sb+bar, body, cols:3, tile:ytTileM, after:o=>{ const on=o.sc.querySelector('.ytab.on'); if(on){ const sp=on.querySelector('span'), i=on.querySelector('i'); i.style.left=sp.offsetLeft+'px'; i.style.width=sp.offsetWidth+'px'; } }};
+}
+
+/* ================= 小红书 ================= */
+const RL={
+  zh:{nav:[['home','发现'],['red','RED'],['live','直播'],['creator','发布'],['notification','通知'],['im_chat_tab','消息'],['me','我']], more:'更多', ph:'搜索小红书', right:['创作中心','业务合作'],
+      id:'小红书号：', ip:'IP属地：', follows:'关注', fans:'粉丝', likes:'获赞与收藏', follow:'关注', tabs:['笔记','收藏']},
+  en:{nav:[['home','Explore'],['red',"What's trending"],['creator','Post'],['notification','Notifications'],['me','Me']], more:'More', ph:'Search rednote', right:[],
+      id:'rednote ID: ', ip:'IP location: ', follows:'Follow', fans:'Followers', likes:'Likes and saves', follow:'Follow', tabs:['Notes','Save']},
+};
+const xu=(id,sz)=>`<svg width="${sz}" height="${sz}"><use href="#x-${id}"/></svg>`;
+function rdLayout(vw){
+  const Wp=Math.min(vw,1728), L=(vw-Wp)/2, five=vw>=1424, n=five?5:4, gap=five?32:24, pad=five?16:12, gy=five?16:12;
+  const c=(Wp-(2*pad+(n+1)*gap))/(n+1);
+  const F=L+pad+c+pad+gap, FW=n*c+(n-1)*gap, IW=3*c+2*gap+(five?0:8);
+  return {Wp,L,n,gap,pad,gy,c,F,FW,IW,padT:five?48:32,sideX:L+pad,sideW:c+pad};
+}
+const mctx=document.createElement('canvas').getContext('2d');
+function lineCount(text, w, font){ mctx.font=font; let lines=1, cur=0; for(const ch of text){ const cw=mctx.measureText(ch).width; if(cur+cw>w){ lines++; cur=cw; if(lines>2) return 2; } else cur+=cw; } return lines; }
+function rdTile(it, c){
+  const ar = it.p ? Math.min(4/3,Math.max(.75,(it.p.h||4)/(it.p.w||3))) : 4/3;
+  const coverH = c*ar, title=postTitle(it), nl = title ? lineCount(title, c-24, '500 14px system-ui,-apple-system,"PingFang SC",sans-serif') : 0;
+  const h = coverH + 12 + nl*19.6 + (nl?8:0) + 20 + 12;
+  const r=rdP(), isVid = it.p ? it.p.type==='reel' : true;
+  return `${tileOpen(it)}`.replace('class="tile','style="width:'+c+'px" data-h="'+h+'" class="tile') +
+    `<div class="th" style="height:${coverH}px">${tileImg(it)}${isVid?`<div class="pl">${xu('play-s',12)}</div>`:''}</div>
+     <div class="ft">${title?`<div class="tt clamp2">${esc(title)}</div>`:''}<div class="au"><div class="ai">${imgTag(r.avatar)}</div><div class="an">${esc(r.name)}</div><div class="lk">${xu('like',16)}<span>${esc(fmtN(postLikes(it),st.lang))}</span></div></div></div>${tileDel(it)}</div>`;
+}
+function layoutMasonry(o){
+  const g=o.sc.querySelector('.grid'); if(!g||!o.mas) return; const {c,gap,gy,n}=o.mas; const colH=new Array(n).fill(0);
+  for(const k of g.children){ const h=+k.dataset.h; let ci=0; for(let i=1;i<n;i++) if(colH[i]<colH[ci]-.5) ci=i;
+    const x=ci*(c+gap), y=colH[ci]; k._m={x,y,w:c,h}; k.style.transform=`translate(${x}px,${y}px)`; colH[ci]+=h+gy; }
+  g.style.height=Math.max(0,...colH)+'px';
+  if(!g.classList.contains('ready')) requestAnimationFrame(()=>requestAnimationFrame(()=>g.classList.add('ready')));
+}
+function renderRdPC(vw, vh){
+  const t=RL[st.lang], r=rdP(), Lr=rdLayout(vw);
+  const top=`<div class="rtop"><div class="rlogo" style="left:${Lr.L+32}px"><img src="xhs_logo.png" alt="">${st.lang==='en'?'<span>rednote</span>':''}</div>
+      <div class="rsearch" style="left:${vw/2-218.65}px;width:437.3px">${t.ph}${xu('search',24)}</div>
+      ${t.right.length?`<div class="rright" style="right:${Lr.L+48}px">${t.right.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</div>`;
+  const side=`<div class="rside" style="left:${Lr.sideX}px;width:${Lr.sideW}px">${t.nav.map(([k,l])=>`<div class="it">${k==='me'?`<div class="me">${imgTag(st.profile.avatar)}</div>`:xu(k,24)}<span>${l}</span></div>`).join('')}
+      <div class="bt"><div class="it">${xu('menu',24)}<span>${t.more}</span></div></div></div>`;
+  const av=Lr.c*.7;
+  const head=`<div class="rh" style="margin-left:${Lr.F+(Lr.FW-Lr.IW)/2}px;width:${Lr.IW}px;padding:${Lr.padT}px 0">
+      <div class="rav" style="width:${Lr.c}px"><div style="width:${av}px;height:${av}px">${imgTag(r.avatar)}</div></div>
+      <div class="rinf"><div class="rname">${esc(r.name)}</div><div class="rids"><span>${t.id}${esc(r.redId)}</span><span>${t.ip}${esc(r.ip)}</span></div>
+        ${r.desc?`<div class="rdesc">${esc(r.desc)}</div>`:''}
+        <div class="rint"><div><b>${esc(fmtN(r.follows,st.lang))}</b><span>${t.follows}</span></div><div><b>${esc(fmtN(r.fans,st.lang))}</b><span>${t.fans}</span></div>${r.likes!==''?`<div><b>${esc(fmtN(r.likes,st.lang))}</b><span>${t.likes}</span></div>`:''}</div>
+        <div class="rbtns"><div class="rfollow">${t.follow}</div><div class="rmore">${xu('more',20)}</div></div></div></div>`;
+  const tabs=`<div class="rtabs" style="margin-left:${Lr.F}px;width:${Lr.FW}px"><div class="rtab on">${t.tabs[0]}</div><div class="rtab">${xu('lock',24)}${t.tabs[1]}</div></div>`;
+  const tile=it=>rdTile(it,Lr.c);
+  const grid=`<div class="grid" style="margin-left:${Lr.F}px;width:${Lr.FW}px">${gridItems('pc').map(tile).join('')}</div>`;
+  return {fixed: top+side, body:`<div class="rmain">${head}${tabs}${grid}</div>`, cols:Lr.n, tile, mas:{c:Lr.c,gap:Lr.gap,gy:Lr.gy,n:Lr.n}};
 }
 
 /* ================= stage (scaling & mounting) ================= */
@@ -557,32 +883,31 @@ const SOLO = new URLSearchParams(location.search).get('solo'); // 'pc' | 'm' : f
 if(SOLO) document.body.classList.add('solo');
 function pcSize(){ const q=new URLSearchParams(location.search); if(q.get('w')&&q.get('h')) return {w:+q.get('w'),h:+q.get('h')}; const [w,h]=st.pc.split('x').map(Number); return {w,h}; }
 const PLAT={ig:'Instagram',yt:'YouTube',red:'小红书'};
-function syncTopbar(){ document.querySelectorAll('#topbar .grp').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on', st[g.dataset.g]===b.dataset.v))); }
+function syncTopbar(){ document.querySelectorAll('#topbar .grp').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on', st[g.dataset.g]===b.dataset.v)));
+  const red=st.platform==='red'; document.querySelectorAll('#topbar [data-g=view] button').forEach(b=>{ const off=red&&b.dataset.v!=='pc'; b.classList.toggle('dis',off); if(red) b.classList.toggle('on',b.dataset.v==='pc'); b.title=off?'小红书手机端：等你给参考图后再做':''; }); }
+const PURL={ig:()=>`instagram.com/${st.profile.username}/`, yt:()=>`youtube.com/${ytP().handle}/shorts`, red:()=>`${st.lang==='en'?'rednote.com':'xiaohongshu.com'}/user/profile/${rdP().redId}`};
+const PCLS={ig:['ig pcv','ig mv phn'], yt:['ig ytx ytv','ig ytx ytm phn'], red:['ig rdx rdv','']};
 function mountStage(){
   panes.innerHTML='';
   mounted={}; syncTopbar();
-  if(!SOLO && st.platform!=='ig'){
-    const ic=document.querySelector(`#topbar [data-v="${st.platform}"] svg`).outerHTML.replace('class="pi"','');
-    panes.innerHTML=`<div class="soon"><div class="ic">${ic}</div><h3>${PLAT[st.platform]} 主页模拟</h3><p>切换已就绪，具体页面等你提供参考后按 1:1 复刻。<br>${st.posts.length?`已上传的 ${st.posts.length} 张封面会直接沿用。`:''}</p></div>`;
-    return;
-  }
-  const showPC = !SOLO || SOLO==='pc', showM = !SOLO || SOLO==='m';
+  const CL=PCLS[st.platform];
+  const showPC = !SOLO || SOLO==='pc', showM = (!SOLO || SOLO==='m') && !!CL[1];
   if(showPC){
     const {w,h}=pcSize();
     const pane=document.createElement('div'); pane.className='pane pc';
-    pane.innerHTML=`<div class="cap">PC 网页端 · ${w}×${h} · <span class="sc"></span></div><div class="holder"><div class="scaled"><div class="browser"><div class="chrome"><div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="url">instagram.com/${esc(st.profile.username)}/</div></div>
-      <div class="ig pcv ${st.theme}" style="width:${w}px;height:${h}px"><div class="scroller"></div><div class="fx"></div></div></div></div></div>`;
+    pane.innerHTML=`<div class="cap">PC 网页端 · ${w}×${h} · <span class="sc"></span></div><div class="holder"><div class="scaled"><div class="browser"><div class="chrome"><div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="url">${esc(PURL[st.platform]())}</div></div>
+      <div class="${CL[0]} ${st.theme}" style="width:${w}px;height:${h}px"><div class="scroller"></div><div class="fx"></div></div></div></div></div>`;
     panes.appendChild(pane);
     mounted.pc={key:'pc',pane, w, h:SOLO?h:h+36, el:pane.querySelector('.ig'), sc:pane.querySelector('.scroller'), fx:pane.querySelector('.fx'), vw:w, vh:h};
   }
   if(showM){
     const ph=PHONES[st.phone];
     const pane=document.createElement('div'); pane.className='pane m';
-    pane.innerHTML=`<div class="cap">手机 App · ${ph.n} · ${ph.w}×${ph.h}pt · <span class="sc"></span></div><div class="holder"><div class="scaled"><div class="device"><div class="screen ig mv ${st.theme}" style="width:${ph.w}px;height:${ph.h}px"><div class="scroller"></div><div class="fx"></div></div></div></div></div>`;
+    pane.innerHTML=`<div class="cap">手机 App · ${ph.n} · ${ph.w}×${ph.h}pt · <span class="sc"></span></div><div class="holder"><div class="scaled"><div class="device"><div class="screen ${CL[1]} ${st.theme}" style="width:${ph.w}px;height:${ph.h}px"><div class="scroller"></div><div class="fx"></div></div></div></div></div>`;
     panes.appendChild(pane);
     mounted.m={key:'m',pane, w:SOLO?ph.w:ph.w+26, h:SOLO?ph.h:ph.h+26, el:pane.querySelector('.ig'), sc:pane.querySelector('.scroller'), fx:pane.querySelector('.fx'), vw:ph.w, vh:ph.h};
   }
-  for(const o of Object.values(mounted)){ fillCount[o.key]=Math.max(fillCount[o.key], o.key==='pc'?36:30); o.sc.addEventListener('scroll',()=>autoLoad(o),{passive:true}); }
+  for(const o of Object.values(mounted)){ fillCount[o.key]=Math.max(fillCount[o.key], o.key==='pc'?36:30); o.sc.addEventListener('scroll',()=>{ autoLoad(o); o.el.classList.toggle('scr',o.sc.scrollTop>70); },{passive:true}); }
   render(); fit(false);
 }
 function curView(){ return SOLO || (innerWidth<900?'m':st.view); }
@@ -592,7 +917,7 @@ function fit(animate){
   const all=Object.values(mounted); if(!all.length) return;
   if(SOLO){ for(const o of all){ o.s=1; const h=o.pane.querySelector('.holder'); h.style.width=o.w+'px'; h.style.height=o.h+'px'; } return; }
   if(animate){ panes.classList.add('anim'); clearTimeout(animT); animT=setTimeout(()=>panes.classList.remove('anim'),560); }
-  const view=curView(), vis=all.filter(o=>view==='both'||view===o.key);
+  const view=mounted.m?curView():'pc', vis=all.filter(o=>view==='both'||view===o.key);
   const r=panes.getBoundingClientRect(), cs=getComputedStyle(panes);
   const availH=r.height-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-26;
   const availW=r.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-24*vis.length;
@@ -618,17 +943,18 @@ new ResizeObserver(()=>fit()).observe(panes);
 
 function render(){
   if(!mounted) return;
-  if(mounted.pc){ const o=mounted.pc; const r=renderPC(o.vw,o.vh); o.sc.innerHTML=r.body; o.fx.innerHTML=r.fixed; }
-  if(mounted.m){ const o=mounted.m; const r=renderM(o.vw,o.vh); o.sc.innerHTML=r.body; o.fx.innerHTML=r.fixed; }
+  const RF={ig:[renderPC,renderM], yt:[renderYtPC,renderYtM], red:[renderRdPC,null]}[st.platform];
+  for(const [k,fn] of [['pc',RF[0]],['m',RF[1]]]){ const o=mounted[k]; if(!o||!fn) continue; const r=fn(o.vw,o.vh);
+    o.sc.innerHTML=r.body; o.fx.innerHTML=r.fixed; o.cols=r.cols; o.tile=r.tile; o.mas=r.mas||null; if(o.mas) layoutMasonry(o); r.after?.(o); }
 }
 
 /* infinite scroll: load more filler covers near the bottom, like IG */
 function autoLoad(o){
   const sc=o.sc; if(st.filler===false || sc.scrollTop+sc.clientHeight < sc.scrollHeight-900) return;
   const grid=sc.querySelector('.grid'); if(!grid) return;
-  const cols = o.key==='pc' ? pcLayout(o.vw).cols : 3; const n=cols*4; const fs=[...grid.querySelectorAll('[data-f]')].map(x=>+x.dataset.f); const start=fs.length?Math.max(...fs)+1:0;
+  const cols = o.cols||3; const n=cols*4; const fs=[...grid.querySelectorAll('[data-f]')].map(x=>+x.dataset.f); const start=fs.length?Math.max(...fs)+1:0;
   fillCount[o.key]+=n;
-  grid.insertAdjacentHTML('beforeend', Array.from({length:n},(_,k)=>tileHTML({f:start+k}, o.key)).join(''));
+  grid.insertAdjacentHTML('beforeend', Array.from({length:n},(_,k)=>o.tile({f:start+k})).join('')); if(o.mas) layoutMasonry(o);
 }
 
 /* theme follows the system */
@@ -637,20 +963,20 @@ const qTheme=new URLSearchParams(location.search).get('theme');
 function applyTheme(){ st.theme = qTheme || (st.themePref==='auto' ? (mq.matches?'dark':'light') : st.themePref); }
 mq.addEventListener('change',()=>{ applyTheme(); remount(); });
 
-function updateDock(){ const n=st.posts.length; document.getElementById('dockN').textContent = n?`已放 ${n} 张 · 按住封面拖动排序`:''; document.querySelector('.dock .clr').hidden=!n; }
+function updateDock(){ const n=DS().posts.length; document.getElementById('dockN').textContent = n?`已放 ${n} 张 · 按住封面拖动排序`:''; document.querySelector('.dock .clr').hidden=!n; }
 const filePosts=document.getElementById('filePosts');
 document.getElementById('dock').addEventListener('click',e=>{
   const a=e.target.closest('[data-a]')?.dataset.a;
   if(a==='upload') filePosts.click();
   if(a==='drawer') setOpen(!st.drawer);
-  if(a==='clear' && confirm('清空已上传的封面？')){ st.posts=[]; st.seq=null; save(); render(); updateDock(); }
+  if(a==='clear' && confirm('清空当前平台的封面？')){ const ds=DS(); ds.posts=[]; ds.seq=null; save(); render(); updateDock(); }
 });
 async function addFiles(files){
   const imgs=[...files].filter(f=>f.type.startsWith('image/')); if(!imgs.length) return;
   toast(`导入 ${imgs.length} 张…`);
   const added=[];
-  for(const [k,f] of imgs.entries()){ if(imgs.length>10&&k%10===0) toast(`导入中 ${k}/${imgs.length}…`); const im=await importImage(f); added.push({id:uid(),blob:im.blob,w:im.w,h:im.h,name:im.name,type:im.h/im.w>1.6?'reel':'post',pinned:false,px:50,py:50}); }
-  st.posts=[...added,...st.posts]; // newest upload goes top-left, like a new post
+  for(const [k,f] of imgs.entries()){ if(imgs.length>10&&k%10===0) toast(`导入中 ${k}/${imgs.length}…`); const im=await importImage(f); added.push({id:uid(),blob:im.blob,w:im.w,h:im.h,name:im.name,type:(im.h/im.w>1.6||st.platform!=='ig')?'reel':'post',pinned:false,px:50,py:50}); }
+  const ds=DS(); ds.posts=[...added,...ds.posts]; // newest upload goes top-left, like a new post
   save(); render(); updateDock(); toast(`已添加 ${imgs.length} 张`);
   for(const o of Object.values(mounted||{})) o.sc.scrollTo({top:0,behavior:'smooth'});
 }
@@ -674,9 +1000,10 @@ panes.addEventListener('pointerdown',e=>{
   else e.preventDefault();
 });
 function startDrag(){
-  const d=drag, r=d.t.getBoundingClientRect(); d.started=true; d.ox=d.sx-r.left; d.oy=d.sy-r.top;
+  const d=drag, src=d.t.querySelector('.th')||d.t, r=src.getBoundingClientRect(); d.started=true; d.ox=d.sx-r.left; d.oy=d.sy-r.top;
   const g=document.createElement('div'); g.className='drag-ghost'; g.style.width=r.width+'px'; g.style.height=r.height+'px';
-  const img=d.t.querySelector('img'); g.innerHTML=`<img src="${img.src}" style="object-position:${img.style.objectPosition}">`;
+  if(st.platform!=='ig') g.style.borderRadius=st.platform==='red'?'16px':'8px';
+  const img=src.querySelector('img'); g.innerHTML=`<img src="${img.src}" style="object-position:${img.style.objectPosition}">`;
   g.style.transformOrigin=`${d.ox}px ${d.oy}px`; document.body.appendChild(g); d.ghost=g; moveGhost();
   d.t.classList.add('drag-src'); document.body.classList.add('sorting');
   const loop=()=>{ if(!drag) return; autoScroll(); drag.raf=requestAnimationFrame(loop); }; d.raf=requestAnimationFrame(loop);
@@ -688,15 +1015,17 @@ function autoScroll(){
   if(v){ const before=sc.scrollTop; sc.scrollTop+=v*v*18/d.o.s; if(sc.scrollTop!==before) updateTarget(); }
 }
 function updateTarget(){
-  const d=drag, s=d.o.s, gr=d.grid.getBoundingClientRect(), first=d.grid.firstElementChild;
-  const cw=first.offsetWidth+1, ch=first.offsetHeight+1, cols=d.o.key==='pc'?pcLayout(d.o.vw).cols:3;
-  const lx=(d.x-gr.left)/s, ly=(d.y-gr.top)/s;
-  const col=Math.max(0,Math.min(cols-1,Math.floor(lx/cw))), row=Math.max(0,Math.floor(ly/ch));
-  const n=d.grid.children.length;
-  moveTo(Math.max(0,Math.min(n-1,row*cols+col)));
+  const d=drag, s=d.o.s, gr=d.grid.getBoundingClientRect(), lx=(d.x-gr.left)/s, ly=(d.y-gr.top)/s;
+  let best=-1, bd=Infinity; const kids=d.grid.children;
+  for(let i=0;i<kids.length;i++){ const k=kids[i], r=k._m||{x:k.offsetLeft,y:k.offsetTop,w:k.offsetWidth,h:k.offsetHeight};
+    const dx=Math.max(r.x-lx,0,lx-r.x-r.w), dy=Math.max(r.y-ly,0,ly-r.y-r.h), dd=dx*dx+dy*dy; if(dd<bd){ bd=dd; best=i; } }
+  if(best<0) return;
+  if(d.o.mas && (bd>0 || performance.now()-(d.lastMove||0)<260)) return;   // masonry: only when over a card, and not too eagerly
+  moveTo(best);
 }
 function moveTo(idx){
   const d=drag, kids=[...d.grid.children], cur=kids.indexOf(d.t); if(idx===cur) return;
+  if(d.o.mas){ if(idx>cur) kids[idx].after(d.t); else kids[idx].before(d.t); d.lastMove=performance.now(); layoutMasonry(d.o); return; }
   const affected=kids.slice(Math.min(cur,idx),Math.max(cur,idx)+1).filter(k=>k!==d.t);
   const sr=d.o.sc.getBoundingClientRect();
   const vis=affected.filter(k=>{const b=k.getBoundingClientRect(); return b.bottom>sr.top-200 && b.top<sr.bottom+200;});
@@ -718,15 +1047,15 @@ function endDrag(cancel){
   d.ghost.remove(); d.t.classList.remove('drag-src'); document.body.classList.remove('sorting'); suppressClick=true; setTimeout(()=>suppressClick=false,0);
   const keys=[...d.grid.querySelectorAll('.tile[data-k]')].map(x=>x.dataset.k);
   if(!cancel && keys.join()!==gridKeys(d.o.key).join()){
-    st.seq=keys; const map=new Map(st.posts.map(p=>[p.id,p]));
-    st.posts=keys.filter(k=>k[0]==='p').map(k=>map.get(k.slice(2))).filter(Boolean); save(); }
+    const ds=DS(); ds.seq=keys; const map=new Map(ds.posts.map(p=>[p.id,p]));
+    ds.posts=keys.filter(k=>k[0]==='p').map(k=>map.get(k.slice(2))).filter(Boolean); save(); }
   render();
 }
 addEventListener('pointerup',()=>endDrag(false));
 addEventListener('pointercancel',()=>endDrag(true));
 addEventListener('keydown',e=>{ if(e.key==='Escape') endDrag(true); });
 panes.addEventListener('click',e=>{ if(suppressClick) return; const d=e.target.closest('[data-del]');
-  if(d){ e.stopPropagation(); if(st.selected===d.dataset.del) st.selected=null; st.posts=st.posts.filter(p=>p.id!==d.dataset.del); save(); render(); updateDock(); renderPanel(); return; }
+  if(d){ e.stopPropagation(); if(st.selected===d.dataset.del) st.selected=null; const ds=DS(); ds.posts=ds.posts.filter(p=>p.id!==d.dataset.del); save(); render(); updateDock(); renderPanel(); return; }
   const t=e.target.closest('.tile[data-id]'); if(!t) return;
   st.selected = st.selected===t.dataset.id ? null : t.dataset.id; render(); renderPanel();
   if(st.selected && !st.drawer) toast('已选中 · 打开左侧编辑栏可调整这张封面');
@@ -753,13 +1082,15 @@ function renderPanel(){
   if(!panel) return;
   const pr=st.profile, keep=panel.scrollTop;
   const fld=(k,l,ph='')=>`<div class="row"><label>${l}</label><input type="text" data-p="${k}" value="${esc(pr[k])}" placeholder="${ph}"></div>`;
-  const p=st.posts.find(x=>x.id===st.selected);
+  const p=DS().posts.find(x=>x.id===st.selected), plat=st.platform;
   let cur='';
   if(p){ const r=p.w/p.h, crop=Math.abs(r-.75)>.01, axis=r>.75?'px':'py';
-    cur=sec('cur',`当前封面 · 第 ${gridKeys('m').indexOf('p:'+p.id)+1} 格`,`<div class="cur"><div class="th"><img src="${imgURL(p.blob||p.src)}" style="object-position:${p.px??50}% ${p.py??50}%"></div>
+    cur=sec('cur',`当前封面 · 第 ${gridKeys(plat==='red'?'pc':'m').indexOf('p:'+p.id)+1} 格`,`<div class="cur"><div class="th"><img src="${imgURL(p.blob||p.src)}" style="object-position:${p.px??50}% ${p.py??50}%"></div>
       <div class="meta"><div class="nm" title="${esc(p.name)}">${esc(p.name)}</div><div>${p.w}×${p.h} ${crop?`<span class="warn">· 网格${r>.75?'左右':'上下'}会被裁</span>`:'· 3:4 ✓'}</div>
-      ${segP('type',[['post','图片'],['reel','Reels'],['carousel','多图']],p)}
-      <label class="chk" style="margin:0"><input type="checkbox" data-c="pinned" ${p.pinned?'checked':''}>置顶（最多 3 张，排最前）</label></div></div>
+      ${plat==='ig'?`${segP('type',[['post','图片'],['reel','Reels'],['carousel','多图']],p)}
+      <label class="chk" style="margin:0"><input type="checkbox" data-c="pinned" ${p.pinned?'checked':''}>置顶（最多 3 张，排最前）</label>`:''}</div></div>
+      ${plat!=='ig'?`<div class="row"><label>标题</label><input type="text" data-c="title" value="${esc(p.title??postTitle({p}))}"></div>
+      <div class="row"><label>${plat==='yt'?'播放量':'点赞数'}</label><input type="text" data-c="${plat==='yt'?'views':'likes'}" value="${plat==='yt'?postViews({p}):postLikes({p})}" placeholder="纯数字，自动显示成 1.2万 / 12K"></div>`:''}
       ${crop?`<div class="row"><label>${r>.75?'水平':'垂直'}裁切</label><input type="range" min="0" max="100" value="${p[axis]??50}" data-c="${axis}" style="flex:1"></div>`:''}
       <div style="display:flex;gap:6px"><button class="btn sm" data-a="replace">替换图片</button><button class="btn sm danger" data-a="delSel">删除</button><button class="btn sm" data-a="unsel" style="margin-left:auto">取消选中</button></div>`); }
   panel.innerHTML=`<h1>编辑栏 · ${esc(clients.find(c=>c.id===curId)?.name||'')}</h1><p class="hint">${p?'':'点网格里的封面可单独调整；'}按住封面拖动排序。图片只存在本机浏览器。</p>
@@ -770,7 +1101,8 @@ function renderPanel(){
     <div class="row"><label>语言</label>${segP('lang',[['zh','中文'],['en','English']])}</div>
     <div class="row"><label>PC 窗口</label><select data-s="pc">${PCS.map(([w,h])=>`<option value="${w}x${h}" ${st.pc===`${w}x${h}`?'selected':''}>${w}×${h}${w<1400?' · 3列':w<1740?' · 4列':' · 5列'}</option>`).join('')}</select></div>
     <div class="row"><label>手机</label><select data-s="phone">${Object.entries(PHONES).map(([k,ph])=>`<option value="${k}" ${st.phone===k?'selected':''}>${ph.n}</option>`).join('')}</select></div>`)}
-  ${sec('profile','账号资料',`
+  ${plat==='yt'?ytSec():plat==='red'?rdSec():''}
+  ${plat!=='ig'?'':sec('profile','账号资料',`
     <div class="avatar-pick"><div class="th" data-a="avatar" title="换头像">${pr.avatar?`<img src="${imgURL(pr.avatar)}">`:''}</div>
       <div style="flex:1"><div class="row" style="margin:0 0 6px"><label>故事圈</label><select data-p="story"><option value="unseen" ${pr.story==='unseen'?'selected':''}>彩色（有新快拍）</option><option value="seen" ${pr.story==='seen'?'selected':''}>灰色（已看）</option><option value="none" ${pr.story==='none'?'selected':''}>无</option></select></div>
       <span style="font-size:11px;color:var(--ui-sub)">点圆圈换头像</span></div></div>
@@ -780,7 +1112,7 @@ function renderPanel(){
     ${fld('link','链接')}${fld('linkMore','更多链接数','0 = 不显示')}
     ${fld('posts','帖子数')}${fld('followers','粉丝数','如 2.1万 / 21K')}${fld('following','关注数')}
     <div class="row"><label>访客视角</label><select data-p="relation"><option value="following" ${pr.relation==='following'?'selected':''}>已关注 · 发消息</option><option value="follow" ${pr.relation==='follow'?'selected':''}>关注（蓝）· 发消息</option><option value="self" ${pr.relation==='self'?'selected':''}>自己的主页</option></select></div>`)}
-  ${sec('hl','精选快拍',`${st.highlights.map(h=>`<div class="hl-item" data-hid="${h.id}"><div class="th" data-a="hlImg">${h.img?`<img src="${imgURL(h.img)}">`:'+'}</div><input type="text" data-h="name" value="${esc(h.name)}"><button class="btn sm danger" data-a="hlDel">✕</button></div>`).join('')}
+  ${plat!=='ig'?'':sec('hl','精选快拍',`${st.highlights.map(h=>`<div class="hl-item" data-hid="${h.id}"><div class="th" data-a="hlImg">${h.img?`<img src="${imgURL(h.img)}">`:'+'}</div><input type="text" data-h="name" value="${esc(h.name)}"><button class="btn sm danger" data-a="hlDel">✕</button></div>`).join('')}
     <button class="btn sm" data-a="hlAdd">+ 添加精选</button>`)}
   ${sec('show','显示',`<div class="chks">
     <label class="chk"><input type="checkbox" data-s="statusBar" ${st.statusBar?'checked':''}>手机状态栏/灵动岛</label>
@@ -791,13 +1123,29 @@ function renderPanel(){
   ${sec('data','数据',`<div style="display:flex;gap:6px"><button class="btn sm danger" data-a="clearPosts">清空封面</button><button class="btn sm danger" data-a="resetAll">${clients.find(c=>c.id===curId)?.preset?'恢复原始数据':'清空此甲方'}</button></div>`)}`;
   panel.scrollTop=keep;
 }
+function ytSec(){ const y=st.yt, f=ytP(); const fl2=(k,l,ph='')=>`<div class="row"><label>${l}</label><input type="text" data-y="${k}" value="${esc(y[k])}" placeholder="${esc(ph)}"></div>`;
+  return sec('ytp','YouTube 频道',`<div class="avatar-pick"><div class="th" data-a="ytAvatar" title="换头像">${imgTag(f.avatar)}</div>
+      <div class="th" data-a="ytBanner" title="换横幅" style="flex:1;width:auto;border-radius:8px;height:48px;background:#2c3035 center/cover;${f.banner?`background-image:url('${imgURL(f.banner)}')`:''}"></div></div>
+    <p class="hint" style="margin:-2px 0 8px">点圆圈换头像，点长条换横幅（建议 2560×424）。空着的项沿用 Instagram 资料。</p>
+    ${fl2('name','频道名',f.name)}${fl2('handle','@ 账号',f.handle)}<label class="chk"><input type="checkbox" data-y="verified" ${f.verified?'checked':''}>认证标记</label>
+    ${fl2('subs','订阅数','纯数字可自动格式化，如 1240000')}${fl2('videos','视频数',f.videos)}
+    <div class="row"><label>简介</label><textarea data-y="desc" placeholder="${esc(f.desc)}">${esc(y.desc)}</textarea></div>
+    ${fl2('link','链接',f.link)}${fl2('linkMore','更多链接数',String(f.linkMore||0))}`); }
+function rdSec(){ const r=st.red, f=rdP(); const fl2=(k,l,ph='')=>`<div class="row"><label>${l}</label><input type="text" data-r="${k}" value="${esc(r[k])}" placeholder="${esc(ph)}"></div>`;
+  return sec('rdp','小红书主页',`<div class="avatar-pick"><div class="th" data-a="rdAvatar" title="换头像">${imgTag(f.avatar)}</div><span style="font-size:11px;color:var(--ui-sub)">点圆圈换头像。空着的项沿用 Instagram 资料。</span></div>
+    ${fl2('name','昵称',f.name)}${fl2('redId','小红书号',f.redId)}${fl2('ip','IP 属地',f.ip)}
+    <div class="row"><label>简介</label><textarea data-r="desc" placeholder="${esc(f.desc)}">${esc(r.desc)}</textarea></div>
+    ${fl2('follows','关注',f.follows)}${fl2('fans','粉丝','纯数字可自动格式化')}${fl2('likes','获赞与收藏','留空则不显示')}`); }
 const restage=new Set(['view','themePref','pc','phone']);
 panel.addEventListener('toggle',e=>{ const d=e.target.closest?.('details[data-sec]'); if(d){ st.secs[d.dataset.sec]=d.open; save(); } },true);
 panel.addEventListener('input',e=>{
   const el=e.target, val=el.type==='checkbox'?el.checked:el.value;
   if(el.dataset.p){ st.profile[el.dataset.p]=val; save(); render(); if(el.dataset.p==='username') document.querySelectorAll('.browser .url').forEach(u=>u.textContent=`instagram.com/${st.profile.username}/`); return; }
+  if(el.dataset.y){ st.yt[el.dataset.y]=val; save(); render(); return; }
+  if(el.dataset.r){ st.red[el.dataset.r]=val; save(); render(); return; }
   if(el.dataset.h){ st.highlights.find(x=>x.id===el.closest('[data-hid]').dataset.hid).name=val; save(); render(); return; }
-  if(el.dataset.c){ const p=st.posts.find(x=>x.id===st.selected); if(!p) return; const f=el.dataset.c;
+  if(el.dataset.c){ const p=DS().posts.find(x=>x.id===st.selected); if(!p) return; const f=el.dataset.c;
+    if(f==='title'||f==='views'||f==='likes'){ p[f]= f==='title'?val:(/^\d+$/.test(val.trim())?+val.trim():val); save(); render(); return; }
     if(f==='px'||f==='py'){ p[f]=+val; const pos=`${p.px??50}% ${p.py??50}%`; document.querySelectorAll(`.tile[data-id="${p.id}"] img, .cur .th img`).forEach(i=>i.style.objectPosition=pos); save(); return; }
     p[f]=val; save(); render(); renderPanel(); return; }
 });
@@ -808,17 +1156,18 @@ panel.addEventListener('change',e=>{
 panel.addEventListener('click',e=>{
   const sg=e.target.closest('.seg[data-seg] button');
   if(sg){ const key=sg.parentElement.dataset.seg, v=sg.dataset.v;
-    if(key==='type'){ const p=st.posts.find(x=>x.id===st.selected); p.type=v; save(); render(); renderPanel(); return; }
+    if(key==='type'){ const p=DS().posts.find(x=>x.id===st.selected); p.type=v; save(); render(); renderPanel(); return; }
     st[key]=v; if(key==='themePref') applyTheme(); save(); renderPanel(); key==='view'?setView():restage.has(key)?remount():render(); return; }
   const a=e.target.closest('[data-a]')?.dataset.a; if(!a) return;
   if(a==='unsel'){ st.selected=null; render(); renderPanel(); }
-  if(a==='delSel'){ st.posts=st.posts.filter(p=>p.id!==st.selected); st.selected=null; save(); render(); renderPanel(); updateDock(); }
+  if(a==='delSel'){ const ds=DS(); ds.posts=ds.posts.filter(p=>p.id!==st.selected); st.selected=null; save(); render(); renderPanel(); updateDock(); }
   if(a==='replace'){ oneTarget={kind:'post',id:st.selected}; fileOne.click(); }
   if(a==='avatar'){ oneTarget={kind:'avatar'}; fileOne.click(); }
+  if(a==='ytAvatar'||a==='ytBanner'||a==='rdAvatar'){ oneTarget={kind:a}; fileOne.click(); }
   if(a==='hlImg'){ oneTarget={kind:'hl',id:e.target.closest('[data-hid]').dataset.hid}; fileOne.click(); }
   if(a==='hlDel'){ st.highlights=st.highlights.filter(h=>h.id!==e.target.closest('[data-hid]').dataset.hid); save(); renderPanel(); render(); }
   if(a==='hlAdd'){ st.highlights.push({id:uid(),name:'新精选',img:null}); save(); renderPanel(); render(); }
-  if(a==='clearPosts' && confirm('清空所有已上传的封面？')){ st.posts=[]; st.seq=null; st.selected=null; save(); renderPanel(); render(); updateDock(); }
+  if(a==='clearPosts' && confirm('清空当前平台的封面？')){ const ds=DS(); ds.posts=[]; ds.seq=null; st.selected=null; save(); renderPanel(); render(); updateDock(); }
   if(a==='resetAll'){ const c=clients.find(x=>x.id===curId); if(!confirm(c?.preset?`把「${c.name}」恢复为原始数据？（你的改动和上传会清掉）`:`清空「${c?.name}」的资料和封面？`)) return;
     (async()=>{ const d=c?.preset?await presetData(c.preset):blankClient(); Object.assign(st,d,{selected:null}); await flushSave(); renderPanel(); remount(); updateDock(); })(); }
 });
@@ -827,14 +1176,17 @@ fileOne.addEventListener('change',async()=>{
   const im=await importImage(f);
   if(oneTarget.kind==='avatar') st.profile.avatar=im.blob;
   if(oneTarget.kind==='hl') st.highlights.find(h=>h.id===oneTarget.id).img=im.blob;
-  if(oneTarget.kind==='post'){ const p=st.posts.find(x=>x.id===oneTarget.id); Object.assign(p,{blob:im.blob,w:im.w,h:im.h,name:im.name,px:50,py:50}); }
+  if(oneTarget.kind==='ytAvatar') st.yt.avatar=im.blob;
+  if(oneTarget.kind==='ytBanner') st.yt.banner=im.blob;
+  if(oneTarget.kind==='rdAvatar') st.red.avatar=im.blob;
+  if(oneTarget.kind==='post'){ const p=DS().posts.find(x=>x.id===oneTarget.id); Object.assign(p,{blob:im.blob,w:im.w,h:im.h,name:im.name,px:50,py:50}); }
   save(); renderPanel(); render();
 });
 
 document.getElementById('topbar').addEventListener('click',e=>{
   const btn=e.target.closest('button[data-v]'); if(!btn) return; const g=btn.closest('.grp').dataset.g;
   if(st[g]===btn.dataset.v) return; st[g]=btn.dataset.v; save(); renderPanel();
-  if(g==='view' && st.platform==='ig') setView(); else if(g==='view') syncTopbar(); else remount();
+  if(g==='view') setView(); else { remount(); updateDock(); }
 });
 
 /* ================= client (甲方) list ================= */
@@ -897,6 +1249,7 @@ panes.addEventListener('click',e=>{
     const q=new URLSearchParams(location.search).get('client'), last=await idb.get('current');
     curId = clients.some(c=>c.id===q) ? q : clients.some(c=>c.id===last) ? last : clients[0].id;
     await loadClient(curId);
+    const qp=new URLSearchParams(location.search); if(['ig','yt','red'].includes(qp.get('platform'))) st.platform=qp.get('platform'); if(['zh','en'].includes(qp.get('lang'))) st.lang=qp.get('lang');
   }catch(e){ console.warn(e); }
   applyTheme(); syncClientUI(); mountStage(); updateDock(); setDW(st.drawer&&!SOLO?PW:0,false); renderPanel(); doSave();
 })();
