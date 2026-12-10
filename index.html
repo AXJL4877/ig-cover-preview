@@ -503,7 +503,7 @@ async function addFiles(files){
   const imgs=[...files].filter(f=>f.type.startsWith('image/')); if(!imgs.length) return;
   toast(`导入 ${imgs.length} 张…`);
   const added=[];
-  for(const f of imgs){ const im=await importImage(f); added.push({id:uid(),blob:im.blob,w:im.w,h:im.h,name:im.name,type:'post',pinned:false,px:50,py:50}); }
+  for(const [k,f] of imgs.entries()){ if(imgs.length>10&&k%10===0) toast(`导入中 ${k}/${imgs.length}…`); const im=await importImage(f); added.push({id:uid(),blob:im.blob,w:im.w,h:im.h,name:im.name,type:im.h/im.w>1.6?'reel':'post',pinned:false,px:50,py:50}); }
   st.posts=[...added,...st.posts]; // newest upload goes top-left, like a new post
   save(); render(); updateDock(); toast(`已添加 ${imgs.length} 张`);
   for(const o of Object.values(mounted||{})) o.sc.scrollTo({top:0,behavior:'smooth'});
