@@ -68,7 +68,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .toolbar select{background:var(--ui-field);border:1px solid var(--ui-line);border-radius:6px;padding:4px 6px}
 .toolbar .sp{flex:1}
 .toolbar .lbl{color:var(--ui-sub);font-size:12px;margin-left:6px}
-.panes{flex:1;min-height:0;display:flex;gap:16px;padding:16px;align-items:flex-start;justify-content:center;overflow:hidden}
+.panes{flex:1;min-height:0;display:flex;gap:24px;padding:20px 20px 76px;align-items:flex-start;justify-content:center;overflow:hidden}
 .pane{display:flex;flex-direction:column;align-items:center;min-width:0;height:100%}
 .pane.pc{flex:1}
 .pane .cap{font-size:12px;color:var(--ui-sub);margin-bottom:8px;white-space:nowrap}
@@ -192,18 +192,32 @@ button,input,select,textarea{font:inherit;color:inherit}
 .solo .panes{padding:0;gap:0;justify-content:flex-start}
 .solo .device{padding:0;border-radius:0;box-shadow:none;background:none}.solo .device .screen{border-radius:0}
 .solo .browser{border-radius:0;box-shadow:none}
+.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(32,34,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:6px 6px 6px 6px;z-index:50;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.dock button{border:0;cursor:pointer;border-radius:999px;font-size:14px;font-weight:600}
+.dock .up{background:#4a5df9;color:#fff;padding:9px 18px}
+.dock .up:hover{background:#5b6cff}
+.dock .n{color:#9aa0a6;font-size:12px}
+.dock .n:empty{display:none}
+.dock .clr{background:none;color:#9aa0a6;padding:9px 12px 9px 2px}
+.dock .clr:hover{color:#ff8b8e}
+.solo .dock{display:none}
+.dropmask{position:fixed;inset:0;z-index:60;background:rgba(74,93,249,.18);border:3px dashed #4a5df9;display:none;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff;pointer-events:none}
+.dropmask.on{display:flex}
+.ig .tile .del{position:absolute;left:6px;top:6px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:15px;line-height:24px;padding:0;cursor:pointer;display:none;z-index:2}
+.ig .tile:hover .del{display:block}
+.ig .tile[data-id]{cursor:grab}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2c3035;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
 .toast.on{opacity:1}
 </style>
 </head>
 <body>
 <div class="app">
-  <aside class="panel" id="panel"></aside>
   <main class="stage">
-    <div class="toolbar" id="toolbar"></div>
     <div class="panes" id="panes"></div>
   </main>
 </div>
+<div class="dock" id="dock"><button class="up" data-a="upload">＋ 上传封面</button><span class="n" id="dockN"></span><button class="clr" data-a="clear" hidden>清空</button></div>
+<div class="dropmask" id="dropmask">松手添加封面</div>
 <input type="file" id="filePosts" accept="image/*" multiple hidden>
 <input type="file" id="fileOne" accept="image/*" hidden>
 <div class="toast" id="toast"></div>
@@ -282,7 +296,7 @@ const blobURL = (b) => { if(!b) return null; if(!urlCache.has(b)) urlCache.set(b
 const idb = (()=>{ let p; const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('ig-cover-preview',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}));
   return { get:async k=>{const db=await open();return new Promise((res,rej)=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});},
            set:async (k,v)=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error);});} };})();
-let saveT; const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>idb.set('state',st).catch(e=>toast('保存失败：'+e.message)),300);};
+let saveT; const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>idb.set('state',{posts:st.posts}).catch(e=>toast('保存失败：'+e.message)),300);};
 
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const bioHTML = s => esc(s).replace(/(^|[\s(])([@#][\p{L}\p{N}_.]+)/gu,(m,a,b)=>`${a}<span class="lnk">${b.replace(/\.$/,'')}</span>${b.endsWith('.')?'.':''}`);
@@ -301,7 +315,27 @@ async function importImage(file){
 
 /* ================= ordering: pinned first (max 3), like IG ================= */
 function orderedPosts(){ const pin=st.posts.filter(p=>p.pinned).slice(0,3); const rest=st.posts.filter(p=>!pin.includes(p)); return [...pin,...rest]; }
-function gridItems(){ const arr=orderedPosts().map(p=>({p})); const n=Math.max(0,(+st.placeholders||0)-arr.length); for(let i=0;i<n;i++) arr.push({ph:arr.length+1}); return arr; }
+const fillCount={pc:0,m:0};
+function gridItems(mode){ const arr=orderedPosts().map(p=>({p})); for(let i=0;i<fillCount[mode];i++) arr.push({f:i}); return arr; }
+/* filler covers: generated locally (seeded), so the grid looks like a real, full profile */
+const fillCache=new Map();
+const PALS=[['#1d2b3a','#e8b86d','#f3e9d2'],['#0f0f12','#c7372f','#f1e3d3'],['#2d3a2e','#a9b18f','#efe8da'],['#f2e8dc','#c98b6b','#3b2a24'],['#121826','#4a5df9','#a7b4ff'],['#e9e4f0','#9a8fb5','#2f2940'],['#0b1f1c','#2f8f7c','#d8f0e8'],['#2a1c14','#d07a3a','#f6d7b0'],['#f4f1ea','#1c1c1c','#b9b2a6'],['#1a1a1a','#d4ff3a','#f5f5f5'],['#3a0f22','#ff5c8a','#ffd6e2'],['#dfe8ef','#5d7f99','#1f2d38'],['#141414','#8c8c8c','#e6e6e6'],['#2b2118','#e2c08d','#7a5a3a'],['#06263f','#f0a04b','#f7e6c4'],['#f7d9c4','#e07a5f','#3d405b']];
+function fillerURL(i){
+  if(fillCache.has(i)) return fillCache.get(i);
+  let x=(i+1)*2654435761>>>0; const rnd=()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296;};for(let k=0;k<8;k++)rnd();
+  const [a,b,c]=PALS[Math.floor(rnd()*PALS.length)];
+  const W=300,H=400,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  const lg=g.createLinearGradient(0,0,W*rnd(),H);lg.addColorStop(0,a);lg.addColorStop(1,rnd()<.5?a:c);g.fillStyle=lg;g.fillRect(0,0,W,H);
+  for(let k=0;k<3;k++){const cx=W*rnd(),cy=H*rnd(),r=120+200*rnd();const rg=g.createRadialGradient(cx,cy,0,cx,cy,r);const col=k%2?b:c;rg.addColorStop(0,col+'cc');rg.addColorStop(1,col+'00');g.fillStyle=rg;g.fillRect(0,0,W,H);}
+  const t=rnd();g.globalAlpha=.9;
+  if(t<.3){g.fillStyle=c;g.beginPath();g.arc(W*(.3+.4*rnd()),H*(.35+.3*rnd()),40+60*rnd(),0,7);g.fill();}
+  else if(t<.55){g.fillStyle=b;const y=H*(.55+.3*rnd());g.fillRect(0,y,W,8+30*rnd());}
+  else if(t<.7){g.fillStyle=b;g.beginPath();g.moveTo(0,H*(.4+.4*rnd()));g.lineTo(W,H*(.3+.4*rnd()));g.lineTo(W,H);g.lineTo(0,H);g.fill();}
+  g.globalAlpha=1;
+  if(rnd()<.6){g.fillStyle=c;const y=H*(.12+.12*rnd());g.fillRect(24,y,W*(.45+.35*rnd()),14);g.fillRect(24,y+22,W*(.25+.25*rnd()),14);}
+  const id=g.getImageData(0,0,W,H),d=id.data;for(let k=0;k<d.length;k+=4){const n=(rnd()-.5)*18;d[k]+=n;d[k+1]+=n;d[k+2]+=n;}g.putImageData(id,0,0);
+  const u=cv.toDataURL('image/jpeg',.85);fillCache.set(i,u);return u;
+}
 
 /* ================= shared pieces ================= */
 function avatarHTML(size, ring, gap){ // size = outer box
@@ -313,19 +347,19 @@ function avatarHTML(size, ring, gap){ // size = outer box
   return `<div class="ring ${pr.story==='unseen'?'unseen':''}" style="inset:0;${ringBg}"><div class="gap" style="inset:${ring}px"></div></div><div class="av-img" style="left:${ring+gap}px;top:${ring+gap}px;width:${inner}px;height:${inner}px">${img}</div>`;
 }
 function hlCircle(h, box, ringInset, ringW, imgSize, ringVar){
-  const src=blobURL(h.img); const off=(box-imgSize)/2;
+  const src=blobURL(h.img)||fillerURL(900+(h.id.charCodeAt(1)||0)); const off=(box-imgSize)/2;
   return `<div class="ring" style="inset:${ringInset}px;background:rgb(var(${ringVar}))"><div class="gap" style="inset:${ringW}px"></div></div>
     <div class="av-img" style="left:${off}px;top:${off}px;width:${imgSize}px;height:${imgSize}px">${src?`<img src="${src}">`:''}</div>`;
 }
 function tileHTML(it, mode){
-  if(it.ph) return `<div class="tile"><div class="ph">${it.ph}</div></div>`;
+  if(it.f!=null) return `<div class="tile"><img src="${fillerURL(it.f)}"></div>`;
   const p=it.p, src=blobURL(p.blob);
   let ov='';
   const pc = mode==='pc';
   if(p.pinned) ov = `<div class="ov" style="${pc?'top:8px;right:8.5px':'top:6.6px;right:6.9px'}">${I.pin(pc?20:18)}</div>`;
   else if(p.type==='reel') ov = `<div class="ov" style="${pc?'top:8px;right:8.5px':'top:6.4px;right:8px'}">${I.clip(pc?20:15)}</div>`;
   else if(p.type==='carousel') ov = `<div class="ov" style="${pc?'top:8px;right:8.5px':'top:6.4px;right:7.5px'}">${I.carousel(pc?20:16)}</div>`;
-  return `<div class="tile ${st.selected===p.id?'sel':''}" data-id="${p.id}" draggable="true"><img src="${src}" style="object-position:${p.px??50}% ${p.py??50}%">${ov}</div>`;
+  return `<div class="tile" data-id="${p.id}" draggable="true"><img src="${src}" style="object-position:${p.px??50}% ${p.py??50}%">${ov}<button class="del" data-del="${p.id}" title="删除">×</button></div>`;
 }
 function buttonsHTML(mode){
   const t=L[st.lang], r=st.profile.relation, m=mode==='m';
@@ -353,7 +387,7 @@ function renderPC(vw, vh){
   const bio = pr.bio?`<div class="bio">${bioHTML(pr.bio)}</div>`:'';
   const link = pr.link?`<div class="link">${I.link(16)}<span>${esc(pr.link)}${+pr.linkMore?t.more(+pr.linkMore):''}</span></div>`:'';
   const hls = st.highlights.length?`<div class="hls">${st.highlights.map(h=>`<div class="hl"><div class="r">${hlCircle(h,87,1,3,72,'--hlRing')}</div><div class="lb ell">${esc(h.name)}</div></div>`).join('')}</div>`:'';
-  const items = gridItems();
+  const items = gridItems('pc');
   const main = `<div class="main"><header style="width:${headerW}px">
       <div class="top"><div class="avatar"><div style="position:absolute;left:-7.5px;top:-7.5px;width:165px;height:165px">${avatarHTML(165,3.5,4)}</div></div>
         <div class="info">
@@ -386,7 +420,7 @@ function renderM(W, H){
     <div class="btns">${buttonsHTML('m')}</div>
     ${hls}
     <div class="tabs"><div class="tab on">${I.postsTab(24)}</div><div class="tab">${I.mReelsTab()}</div><div class="tab">${I.reposts(24)}</div><div class="tab">${I.tagged(24)}</div><div class="uline" style="left:${tabW/2-20}px"></div></div>
-    <div class="grid">${gridItems().map(it=>tileHTML(it,'m')).join('')}</div>`;
+    <div class="grid">${gridItems('m').map(it=>tileHTML(it,'m')).join('')}</div>`;
   const me=blobURL(pr.avatar);
   const fixed = `<div class="topfix">
       <div class="nav"><div style="left:31.5px">${I.mBack()}</div>
@@ -406,7 +440,7 @@ function pcSize(){ const q=new URLSearchParams(location.search); if(q.get('w')&&
 function mountStage(){
   panes.innerHTML='';
   mounted={};
-  const view = SOLO || st.view;
+  const view = SOLO || (innerWidth<900?'m':'both');
   const showPC = view!=='m', showM = view!=='pc';
   if(showPC){
     const {w,h}=pcSize();
@@ -414,16 +448,16 @@ function mountStage(){
     pane.innerHTML=`<div class="cap">PC 网页端 · ${w}×${h} · <span class="sc"></span></div><div class="holder"><div class="scaled"><div class="browser"><div class="chrome"><div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="url">instagram.com/${esc(st.profile.username)}/</div></div>
       <div class="ig pcv ${st.theme}" style="width:${w}px;height:${h}px"><div class="scroller"></div><div class="fx"></div></div></div></div></div>`;
     panes.appendChild(pane);
-    mounted.pc={pane, w, h:SOLO?h:h+36, el:pane.querySelector('.ig'), sc:pane.querySelector('.scroller'), fx:pane.querySelector('.fx'), vw:w, vh:h};
+    mounted.pc={key:'pc',pane, w, h:SOLO?h:h+36, el:pane.querySelector('.ig'), sc:pane.querySelector('.scroller'), fx:pane.querySelector('.fx'), vw:w, vh:h};
   }
   if(showM){
     const ph=PHONES[st.phone];
     const pane=document.createElement('div'); pane.className='pane m';
     pane.innerHTML=`<div class="cap">手机 App · ${ph.n} · ${ph.w}×${ph.h}pt · <span class="sc"></span></div><div class="holder"><div class="scaled"><div class="device"><div class="screen ig mv ${st.theme}" style="width:${ph.w}px;height:${ph.h}px"><div class="scroller"></div><div class="fx"></div></div></div></div></div>`;
     panes.appendChild(pane);
-    mounted.m={pane, w:SOLO?ph.w:ph.w+26, h:SOLO?ph.h:ph.h+26, el:pane.querySelector('.ig'), sc:pane.querySelector('.scroller'), fx:pane.querySelector('.fx'), vw:ph.w, vh:ph.h};
+    mounted.m={key:'m',pane, w:SOLO?ph.w:ph.w+26, h:SOLO?ph.h:ph.h+26, el:pane.querySelector('.ig'), sc:pane.querySelector('.scroller'), fx:pane.querySelector('.fx'), vw:ph.w, vh:ph.h};
   }
-  if(!showPC&&!showM) panes.innerHTML='<div class="empty">选择视图</div>';
+  for(const o of Object.values(mounted)){ fillCount[o.key]=Math.max(fillCount[o.key], o.key==='pc'?36:30); o.sc.addEventListener('scroll',()=>autoLoad(o),{passive:true}); }
   render(); fit();
 }
 function fit(){
@@ -443,137 +477,61 @@ function render(){
   if(mounted.m){ const o=mounted.m; const r=renderM(o.vw,o.vh); o.sc.innerHTML=r.body; o.fx.innerHTML=r.fixed; }
 }
 
-/* ================= toolbar ================= */
-function seg(key, opts){ return `<div class="seg" data-key="${key}">${opts.map(([v,l])=>`<button data-v="${v}" class="${st[key]===v?'on':''}">${l}</button>`).join('')}</div>`; }
-function renderToolbar(){
-  document.getElementById('toolbar').innerHTML = `
-    ${seg('view',[['both','并排'],['pc','PC'],['m','手机']])}
-    ${seg('theme',[['light','浅色'],['dark','深色']])}
-    ${seg('lang',[['zh','中文'],['en','English']])}
-    <span class="lbl">PC</span><select data-key="pc">${PCS.map(([w,h])=>`<option value="${w}x${h}" ${st.pc===`${w}x${h}`?'selected':''}>${w}×${h}${w<1400?' · 3列':w<1740?' · 4列':' · 5列'}</option>`).join('')}</select>
-    <span class="lbl">手机</span><select data-key="phone">${Object.entries(PHONES).map(([k,p])=>`<option value="${k}" ${st.phone===k?'selected':''}>${p.n}</option>`).join('')}</select>
-    <span class="sp"></span>
-    <button class="btn sm" id="scrollTop">回到顶部</button>`;
+/* infinite scroll: load more filler covers near the bottom, like IG */
+function autoLoad(o){
+  const sc=o.sc; if(sc.scrollTop+sc.clientHeight < sc.scrollHeight-900) return;
+  const grid=sc.querySelector('.grid'); if(!grid) return;
+  const cols = o.key==='pc' ? pcLayout(o.vw).cols : 3; const n=cols*4; const start=fillCount[o.key];
+  fillCount[o.key]+=n;
+  grid.insertAdjacentHTML('beforeend', Array.from({length:n},(_,k)=>tileHTML({f:start+k}, o.key)).join(''));
 }
-document.getElementById('toolbar').addEventListener('click',e=>{
-  const b=e.target.closest('.seg button'); if(b){ const k=b.parentElement.dataset.key; st[k]=b.dataset.v; save(); renderToolbar(); if(k==='lang') render(); else mountStage(); return; }
-  if(e.target.id==='scrollTop'){ for(const o of Object.values(mounted||{})) o.sc.scrollTo({top:0,behavior:'smooth'}); }
-});
-document.getElementById('toolbar').addEventListener('change',e=>{ const k=e.target.dataset.key; if(!k) return; st[k]=e.target.value; save(); mountStage(); });
 
-/* ================= panel ================= */
-const panel=document.getElementById('panel');
-function renderPanel(){
-  const pr=st.profile;
-  const fld=(k,l,ph='')=>`<div class="row"><label>${l}</label><input type="text" data-p="${k}" value="${esc(pr[k])}" placeholder="${ph}"></div>`;
-  const posts = st.posts.map((p,i)=>{
-    const r=p.w/p.h; const warn = Math.abs(r-0.75)>0.01 ? `<span class="warn">${p.w}×${p.h}（${r>0.75?'左右':'上下'}会被裁）</span>` : `${p.w}×${p.h} · 3:4 ✓`;
-    return `<div class="item ${st.selected===p.id?'sel':''}" data-id="${p.id}" draggable="true">
-      <div class="th"><img src="${blobURL(p.blob)}" style="object-position:${p.px??50}% ${p.py??50}%"><i>${i+1}</i></div>
-      <div class="meta"><div class="nm" title="${esc(p.name)}">${esc(p.name)}</div><div class="nm">${warn}</div>
-        <div style="display:flex;gap:6px;align-items:center"><select data-f="type"><option value="post" ${p.type==='post'?'selected':''}>图片</option><option value="reel" ${p.type==='reel'?'selected':''}>Reels</option><option value="carousel" ${p.type==='carousel'?'selected':''}>多图</option></select>
-          <label class="chk" style="margin:0"><input type="checkbox" data-f="pinned" ${p.pinned?'checked':''}>置顶</label></div>
-        ${Math.abs(r-0.75)>0.01?`<div class="ctr">${r>0.75?'水平':'垂直'}<input type="range" min="0" max="100" value="${r>0.75?(p.px??50):(p.py??50)}" data-f="${r>0.75?'px':'py'}"></div>`:''}
-      </div>
-      <div class="acts"><button class="btn sm" data-a="replace" title="替换图片">换</button><button class="btn sm danger" data-a="del" title="删除">✕</button></div></div>`;
-  }).join('');
-  panel.innerHTML = `
-    <h1>IG 封面预览器</h1>
-    <p class="hint">按 2026 年 12 月 Instagram 当前版本复刻：主页网格 3:4 竖格。PC 网页端尺寸实测自 instagram.com，手机端按 iPhone 16 Pro App 截图逐点测量。所有图片只存在你本机浏览器里，不会上传。</p>
-    <div class="sec"><h2>封面 / 帖子（按顺序从左上开始排）</h2>
-      <div class="drop" id="drop"><b>点击或拖入图片</b>支持多选，也可以直接 ⌘V 粘贴；建议 1080×1440（3:4）</div>
-      <div class="list" id="postList">${posts}</div>
-      <div class="row" style="margin-top:10px"><label>补位灰格</label><input type="text" data-s="placeholders" value="${st.placeholders}" style="width:60px;flex:none"><span style="color:var(--ui-sub);font-size:12px">总格数不足时补灰格</span></div>
-      ${st.posts.length?'<button class="btn sm danger" data-a="clearPosts">清空全部封面</button>':''}
-    </div>
-    <div class="sec"><h2>账号资料</h2>
-      <div class="avatar-pick"><div class="th" data-a="avatar">${pr.avatar?`<img src="${blobURL(pr.avatar)}">`:''}</div>
-        <div style="flex:1"><div class="row" style="margin:0 0 6px"><label>故事圈</label><select data-p="story"><option value="unseen" ${pr.story==='unseen'?'selected':''}>彩色（有新快拍）</option><option value="seen" ${pr.story==='seen'?'selected':''}>灰色（已看）</option><option value="none" ${pr.story==='none'?'selected':''}>无</option></select></div>
-        <span style="font-size:11px;color:var(--ui-sub)">点圆圈换头像</span></div></div>
-      ${fld('username','用户名')}
-      <label class="chk"><input type="checkbox" data-p="verified" ${pr.verified?'checked':''}>蓝 V 认证</label>
-      ${fld('name','名称')}${fld('category','类别','如 软件 / 数字创作者')}
-      <div class="row"><label>简介</label><textarea data-p="bio">${esc(pr.bio)}</textarea></div>
-      ${fld('link','链接')}${fld('linkMore','更多链接数','0 = 不显示')}
-      ${fld('posts','帖子数')}${fld('followers','粉丝数','如 2.1万 / 21K')}${fld('following','关注数')}
-      <div class="row"><label>访客视角</label><select data-p="relation"><option value="following" ${pr.relation==='following'?'selected':''}>已关注 · 发消息</option><option value="follow" ${pr.relation==='follow'?'selected':''}>关注（蓝）· 发消息</option><option value="self" ${pr.relation==='self'?'selected':''}>自己的主页 · 编辑主页</option></select></div>
-    </div>
-    <div class="sec"><h2>精选快拍</h2>
-      ${st.highlights.map(h=>`<div class="hl-item" data-hid="${h.id}"><div class="th" data-a="hlImg">${h.img?`<img src="${blobURL(h.img)}">`:'+'}</div><input type="text" data-h="name" value="${esc(h.name)}"><button class="btn sm danger" data-a="hlDel">✕</button></div>`).join('')}
-      <button class="btn sm" data-a="hlAdd">+ 添加精选</button>
-    </div>
-    <div class="sec"><h2>显示</h2><div class="chks">
-      <label class="chk"><input type="checkbox" data-s="statusBar" ${st.statusBar?'checked':''}>手机状态栏/灵动岛</label>
-      <label class="chk"><input type="checkbox" data-s="tabBar" ${st.tabBar?'checked':''}>手机底部导航栏</label>
-      <label class="chk"><input type="checkbox" data-s="translate" ${st.translate?'checked':''}>手机"查看翻译"</label>
-      <label class="chk"><input type="checkbox" data-s="pill" ${st.pill?'checked':''}>PC 右下角消息浮窗</label></div>
-      <button class="btn sm danger" data-a="resetAll" style="margin-top:6px">全部重置</button>
-    </div>`;
-}
-let oneTarget=null;
-const fileOne=document.getElementById('fileOne'), filePosts=document.getElementById('filePosts');
-panel.addEventListener('input',e=>{
-  const el=e.target;
-  if(el.dataset.p){ st.profile[el.dataset.p]= el.type==='checkbox'?el.checked:el.value; save(); render(); if(el.dataset.p==='username') document.querySelectorAll('.browser .url').forEach(u=>u.textContent=`instagram.com/${st.profile.username}/`); return; }
-  if(el.dataset.s){ st[el.dataset.s]= el.type==='checkbox'?el.checked:(el.dataset.s==='placeholders'?Math.max(0,Math.min(60,parseInt(el.value)||0)):el.value); save(); render(); return; }
-  if(el.dataset.h){ const h=st.highlights.find(x=>x.id===el.closest('[data-hid]').dataset.hid); h.name=el.value; save(); render(); return; }
-  if(el.dataset.f){ const p=st.posts.find(x=>x.id===el.closest('.item').dataset.id); const f=el.dataset.f; p[f]= el.type==='checkbox'?el.checked:(f==='px'||f==='py'?+el.value:el.value);
-    if(f==='px'||f==='py'){ el.closest('.item').querySelector('.th img').style.objectPosition=`${p.px??50}% ${p.py??50}%`; } else renderPanel();
-    save(); render(); }
-});
-panel.addEventListener('click',async e=>{
+/* theme follows the system */
+const mq=matchMedia('(prefers-color-scheme: dark)');
+const qTheme=new URLSearchParams(location.search).get('theme');
+function applyTheme(){ st.theme = qTheme || (mq.matches?'dark':'light'); }
+mq.addEventListener('change',()=>{ applyTheme(); mountStage(); });
+
+function updateDock(){ const n=st.posts.length; document.getElementById('dockN').textContent = n?`已放 ${n} 张 · 可拖动排序`:''; document.querySelector('.dock .clr').hidden=!n; }
+const filePosts=document.getElementById('filePosts');
+document.getElementById('dock').addEventListener('click',e=>{
   const a=e.target.closest('[data-a]')?.dataset.a;
-  if(e.target.closest('#drop')){ filePosts.click(); return; }
-  const item=e.target.closest('.item');
-  if(!a && item){ st.selected=item.dataset.id; renderPanel(); render(); return; }
-  if(!a) return;
-  if(a==='del'){ st.posts=st.posts.filter(p=>p.id!==item.dataset.id); save(); renderPanel(); render(); }
-  if(a==='replace'){ oneTarget={kind:'post',id:item.dataset.id}; fileOne.click(); }
-  if(a==='avatar'){ oneTarget={kind:'avatar'}; fileOne.click(); }
-  if(a==='hlImg'){ oneTarget={kind:'hl',id:e.target.closest('[data-hid]').dataset.hid}; fileOne.click(); }
-  if(a==='hlDel'){ st.highlights=st.highlights.filter(h=>h.id!==e.target.closest('[data-hid]').dataset.hid); save(); renderPanel(); render(); }
-  if(a==='hlAdd'){ st.highlights.push({id:uid(),name:'新精选',img:null}); save(); renderPanel(); render(); }
-  if(a==='clearPosts'){ if(confirm('清空所有已上传的封面？')){ st.posts=[]; save(); renderPanel(); render(); } }
-  if(a==='resetAll'){ if(confirm('重置全部设置和图片？')){ st=structuredClone(DEFAULT); save(); renderToolbar(); renderPanel(); mountStage(); } }
-});
-fileOne.addEventListener('change',async()=>{
-  const f=fileOne.files[0]; fileOne.value=''; if(!f||!oneTarget) return;
-  const im=await importImage(f);
-  if(oneTarget.kind==='avatar') st.profile.avatar=im.blob;
-  if(oneTarget.kind==='hl') st.highlights.find(h=>h.id===oneTarget.id).img=im.blob;
-  if(oneTarget.kind==='post'){ const p=st.posts.find(x=>x.id===oneTarget.id); Object.assign(p,{blob:im.blob,w:im.w,h:im.h,name:im.name,px:50,py:50}); }
-  save(); renderPanel(); render();
+  if(a==='upload') filePosts.click();
+  if(a==='clear' && confirm('清空已上传的封面？')){ st.posts=[]; save(); render(); updateDock(); }
 });
 async function addFiles(files){
   const imgs=[...files].filter(f=>f.type.startsWith('image/')); if(!imgs.length) return;
   toast(`导入 ${imgs.length} 张…`);
-  for(const f of imgs){ const im=await importImage(f); st.posts.push({id:uid(),blob:im.blob,w:im.w,h:im.h,name:im.name,type:'post',pinned:false,px:50,py:50}); }
-  save(); renderPanel(); render(); toast(`已添加 ${imgs.length} 张`);
+  const added=[];
+  for(const f of imgs){ const im=await importImage(f); added.push({id:uid(),blob:im.blob,w:im.w,h:im.h,name:im.name,type:'post',pinned:false,px:50,py:50}); }
+  st.posts=[...added,...st.posts]; // newest upload goes top-left, like a new post
+  save(); render(); updateDock(); toast(`已添加 ${imgs.length} 张`);
+  for(const o of Object.values(mounted||{})) o.sc.scrollTo({top:0,behavior:'smooth'});
 }
 filePosts.addEventListener('change',()=>{ addFiles(filePosts.files); filePosts.value=''; });
-document.addEventListener('paste',e=>{ const fs=[...(e.clipboardData?.files||[])]; if(fs.length && !e.target.closest('input,textarea')){ e.preventDefault(); addFiles(fs); } });
+document.addEventListener('paste',e=>{ const fs=[...(e.clipboardData?.files||[])]; if(fs.length){ e.preventDefault(); addFiles(fs); } });
 
-/* drag & drop: files onto the page, reorder within list and preview grids */
-let dragId=null;
+/* drag & drop: files anywhere; reorder covers inside the grids */
+let dragId=null; const mask=document.getElementById('dropmask');
 document.addEventListener('dragover',e=>{ e.preventDefault(); const isFile=[...(e.dataTransfer?.types||[])].includes('Files');
-  if(isFile){ document.getElementById('drop')?.classList.add('over'); return; }
+  if(isFile){ mask.classList.add('on'); return; }
   document.querySelectorAll('.dropbefore').forEach(x=>x.classList.remove('dropbefore'));
-  const t=e.target.closest('.item[data-id], .tile[data-id]'); if(dragId && t && t.dataset.id!==dragId) t.classList.add('dropbefore'); });
-document.addEventListener('dragleave',e=>{ if(!e.relatedTarget) document.getElementById('drop')?.classList.remove('over'); });
-document.addEventListener('drop',e=>{ e.preventDefault(); document.getElementById('drop')?.classList.remove('over'); document.querySelectorAll('.dropbefore').forEach(x=>x.classList.remove('dropbefore'));
+  const t=e.target.closest('.tile[data-id]'); if(dragId && t && t.dataset.id!==dragId) t.classList.add('dropbefore'); });
+document.addEventListener('dragleave',e=>{ if(!e.relatedTarget) mask.classList.remove('on'); });
+document.addEventListener('drop',e=>{ e.preventDefault(); mask.classList.remove('on'); document.querySelectorAll('.dropbefore').forEach(x=>x.classList.remove('dropbefore'));
   if(e.dataTransfer.files?.length){ addFiles(e.dataTransfer.files); return; }
-  const t=e.target.closest('.item[data-id], .tile[data-id]');
-  if(dragId){ const from=st.posts.findIndex(p=>p.id===dragId); const moved=st.posts.splice(from,1)[0];
-    let to = t? st.posts.findIndex(p=>p.id===t.dataset.id) : st.posts.length; if(to<0) to=st.posts.length; st.posts.splice(to,0,moved); dragId=null; save(); renderPanel(); render(); }
+  if(dragId){ const t=e.target.closest('.tile[data-id]'); const from=st.posts.findIndex(p=>p.id===dragId); const moved=st.posts.splice(from,1)[0];
+    let to = t? st.posts.findIndex(p=>p.id===t.dataset.id) : st.posts.length; if(to<0) to=st.posts.length; st.posts.splice(to,0,moved); dragId=null; save(); render(); }
 });
-document.addEventListener('dragstart',e=>{ const t=e.target.closest?.('.item[data-id], .tile[data-id]'); if(!t) return; dragId=t.dataset.id; t.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',dragId); });
+document.addEventListener('dragstart',e=>{ const t=e.target.closest?.('.tile[data-id]'); if(!t) return; dragId=t.dataset.id; t.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',dragId); });
 document.addEventListener('dragend',()=>{ dragId=null; document.querySelectorAll('.dragging,.dropbefore').forEach(x=>x.classList.remove('dragging','dropbefore')); });
-panes.addEventListener('click',e=>{ const t=e.target.closest('.tile[data-id]'); if(!t) return; st.selected = st.selected===t.dataset.id?null:t.dataset.id; renderPanel(); render(); document.querySelector(`.item[data-id="${st.selected}"]`)?.scrollIntoView({block:'nearest',behavior:'smooth'}); });
+panes.addEventListener('click',e=>{ const d=e.target.closest('[data-del]'); if(!d) return; e.stopPropagation(); st.posts=st.posts.filter(p=>p.id!==d.dataset.del); save(); render(); updateDock(); });
+let lastNarrow=innerWidth<900; addEventListener('resize',()=>{ const n=innerWidth<900; if(n!==lastNarrow){ lastNarrow=n; mountStage(); } });
 
 /* ================= boot ================= */
 (async()=>{
-  try{ const saved=await idb.get('state'); if(saved){ st={...structuredClone(DEFAULT),...saved,profile:{...DEFAULT.profile,...saved.profile}}; } }catch(e){ console.warn(e); }
-  renderToolbar(); renderPanel(); mountStage();
+  try{ const saved=await idb.get('state'); if(saved?.posts) st.posts=saved.posts; }catch(e){ console.warn(e); }
+  applyTheme(); mountStage(); updateDock();
 })();
 </script>
 </body>
