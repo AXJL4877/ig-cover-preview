@@ -205,7 +205,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .dropmask.on{display:flex}
 .ig .tile .del{position:absolute;left:6px;top:6px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:15px;line-height:24px;padding:0;cursor:pointer;display:none;z-index:2}
 .ig .tile:hover .del{display:block}
-.ig .tile[data-id]{cursor:grab}
+.ig .tile[data-id]{cursor:grab;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.ig .tile.drag-src{opacity:.18}
+.ig .tile.drag-src .del{display:none}
+.drag-ghost{position:fixed;left:0;top:0;z-index:100;pointer-events:none;overflow:hidden;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 2px #4a5df9;transform-origin:0 0;will-change:transform}
+.drag-ghost img{width:100%;height:100%;object-fit:cover;display:block}
+body.sorting,body.sorting *{cursor:grabbing!important;user-select:none!important}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2c3035;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
 .toast.on{opacity:1}
 </style>
@@ -359,7 +364,7 @@ function tileHTML(it, mode){
   if(p.pinned) ov = `<div class="ov" style="${pc?'top:8px;right:8.5px':'top:6.6px;right:6.9px'}">${I.pin(pc?20:18)}</div>`;
   else if(p.type==='reel') ov = `<div class="ov" style="${pc?'top:8px;right:8.5px':'top:6.4px;right:8px'}">${I.clip(pc?20:15)}</div>`;
   else if(p.type==='carousel') ov = `<div class="ov" style="${pc?'top:8px;right:8.5px':'top:6.4px;right:7.5px'}">${I.carousel(pc?20:16)}</div>`;
-  return `<div class="tile" data-id="${p.id}" draggable="true"><img src="${src}" style="object-position:${p.px??50}% ${p.py??50}%">${ov}<button class="del" data-del="${p.id}" title="删除">×</button></div>`;
+  return `<div class="tile" data-id="${p.id}"><img draggable="false" src="${src}" style="object-position:${p.px??50}% ${p.py??50}%">${ov}<button class="del" data-del="${p.id}" title="删除">×</button></div>`;
 }
 function buttonsHTML(mode){
   const t=L[st.lang], r=st.profile.relation, m=mode==='m';
@@ -492,7 +497,7 @@ const qTheme=new URLSearchParams(location.search).get('theme');
 function applyTheme(){ st.theme = qTheme || (mq.matches?'dark':'light'); }
 mq.addEventListener('change',()=>{ applyTheme(); mountStage(); });
 
-function updateDock(){ const n=st.posts.length; document.getElementById('dockN').textContent = n?`已放 ${n} 张 · 可拖动排序`:''; document.querySelector('.dock .clr').hidden=!n; }
+function updateDock(){ const n=st.posts.length; document.getElementById('dockN').textContent = n?`已放 ${n} 张 · 按住封面拖动排序`:''; document.querySelector('.dock .clr').hidden=!n; }
 const filePosts=document.getElementById('filePosts');
 document.getElementById('dock').addEventListener('click',e=>{
   const a=e.target.closest('[data-a]')?.dataset.a;
@@ -511,21 +516,74 @@ async function addFiles(files){
 filePosts.addEventListener('change',()=>{ addFiles(filePosts.files); filePosts.value=''; });
 document.addEventListener('paste',e=>{ const fs=[...(e.clipboardData?.files||[])]; if(fs.length){ e.preventDefault(); addFiles(fs); } });
 
-/* drag & drop: files anywhere; reorder covers inside the grids */
-let dragId=null; const mask=document.getElementById('dropmask');
-document.addEventListener('dragover',e=>{ e.preventDefault(); const isFile=[...(e.dataTransfer?.types||[])].includes('Files');
-  if(isFile){ mask.classList.add('on'); return; }
-  document.querySelectorAll('.dropbefore').forEach(x=>x.classList.remove('dropbefore'));
-  const t=e.target.closest('.tile[data-id]'); if(dragId && t && t.dataset.id!==dragId) t.classList.add('dropbefore'); });
+/* drag & drop files anywhere on the page */
+const mask=document.getElementById('dropmask');
+document.addEventListener('dragover',e=>{ e.preventDefault(); if([...(e.dataTransfer?.types||[])].includes('Files')) mask.classList.add('on'); });
 document.addEventListener('dragleave',e=>{ if(!e.relatedTarget) mask.classList.remove('on'); });
-document.addEventListener('drop',e=>{ e.preventDefault(); mask.classList.remove('on'); document.querySelectorAll('.dropbefore').forEach(x=>x.classList.remove('dropbefore'));
-  if(e.dataTransfer.files?.length){ addFiles(e.dataTransfer.files); return; }
-  if(dragId){ const t=e.target.closest('.tile[data-id]'); const from=st.posts.findIndex(p=>p.id===dragId); const moved=st.posts.splice(from,1)[0];
-    let to = t? st.posts.findIndex(p=>p.id===t.dataset.id) : st.posts.length; if(to<0) to=st.posts.length; st.posts.splice(to,0,moved); dragId=null; save(); render(); }
+document.addEventListener('drop',e=>{ e.preventDefault(); mask.classList.remove('on'); if(e.dataTransfer.files?.length) addFiles(e.dataTransfer.files); });
+
+/* drag-sort covers in the grid: live reflow, auto-scroll, works in both views (long-press on touch) */
+let drag=null, suppressClick=false;
+panes.addEventListener('pointerdown',e=>{
+  if(e.button!==0 || drag) return;
+  const t=e.target.closest('.tile[data-id]'); if(!t || e.target.closest('.del')) return;
+  const o=Object.values(mounted||{}).find(m=>m.sc.contains(t)); if(!o) return;
+  drag={t,o,grid:t.parentElement,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,started:false,touch:e.pointerType==='touch',timer:0,raf:0};
+  if(drag.touch) drag.timer=setTimeout(()=>{ if(drag && !drag.started) startDrag(); },260);
+  else e.preventDefault();
 });
-document.addEventListener('dragstart',e=>{ const t=e.target.closest?.('.tile[data-id]'); if(!t) return; dragId=t.dataset.id; t.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',dragId); });
-document.addEventListener('dragend',()=>{ dragId=null; document.querySelectorAll('.dragging,.dropbefore').forEach(x=>x.classList.remove('dragging','dropbefore')); });
-panes.addEventListener('click',e=>{ const d=e.target.closest('[data-del]'); if(!d) return; e.stopPropagation(); st.posts=st.posts.filter(p=>p.id!==d.dataset.del); save(); render(); updateDock(); });
+function startDrag(){
+  const d=drag, r=d.t.getBoundingClientRect(); d.started=true; d.ox=d.sx-r.left; d.oy=d.sy-r.top;
+  const g=document.createElement('div'); g.className='drag-ghost'; g.style.width=r.width+'px'; g.style.height=r.height+'px';
+  const img=d.t.querySelector('img'); g.innerHTML=`<img src="${img.src}" style="object-position:${img.style.objectPosition}">`;
+  g.style.transformOrigin=`${d.ox}px ${d.oy}px`; document.body.appendChild(g); d.ghost=g; moveGhost();
+  d.t.classList.add('drag-src'); document.body.classList.add('sorting');
+  const loop=()=>{ if(!drag) return; autoScroll(); drag.raf=requestAnimationFrame(loop); }; d.raf=requestAnimationFrame(loop);
+}
+function moveGhost(){ const d=drag; d.ghost.style.transform=`translate(${d.x-d.ox}px,${d.y-d.oy}px) scale(1.06)`; }
+function autoScroll(){
+  const d=drag, sc=d.o.sc, r=sc.getBoundingClientRect(), edge=56; let v=0;
+  if(d.y<r.top+edge) v=-Math.min(1,(r.top+edge-d.y)/edge); else if(d.y>r.bottom-edge) v=Math.min(1,(d.y-(r.bottom-edge))/edge);
+  if(v){ const before=sc.scrollTop; sc.scrollTop+=v*v*18/d.o.s; if(sc.scrollTop!==before) updateTarget(); }
+}
+function updateTarget(){
+  const d=drag, s=d.o.s, gr=d.grid.getBoundingClientRect(), first=d.grid.firstElementChild;
+  const cw=first.offsetWidth+1, ch=first.offsetHeight+1, cols=d.o.key==='pc'?pcLayout(d.o.vw).cols:3;
+  const lx=(d.x-gr.left)/s, ly=(d.y-gr.top)/s;
+  const col=Math.max(0,Math.min(cols-1,Math.floor(lx/cw))), row=Math.max(0,Math.floor(ly/ch));
+  const n=d.grid.querySelectorAll('.tile[data-id]').length;
+  moveTo(Math.max(0,Math.min(n-1,row*cols+col)));
+}
+function moveTo(idx){
+  const d=drag, kids=[...d.grid.children], cur=kids.indexOf(d.t); if(idx===cur) return;
+  const affected=kids.slice(Math.min(cur,idx),Math.max(cur,idx)+1).filter(k=>k!==d.t);
+  const sr=d.o.sc.getBoundingClientRect();
+  const vis=affected.filter(k=>{const b=k.getBoundingClientRect(); return b.bottom>sr.top-200 && b.top<sr.bottom+200;});
+  const before=new Map(vis.map(k=>[k,k.getBoundingClientRect()]));
+  if(idx>cur) kids[idx].after(d.t); else kids[idx].before(d.t);
+  for(const k of vis){ const a=before.get(k), b=k.getBoundingClientRect(); k.style.transition='none'; k.style.transform=`translate(${(a.left-b.left)/d.o.s}px,${(a.top-b.top)/d.o.s}px)`; }
+  requestAnimationFrame(()=>{ for(const k of vis){ k.style.transition='transform .2s cubic-bezier(.2,.8,.2,1)'; k.style.transform=''; } });
+}
+addEventListener('pointermove',e=>{
+  if(!drag) return; drag.x=e.clientX; drag.y=e.clientY;
+  const dist=Math.hypot(drag.x-drag.sx,drag.y-drag.sy);
+  if(!drag.started){ if(drag.touch){ if(dist>8){ clearTimeout(drag.timer); drag=null; } return; } if(dist<4) return; startDrag(); }
+  moveGhost(); updateTarget();
+});
+addEventListener('touchmove',e=>{ if(drag?.started) e.preventDefault(); },{passive:false});
+function endDrag(cancel){
+  if(!drag) return; const d=drag; drag=null; clearTimeout(d.timer); cancelAnimationFrame(d.raf);
+  if(!d.started) return;
+  d.ghost.remove(); d.t.classList.remove('drag-src'); document.body.classList.remove('sorting'); suppressClick=true; setTimeout(()=>suppressClick=false,0);
+  const ids=[...d.grid.querySelectorAll('.tile[data-id]')].map(x=>x.dataset.id);
+  const changed = ids.join()!==orderedPosts().map(p=>p.id).join();
+  if(!cancel && changed){ const map=new Map(st.posts.map(p=>[p.id,p])); st.posts=ids.map(id=>map.get(id)); save(); }
+  render();
+}
+addEventListener('pointerup',()=>endDrag(false));
+addEventListener('pointercancel',()=>endDrag(true));
+addEventListener('keydown',e=>{ if(e.key==='Escape') endDrag(true); });
+panes.addEventListener('click',e=>{ if(suppressClick) return; const d=e.target.closest('[data-del]'); if(!d) return; e.stopPropagation(); st.posts=st.posts.filter(p=>p.id!==d.dataset.del); save(); render(); updateDock(); });
 let lastNarrow=innerWidth<900; addEventListener('resize',()=>{ const n=innerWidth<900; if(n!==lastNarrow){ lastNarrow=n; mountStage(); } });
 
 /* ================= boot ================= */
