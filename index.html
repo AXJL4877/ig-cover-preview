@@ -127,7 +127,7 @@ details.sec>.bd{padding:0 0 10px;animation:secin .25s ease}
 .toolbar select{background:var(--ui-field);border:1px solid var(--ui-line);border-radius:6px;padding:4px 6px}
 .toolbar .sp{flex:1}
 .toolbar .lbl{color:var(--ui-sub);font-size:12px;margin-left:6px}
-.panes{flex:1;min-height:0;display:flex;gap:0;padding:60px 20px 76px;align-items:center;justify-content:center;overflow:hidden;transition:opacity .2s ease,transform .2s ease}
+.panes{flex:1;min-height:0;display:flex;gap:0;padding:calc(60px + var(--rh,0px)) 20px 92px;align-items:center;justify-content:center;overflow:hidden;transition:opacity .2s ease,transform .2s ease}
 .panes.swap{opacity:0;transform:scale(.985)}
 .pane{display:flex;flex-direction:column;align-items:center;flex:none;padding:0 12px;overflow:hidden}
 .pane.off{opacity:0;padding:0;pointer-events:none}
@@ -424,15 +424,48 @@ details.sec>.bd{padding:0 0 10px;animation:secin .25s ease}
 .solo .pane{padding:0}
 .solo .device{padding:0;border-radius:0;box-shadow:none;background:none}.solo .device .screen{border-radius:0}
 .solo .browser{border-radius:0;box-shadow:none}
-.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(32,34,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:6px 6px 6px 6px;z-index:50;box-shadow:0 8px 30px rgba(0,0,0,.35)}
-.dock button{border:0;cursor:pointer;border-radius:999px;font-size:14px;font-weight:600}
+.dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100vw - 24px);background:rgba(32,34,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:4px;z-index:50;box-shadow:0 8px 30px rgba(0,0,0,.35);white-space:nowrap}
+.dock button{border:0;cursor:pointer;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;flex:none}
 .dock .up{background:#4a5df9;color:#fff;padding:9px 18px}
 .dock .up:hover{background:#5b6cff}
-.dock .n{color:#9aa0a6;font-size:12px}
+.dock .n{color:#9aa0a6;font-size:12px;white-space:nowrap;flex:none;padding:0 4px}
 .dock .n:empty{display:none}
 .dock .clr{background:none;color:#9aa0a6;padding:9px 12px 9px 2px}
 .dock .clr:hover{color:#ff8b8e}
-.solo .dock{display:none}
+.solo .dock,.solo .rhythm{display:none}
+.pip{position:absolute;left:0;top:0;bottom:0;width:5px;z-index:2;pointer-events:none;box-shadow:1px 0 0 rgba(0,0,0,.35)}
+.rhythm{position:fixed;top:58px;left:calc(var(--dw) + 14px);z-index:43;display:flex;align-items:center;gap:12px;max-width:min(680px,calc(100vw - var(--dw) - 28px));background:rgba(32,34,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:7px 10px 7px 8px;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+.rhythm[hidden]{display:none}
+.rhythm .cells{display:grid;gap:3px;flex:none}
+.rhythm .cells i{width:11px;height:15px;border-radius:2px;display:block;background:#2a2e33;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.rhythm .meta{min-width:0}
+.rhythm .lg{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:#c9cdd3;font-weight:600}
+.rhythm .dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:1px}
+.rhythm .note{margin-top:2px;font-size:11px;color:#9aa0a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .grp.off{opacity:.32;pointer-events:none}
+.lib{display:none;flex:1;min-height:0;overflow:auto;padding:108px 28px 100px}
+.lib.on{display:block}
+.libhead h2{margin:0 0 4px;font-size:16px;font-weight:700}
+.libhead p{margin:0 0 14px;max-width:640px;color:var(--ui-sub);font-size:12px;line-height:1.65}
+.lib .bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;position:sticky;top:0;z-index:2;padding-bottom:8px;background:linear-gradient(var(--ui-bg) 70%,transparent)}
+.lib .bar button{border:1px solid var(--ui-line);background:var(--ui-field);color:var(--ui-sub);border-radius:999px;padding:5px 10px;cursor:pointer;font-size:12px;font-weight:600}
+.lib .bar button.on{background:#3a3f46;color:#fff;border-color:transparent}
+.lib .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,200px));gap:12px;align-items:start}
+.lib .empty{margin:48px auto;text-align:center;max-width:360px;line-height:1.7}
+.lcard{background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:10px;overflow:hidden}
+.lcard.sel{border-color:var(--ui-acc);box-shadow:0 0 0 1px var(--ui-acc)}
+.lcard .th{position:relative;aspect-ratio:3/4;background:#000;cursor:pointer}
+.lcard .th img{width:100%;height:100%;object-fit:cover;display:block}
+.lcard .badge{position:absolute;left:8px;top:8px;font-size:11px;font-weight:700;color:#1a1c1f;background:var(--c,#5c6168);border-radius:4px;padding:1px 6px}
+.lcard .ref{position:absolute;right:8px;top:8px;font-size:11px;font-weight:700;color:#1a1c1f;background:#f3e27a;border-radius:4px;padding:1px 6px}
+.lcard .bd{padding:8px 8px 10px}
+.lcard .nm{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcard .sub{margin-top:2px;font-size:11px;color:var(--ui-sub)}
+.lcard .ops{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.lcard select,.lcard input{width:100%;background:var(--ui-field);border:1px solid var(--ui-line);border-radius:6px;padding:4px 6px;font-size:12px;outline:none}
+.lcard .row2{display:flex;gap:6px}
+.lcard .row2 .btn{flex:1}
+.panel .seg button{flex:1;padding:4px 0;font-size:12px}
 .dock .sy{color:#7d838a;font-size:12px;padding-right:12px;white-space:nowrap}
 .dock .sy:empty{display:none}
 .dock .sy[data-s=ok]::before{content:"● ";color:#3ccf6e}
@@ -457,6 +490,7 @@ body.sorting,body.sorting *{cursor:grabbing!important;user-select:none!important
   <div class="drawer"><aside class="panel" id="panel"></aside></div>
   <main class="stage">
     <div class="panes" id="panes"></div>
+    <div class="lib" id="lib"></div>
   </main>
 </div>
 <div class="topbar" id="topbar">
@@ -471,10 +505,11 @@ body.sorting,body.sorting *{cursor:grabbing!important;user-select:none!important
   </div>
   <div class="grp" data-g="lang"><button data-v="zh">中文</button><button data-v="en">EN</button></div>
 </div>
+<div class="rhythm" id="rhythm" hidden></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="x-home" viewBox="0 0 24 24"><path fill="currentColor" d="M20.768 7.934a4 4 0 0 0-1.825-2.153l-5-2.778-.055-.03a4 4 0 0 0-3.83.03l-5 2.778A4 4 0 0 0 3 9.278v7.646q0 .1.005.2A4 4 0 0 0 7 20.924h10q.1 0 .2-.005a4 4 0 0 0 3.8-3.995V9.243a4 4 0 0 0-.232-1.309m-9.776-3.452a2 2 0 0 1 2.016 0l5.2 3.033a2 2 0 0 1 .992 1.728v7.881a2 2 0 0 1-2 2H6.8a2 2 0 0 1-2-2V9.243a2 2 0 0 1 .992-1.728z"></path><path fill="currentColor" fill-rule="evenodd" d="M9.72 14.883h-.001l-.002-.003-.003-.003-.004-.006-.007-.008-.001-.002.001.002z" clip-rule="evenodd"></path><path fill="currentColor" d="m9.703 14.863-.001-.002zl.047.045a1.7 1.7 0 0 0 .33.222c.33.176.934.394 1.92.394s1.59-.218 1.92-.394a1.7 1.7 0 0 0 .377-.268.9.9 0 0 1 1.423 1.102l-.035.044-.056.065q-.067.076-.183.18a3.5 3.5 0 0 1-.679.465c-.606.324-1.503.606-2.767.606s-2.16-.282-2.767-.606c-.301-.16-.523-.327-.679-.465a2.5 2.5 0 0 1-.24-.245l-.034-.044a.9.9 0 0 1 1.423-1.101m.016.02-.002-.003-.003-.003-.004-.006-.007-.008z"></path></symbol><symbol id="x-red" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.2a8.2 8.2 0 1 1 0-16.4 8.2 8.2 0 0 1 0 16.4m0 1.8c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10"></path><path fill="currentColor" d="M15.26 12.432a.5.5 0 0 0 0-.864L10.752 8.94a.5.5 0 0 0-.752.432v5.259a.5.5 0 0 0 .752.432z"></path></symbol><symbol id="x-live" viewBox="0 0 24 24"><g ><path d="M10.166 3.5h-.133c-1.734 0-3.128 0-4.223.147-1.134.153-2.082.478-2.833 1.23-.752.751-1.077 1.699-1.23 2.833C1.6 8.805 1.6 10.198 1.6 11.933v.133c0 1.735 0 3.128.147 4.223.153 1.134.478 2.082 1.23 2.834.751.751 1.699 1.077 2.833 1.23 1.095.146 2.489.146 4.224.146h.132c1.735 0 3.128 0 4.223-.147 1.135-.152 2.082-.478 2.834-1.23.672-.671 1.005-1.503 1.177-2.49q.46.245.86.395c.607.223 1.3.33 1.964-.049.727-.413.973-1.147 1.076-1.842.1-.674.1-1.562.1-2.612v-1.049c0-1.05 0-1.938-.1-2.611-.103-.696-.35-1.43-1.076-1.843-.664-.378-1.357-.272-1.964-.048a7 7 0 0 0-.86.394c-.172-.987-.505-1.819-1.177-2.49-.752-.752-1.7-1.077-2.834-1.23-1.095-.147-2.488-.147-4.223-.147M4.249 6.15c.362-.362.866-.593 1.801-.719.961-.13 2.233-.131 4.05-.131s3.088.002 4.05.131c.934.126 1.439.357 1.8.718.47.47.714 1.174.802 2.729l.083 1.477 1.274-.753c.821-.486 1.366-.79 1.774-.94.194-.072.31-.09.373-.091.049-.001.065.007.08.015.012.008.03.018.06.075.038.075.086.214.124.467.078.525.08 1.278.08 2.42v.903c0 1.142-.002 1.895-.08 2.42-.038.254-.085.393-.124.467-.03.057-.048.068-.061.075-.014.008-.03.016-.079.015a1.2 1.2 0 0 1-.373-.09c-.408-.15-.953-.454-1.774-.94l-1.274-.754-.083 1.477c-.088 1.555-.333 2.26-.802 2.729-.361.361-.866.592-1.8.718-.962.13-2.234.131-4.05.131-1.817 0-3.089-.002-4.05-.13-.935-.127-1.44-.358-1.8-.72-.362-.36-.593-.865-.719-1.8-.129-.96-.13-2.233-.13-4.05s.001-3.088.13-4.049c.126-.935.357-1.44.718-1.8M11.7 9.123c.636.37 1.177.685 1.574.98.404.298.809.679.974 1.237.127.43.127.888 0 1.318-.165.557-.57.938-.974 1.237-.397.294-.938.609-1.574.98l-.089.05c-.643.376-1.19.694-1.645.896-.463.206-.999.371-1.569.236a2.32 2.32 0 0 1-1.148-.66c-.404-.425-.53-.97-.586-1.474-.054-.496-.054-1.128-.054-1.873v-.103c0-.744 0-1.377.054-1.872.056-.504.182-1.05.586-1.474.31-.327.71-.557 1.148-.66.57-.136 1.106.03 1.569.235.455.202 1.002.52 1.645.895zm-2.464.698c-.305-.135-.41-.13-.423-.13a.53.53 0 0 0-.26.15c-.008.011-.064.1-.1.43-.043.385-.044.918-.044 1.728s.001 1.342.044 1.727c.036.33.092.419.1.43.07.074.16.126.26.15.014.001.118.005.423-.13.353-.157.814-.424 1.514-.832.692-.403 1.146-.668 1.454-.896.287-.212.319-.302.318-.302v.001a.53.53 0 0 0 0-.297c.004.015-.009-.072-.318-.3-.308-.228-.762-.494-1.454-.897-.7-.408-1.16-.675-1.514-.832"></path></g></symbol><symbol id="x-creator" viewBox="0 0 24 24"><path fill="currentColor" d="M16 4.8A4.2 4.2 0 0 1 20.2 9v6a4.2 4.2 0 0 1-4.2 4.2H8A4.2 4.2 0 0 1 3.8 15V9A4.2 4.2 0 0 1 8 4.8zM8 3a6 6 0 0 0-6 6v6a6 6 0 0 0 6 6h8a6 6 0 0 0 6-6V9a6 6 0 0 0-6-6z"></path><path fill="currentColor" d="M11.1 15a.9.9 0 1 0 1.8 0v-2.1H15a.9.9 0 1 0 0-1.8h-2.1V9a.9.9 0 1 0-1.8 0v2.1H9a.9.9 0 0 0 0 1.8h2.1z"></path></symbol><symbol id="x-notification" viewBox="0 0 24 24"><path fill="currentcolor" d="M20.16 13.9v-2.7c0-3.18-1.99-6.07-4.98-7.3C14.58 2.75 13.35 2 12 2s-2.58.75-3.18 1.9c-3 1.23-4.98 4.12-4.98 7.3v2.69C2.77 14.26 2 15.26 2 16.42c0 1.48 1.24 2.68 2.76 2.68H8.5c.28 1.64 1.73 2.9 3.5 2.9s3.22-1.26 3.5-2.9h3.74c1.52 0 2.76-1.2 2.76-2.68 0-1.16-.77-2.15-1.84-2.52M12 20.2c-.74 0-1.36-.46-1.6-1.1h3.19c-.23.64-.85 1.1-1.59 1.1m7.24-2.9H4.76c-.5 0-.9-.39-.9-.88 0-.48.41-.88.91-.88.51 0 .93-.4.93-.9V11.2c0-2.56 1.67-4.88 4.14-5.76.26-.09.46-.29.56-.54.24-.66.89-1.1 1.61-1.1s1.37.44 1.61 1.1c.09.25.3.45.56.54 2.48.88 4.14 3.19 4.14 5.76v3.44c0 .5.42.9.94.9.5 0 .9.39.9.88a.91.91 0 0 1-.92.88"></path></symbol><symbol id="x-im_chat_tab" viewBox="0 0 24 24"><path fill="currentColor" d="M9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2m-4-8.2c-4.612 0-8.2 3.29-8.2 7.183 0 1.797.572 3.297 2.116 5.286a16.7 16.7 0 0 0 2.608 2.687c.698.567 1.282.929 1.663 1.105a9.974 9.974 0 0 0 .105-.715l.03-.304a.9.9 0 0 1 .968-.902q.353.027.71.027c4.612 0 8.2-3.29 8.2-7.184S16.612 3.8 12 3.8M2 10.983C2 5.894 6.608 2 12 2s10 3.894 10 8.983c0 5.08-4.592 8.97-9.973 8.984l-.023.147-.038.219c-.025.15-.05.304-.076.425-.037.176-.104.464-.28.715-.23.327-.574.504-.957.525-.306.017-.607-.068-.852-.153-.644-.223-1.509-.758-2.413-1.492a18.5 18.5 0 0 1-2.894-2.98C2.784 15.168 2 13.29 2 10.982"></path></symbol><symbol id="x-me" viewBox="0 0 25 24"><path fill="currentColor" d="M15.95 7.5a3.7 3.7 0 1 1-7.4 0 3.7 3.7 0 0 1 7.4 0m1.8 0a5.5 5.5 0 1 0-11 0 5.5 5.5 0 0 0 11 0M2.25 21.005c0-3.4 2.756-6.155 6.155-6.155h7.69c3.4 0 6.155 2.755 6.155 6.155v.093a.9.9 0 0 1-1.8 0v-.093a4.355 4.355 0 0 0-4.355-4.355h-7.69a4.355 4.355 0 0 0-4.355 4.355v.093a.9.9 0 1 1-1.8 0v-.093"/></symbol><symbol id="x-menu" viewBox="0 0 20 20"><path d="M3.25 4.167h13.5a.75.75 0 0 1 0 1.5H3.25a.75.75 0 0 1 0-1.5M3.25 9.25h13.5a.75.75 0 0 1 0 1.5H3.25a.75.75 0 0 1 0-1.5M16.75 14.333H3.25a.75.75 0 0 0 0 1.5h13.5a.75.75 0 0 0 0-1.5"></path></symbol><symbol id="x-search" viewBox="0 0 24 24"><path d="M11.5 3a8.5 8.5 0 0 1 6.613 13.84l3.023 3.024a.9.9 0 1 1-1.272 1.272l-3.024-3.023A8.5 8.5 0 1 1 11.5 3m0 15.2a6.7 6.7 0 1 0 0-13.4 6.7 6.7 0 0 0 0 13.4"></path></symbol><symbol id="x-like" viewBox="0 0 16 16"><path fill="currentColor" fill-opacity=".8" d="M3.256 3.913a3.083 3.083 0 0 0-.003 4.397L8 12.998l4.743-4.684a3.085 3.085 0 0 0 .001-4.4c-.6-.593-1.4-.914-2.233-.914a3.17 3.17 0 0 0-1.91.635L8 4.087l-.601-.452A3.17 3.17 0 0 0 5.489 3c-.834 0-1.634.321-2.233.913m10.19 5.111-4.748 4.69a.996.996 0 0 1-1.397 0L2.549 9.02a4.083 4.083 0 0 1 .004-5.82A4.17 4.17 0 0 1 5.488 2c.907 0 1.787.29 2.512.835A4.17 4.17 0 0 1 10.51 2c1.093 0 2.146.422 2.936 1.202a4.085 4.085 0 0 1 0 5.822"></path></symbol><symbol id="x-lock" viewBox="0 0 20 20"><path fill="currentColor" fill-opacity=".4" d="M11.25 10.833c0 .41-.196.772-.5 1v1.084a.75.75 0 0 1-1.5 0v-1.083a1.25 1.25 0 1 1 2-1"/><path fill="currentColor" fill-opacity=".4" d="M10 1.667A4.083 4.083 0 0 0 5.918 5.75v.168a3.335 3.335 0 0 0-2.583 3.249v5A3.333 3.333 0 0 0 6.667 17.5h6.667a3.333 3.333 0 0 0 3.333-3.333v-5a3.335 3.335 0 0 0-2.583-3.249V5.75a4.083 4.083 0 0 0-4.083-4.083m2.584 4.166H7.417V5.75a2.583 2.583 0 0 1 5.167 0zm-7.75 3.334c0-1.013.82-1.834 1.833-1.834h6.667c1.013 0 1.833.821 1.833 1.834v5c0 1.012-.82 1.833-1.833 1.833H6.667a1.833 1.833 0 0 1-1.833-1.833z"/></symbol><symbol id="x-more" viewBox="0 0 20 20"><path d="M5 10a1.25 1.25 0 1 1-2.5 0A1.25 1.25 0 0 1 5 10M11.25 10a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0M16.25 11.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5"/></symbol><symbol id="x-play-s" viewBox="0 0 12 12"><path fill="#fff" d="m4.401 2.13 5.14 3.06a.947.947 0 0 1 0 1.621L4.401 9.87a.924.924 0 0 1-1.273-.334A.95.95 0 0 1 3 9.059V2.941C3 2.42 3.416 2 3.93 2c.166 0 .328.045.471.13"></path></symbol></svg>
 <div class="cmenu" id="cmenu"></div>
 <div class="handle" id="handle" title="编辑栏：点击开关，或拖动拉出"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 2 5 5-5 5"/></svg></div>
-<div class="dock" id="dock"><button class="ed" data-a="drawer">编辑</button><button class="up" data-a="upload">＋ 上传封面</button><span class="n" id="dockN"></span><button class="clr" data-a="clear" hidden>清空</button><span class="sy" id="sync"></span></div>
+<div class="dock" id="dock"><button class="ed" data-a="drawer">编辑</button><button class="ed" data-a="lib">素材库</button><button class="up" data-a="upload">＋ 上传封面</button><span class="n" id="dockN"></span><button class="clr" data-a="clear" hidden>清空</button><span class="sy" id="sync"></span></div>
 <div class="dropmask" id="dropmask">松手添加封面</div>
 <input type="file" id="filePosts" accept="image/*" multiple hidden>
 <input type="file" id="fileOne" accept="image/*" hidden>
@@ -539,13 +574,15 @@ const L = {
 const PHONES = { '16pro':{n:'iPhone 16 Pro / 17 Pro',w:402,h:874}, '16promax':{n:'iPhone 16 Pro Max / 17 Pro Max',w:440,h:956}, '16':{n:'iPhone 16 / 15 / 14 Pro',w:393,h:852}, '13':{n:'iPhone 13 / 14',w:390,h:844} };
 const PCS = [[1280,800],[1366,768],[1440,900],[1536,864],[1680,1050],[1920,1080]];
 const DEFAULT = {
-  platform:'ig', view:'both', themePref:'auto', seq:null, theme:'light', lang:'zh', pc:'1440x900', phone:'16pro', drawer:false, secs:{cur:true,view:true},
+  platform:'ig', view:'both', themePref:'auto', board:'home', seq:null, theme:'light', lang:'zh', pc:'1440x900', phone:'16pro', drawer:false, secs:{cur:true,view:true,spec:true},
   statusBar:true, tabBar:false, pill:true, translate:false, filler:true, placeholders:12, selected:null,
   profile:{ username:'your.brand', verified:true, name:'Your Brand', category:'数字创作者',
     bio:'AI 视频创作工作室\n合作请私信 @your.brand\n\n每周更新新作品 👇', link:'yourbrand.com/portfolio', linkMore:0,
     posts:'128', followers:'2.1万', following:'56', relation:'following', story:'unseen', avatar:null },
   highlights:[{id:'h1',name:'作品集',img:null},{id:'h2',name:'幕后',img:null},{id:'h3',name:'合作',img:null}],
   posts:[],
+  library:[],
+  spec:{tone:'',design:'',gen:'',lockup:''},
   yt:{name:'',handle:'',verified:true,subs:'',videos:'',desc:'',link:'',linkMore:'',banner:null,avatar:null},
   red:{name:'',redId:'',ip:'',desc:'',follows:'',fans:'',likes:'',avatar:null},
 };
@@ -560,8 +597,16 @@ const idb = (()=>{ let p; const open=()=>p||(p=new Promise((res,rej)=>{const r=i
            del:async k=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=res;t.onerror=()=>rej(t.error);});},
            set:async (k,v)=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error);});} };})();
 /* ---- clients (甲方): each keeps its own account / covers / order; UI prefs are global ---- */
-const UI_KEYS=['platform','view','themePref','pc','phone','drawer','secs'];
-const CLIENT_KEYS=['lang','statusBar','tabBar','pill','translate','filler','profile','highlights','posts','seq','yt','red'];
+const UI_KEYS=['platform','view','themePref','pc','phone','drawer','secs','board'];
+const CLIENT_KEYS=['lang','statusBar','tabBar','pill','translate','filler','profile','highlights','posts','seq','yt','red','library','spec'];
+const CATS=[['sell','产品卖点','#e8b86d'],['people','人物','#7eb6ff'],['cover','视频封面','#e07a5f'],['interact','互动','#7dcaa5']];
+const catMeta=id=>CATS.find(c=>c[0]===id);
+const catName=id=>catMeta(id)?.[1]||'未分类';
+const catColor=id=>catMeta(id)?.[2]||'#5c6168';
+let libF='', libSel=null;
+function weekTag(){ const d=new Date(), start=new Date(d.getFullYear(),0,1); const w=Math.ceil(((d-start)/86400000+start.getDay()+1)/7); return d.getFullYear()+'-W'+String(w).padStart(2,'0'); }
+function normClient(d, extra){ return {profile:{...DEFAULT.profile,...(d.profile||{})}, yt:{...DEFAULT.yt,...(d.yt||{})}, red:{...DEFAULT.red,...(d.red||{})},
+  library:Array.isArray(d.library)?d.library:[], spec:{...DEFAULT.spec,...(d.spec||{})}, ...extra}; }
 const PRESETS={ capcut:{name:'CapCut',base:'presets/capcut/'} };
 let clients=[], curId=null;
 const pick=(o,keys)=>{ const r={}; for(const k of keys) if(o[k]!==undefined) r[k]=o[k]; return r; };
@@ -572,6 +617,7 @@ async function presetData(key){
     profile:{...DEFAULT.profile,...j.profile, avatar: j.profile.avatar?base+j.profile.avatar:null},
     highlights:j.highlights.map((h,i)=>({id:'h'+i,name:h.name,img:h.img?base+h.img:null})),
     posts:j.posts.map((q,i)=>({id:key+'_'+i, src:base+q.src, w:q.w, h:q.h, name:q.name, type:q.type, pinned:!!q.pinned, px:50, py:50})),
+    library:[], spec:structuredClone(DEFAULT.spec),
     yt: j.yt ? {...DEFAULT.yt, ...j.yt, banner:j.yt.banner?base+j.yt.banner:null, avatar:j.yt.avatar?base+j.yt.avatar:null, seq:null,
       posts:j.yt.posts.map((q,i)=>({id:key+'_y'+i, src:base+q.src, w:q.w, h:q.h, name:q.name, type:'reel', title:q.title, views:q.views, pinned:false, px:50, py:50}))} : structuredClone(DEFAULT.yt),
     red: j.red ? {...DEFAULT.red, ...j.red, avatar:j.red.avatar?base+j.red.avatar:null, seq:null,
@@ -666,7 +712,7 @@ function setClients(shared){ clients=[...shared, ...clients.filter(c=>c.local&&!
   if(!clients.some(c=>c.id===curId)&&clients.length){ toast('这个甲方已被别人删除'); curId=null; switchClient(clients[0].id); } }
 /* put a client's data on screen without touching view settings */
 function applyClient(d){ const sel=st.selected;
-  Object.assign(st, blankClient(), d, {profile:{...DEFAULT.profile,...(d.profile||{})}, yt:{...DEFAULT.yt,...(d.yt||{})}, red:{...DEFAULT.red,...(d.red||{})}});
+  Object.assign(st, blankClient(), d, normClient(d));
   st.selected = DS().posts.some(p=>p.id===sel) ? sel : null;
   render(); updateDock(); syncClientUI(); if(st.drawer&&!panel.contains(document.activeElement)) renderPanel(); }
 async function poll(){
@@ -695,7 +741,7 @@ async function clientData(id){ const c=clients.find(x=>x.id===id);
   let d=await idb.get('client:'+id); if(!d) d = c?.preset ? await presetData(c.preset) : blankClient(); return d; }
 async function loadClient(id){ const d=await clientData(id); const c=clients.find(x=>x.id===id);
   if(c?.preset && (!d.yt?.posts || !d.red?.posts)){ const pd=await presetData(c.preset); if(!d.yt?.posts) d.yt=pd.yt; if(!d.red?.posts) d.red=pd.red; } // older saves: fill in new platforms
-  Object.assign(st, blankClient(), d, {profile:{...DEFAULT.profile,...(d.profile||{})}, yt:{...DEFAULT.yt,...(d.yt||{})}, red:{...DEFAULT.red,...(d.red||{})}, selected:null}); curId=id;
+  Object.assign(st, blankClient(), d, normClient(d, {selected:null})); curId=id; libSel=null;
   const sc=sync.cli[id]; if(sc?.fresh){ delete sc.fresh; sc.base=plain(pick(st,CLIENT_KEYS)); } } // untouched preset: no need to write it
 /* per-platform cover set: a platform with its own list (e.g. a preset's real YouTube Shorts) uses it, otherwise the shared uploads */
 function DS(){ const x=st[st.platform]; return (st.platform!=='ig' && x && Array.isArray(x.posts)) ? x : st; }
@@ -777,7 +823,7 @@ function tileHTML(it, mode){
   if(p.pinned) ov = `<div class="ov" style="${pc?'top:8px;right:8.5px':'top:6.6px;right:6.9px'}">${I.pin(pc?20:18)}</div>`;
   else if(p.type==='reel') ov = `<div class="ov" style="${pc?'top:8px;right:8.5px':'top:6.4px;right:8px'}">${I.clip(pc?20:15)}</div>`;
   else if(p.type==='carousel') ov = `<div class="ov" style="${pc?'top:8px;right:8.5px':'top:6.4px;right:7.5px'}">${I.carousel(pc?20:16)}</div>`;
-  return `<div class="tile ${st.selected===p.id?'sel':''}" data-id="${p.id}" data-k="p:${p.id}"><img draggable="false" loading="lazy" decoding="async" src="${src}" style="object-position:${p.px??50}% ${p.py??50}%">${ov}<button class="del" data-del="${p.id}" title="删除">×</button></div>`;
+  return `<div class="tile ${st.selected===p.id?'sel':''}" data-id="${p.id}" data-k="p:${p.id}"><img draggable="false" loading="lazy" decoding="async" src="${src}" style="object-position:${p.px??50}% ${p.py??50}%">${ov}${pipHTML({p})}<button class="del" data-del="${p.id}" title="删除">×</button></div>`;
 }
 function buttonsHTML(mode){
   const t=L[st.lang], r=st.profile.relation, m=mode==='m';
@@ -871,6 +917,7 @@ const imgTag=(x)=>{ const u=imgURL(x); return u?`<img src="${u}">`:''; };
 const tileImg=(it)=> it.f!=null ? `<img draggable="false" src="${fillerURL(it.f)}">` : `<img draggable="false" loading="lazy" decoding="async" src="${imgURL(it.p.blob||it.p.src)}" style="object-position:${it.p.px??50}% ${it.p.py??50}%">`;
 const tileOpen=(it, extra='')=> it.f!=null ? `<div class="tile ${extra}" data-k="f:${it.f}" data-f="${it.f}">` : `<div class="tile ${extra} ${st.selected===it.p.id?'sel':''}" data-id="${it.p.id}" data-k="p:${it.p.id}">`;
 const tileDel=(it)=> it.p ? `<button class="del" data-del="${it.p.id}" title="删除">×</button>` : '';
+function pipHTML(it){ const c=!SOLO && it.p && catMeta(it.p.cat); return c?`<i class="pip" style="background:${c[2]}" title="${c[1]}"></i>`:''; }
 
 /* ================= YouTube ================= */
 const YI = {"home": "<svg viewBox=\"0 0 24 24\"><path d=\"m11.485 2.143-8 4.8-2 1.2a1 1 0 001.03 1.714L3 9.567V20a2 2 0 002 2h6v-7h2v7h6a2 2 0 002-2V9.567l.485.29a1 1 0 001.03-1.714l-2-1.2-8-4.8a1 1 0 00-1.03 0ZM5 8.366l7-4.2 7 4.2V20h-4v-5.5a1.5 1.5 0 00-1.5-1.5h-3A1.5 1.5 0 009 14.5V20H5V8.366Z\"></path></svg>", "shorts": "<svg viewBox=\"0 0 24 24\"><path d=\"m13.467 1.19-8 4.7a5 5 0 00-.255 8.46 5 5 0 005.32 8.462l8-4.7a5 5 0 00.258-8.462 5 5 0 001.641-6.464l-.12-.217a5 5 0 00-6.844-1.78m5.12 2.79a2.999 2.999 0 01-1.067 4.107l-1.327.78a1 1 0 00.096 1.775l.943.423a3 3 0 01.288 5.323l-8 4.7a3 3 0 01-3.039-5.173l1.327-.78a1 1 0 00-.097-1.775l-.942-.423a3 3 0 01-.288-5.323l8-4.7a3 3 0 014.106 1.066ZM15 12l-5-3v6l5-3Z\"></path></svg>", "subs": "<svg viewBox=\"0 0 24 24\"><path d=\"M18 1H6a2 2 0 00-2 2h16a2 2 0 00-2-2Zm3 4H3a2 2 0 00-2 2v13a2 2 0 002 2h18a2 2 0 002-2V7a2 2 0 00-2-2ZM3 20V7h18v13H3Zm13-6.5L10 10v7l6-3.5Z\"></path></svg>", "you": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1Zm0 2a9 9 0 016.447 15.276 7 7 0 00-12.895 0A9 9 0 0112 3Zm0 2a4 4 0 100 8 4 4 0 000-8Zm0 2a2 2 0 110 4 2 2 0 010-4Zm-.1 9.001L11.899 16a5 5 0 014.904 3.61A8.96 8.96 0 0112 21a8.96 8.96 0 01-4.804-1.391 5 5 0 014.704-3.608Z\"></path></svg>", "hist": "<svg viewBox=\"0 0 24 24\"><path d=\"M8.76 1.487a11 11 0 11-7.54 12.706 1 1 0 011.96-.4 9 9 0 0014.254 5.38A9 9 0 0016.79 4.38 9 9 0 004.518 7H7a1 1 0 010 2H1V3a1 1 0 012 0v2.678a11 11 0 015.76-4.192ZM12 6a1 1 0 00-1 1v5.58l.504.288 3.5 2a1 1 0 10.992-1.736L13 11.42V7a1 1 0 00-1-1Z\"></path></svg>", "music": "<svg viewBox=\"0 0 24 24\"><path d=\"M11 2.766v10.99a4.5 4.5 0 101.994 3.976L13 17.5V9.2l5.485 3.292A1 1 0 0020 11.634V6.966a1 1 0 00-.485-.857l-7-4.2A1 1 0 0011 2.766Zm2 4.102V4.533l5 3v2.335l-5-3ZM8.5 15a2.5 2.5 0 110 5.001A2.5 2.5 0 018.5 15Z\"></path></svg>", "movies": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 3H4a3 3 0 00-2.587 1.485l-.001.003-.01.015-.072.133-.037.077a3.046 3.046 0 00-.264.869l-.002.011-.011.1-.005.063-.005.06A3.004 3.004 0 001 6v12a3 3 0 003 3h16a3 3 0 003-3V6a3 3 0 00-3-3ZM4 5h1.986l2 2-2 2H3v-.686L4.313 7 3.04 5.725A1 1 0 014 5Zm13.315 2-2-2h3.67l2 2-2 2h-3.67l2-2Zm-6.5 0L8.814 5h3.672l2 2-2 2H8.815l2-2ZM3 18v-7h18v7a1 1 0 01-1 1H4a1 1 0 01-1-1Z\"></path></svg>", "live": "<svg viewBox=\"0 0 24 24\"><path clip-rule=\"evenodd\" d=\"M18.364 4.224a1 1 0 011.414 0 11 11 0 010 15.557 1 1 0 01-1.414-1.414 9 9 0 000-12.729 1 1 0 010-1.414ZM4.222 4.222a1 1 0 011.414 1.415 9 9 0 000 12.728 1 1 0 11-1.414 1.414 11.002 11.002 0 010-15.557Zm3.181 3.181a1.002 1.002 0 011.415 1.415 4.503 4.503 0 00-.975 4.904c.226.545.558 1.042.975 1.46a1.001 1.001 0 01-1.415 1.414 6.502 6.502 0 010-9.193Zm7.779 0c.39-.39 1.024-.39 1.415 0a6.5 6.5 0 010 9.193 1.001 1.001 0 01-1.415-1.415 4.5 4.5 0 000-6.363 1.001 1.001 0 010-1.415ZM12 10a2 2 0 110 4 2 2 0 010-4Z\" fill-rule=\"evenodd\"></path></svg>", "chev": "<svg viewBox=\"0 0 24 24\"><path d=\"M18.707 8.793a1 1 0 00-1.414 0L12 14.086 6.707 8.793a1 1 0 10-1.414 1.414L12 16.914l6.707-6.707a1 1 0 000-1.414Z\"></path></svg>", "premium": "<svg viewBox=\"0 0 24 24\"><g><path fill=\"#FF0033\" d=\"M21.58,7.19c-0.23-0.86-0.91-1.54-1.77-1.77C18.25,5,12,5,12,5S5.75,5,4.19,5.42 C3.33,5.65,2.65,6.33,2.42,7.19C2,8.75,2,12,2,12s0,3.25,0.42,4.81c0.23,0.86,0.91,1.54,1.77,1.77C5.75,19,12,19,12,19 s6.25,0,7.81-0.42c0.86-0.23,1.54-0.91,1.77-1.77C22,15.25,22,12,22,12S22,8.75,21.58,7.19z\"></path><polygon fill=\"#FFFFFF\" points=\"10,15 15,12 10,9 \"></polygon></g></svg>", "tv": "<svg viewBox=\"0 0 24 24\"><g><path fill=\"#FF0033\" d=\"M21,17H3c-0.55,0-1-0.45-1-1V6c0-0.55,0.45-1,1-1h18c0.55,0,1,0.45,1,1v10C22,16.55,21.55,17,21,17z M19,19.2v-0.9c0-0.17-0.13-0.3-0.3-0.3H5.3C5.13,18,5,18.13,5,18.3v0.9c0,0.17,0.13,0.3,0.3,0.3h13.4C18.87,19.5,19,19.37,19,19.2 z\"></path><polygon fill=\"#FFFFFF\" points=\"10,14 15,11 10,8 \"></polygon></g></svg>", "ytmusic": "<svg viewBox=\"0 0 24 24\"><g><circle id=\"XMLID_4814__yt82\" fill=\"#FF0033\" cx=\"12\" cy=\"12\" r=\"11\"></circle><path fill=\"#FFFFFF\" d=\"M12,6.25c3.17,0,5.75,2.58,5.75,5.75s-2.58,5.75-5.75,5.75S6.25,15.17,6.25,12S8.83,6.25,12,6.25 M12,5.25 c-3.73,0-6.75,3.02-6.75,6.75s3.02,6.75,6.75,6.75s6.75-3.02,6.75-6.75S15.73,5.25,12,5.25L12,5.25z\"></path><polygon fill=\"#FFFFFF\" points=\"10,15 15,12 10,9 \"></polygon></g></svg>", "kids": "<svg viewBox=\"0 0 24 24\"><g><g><path fill=\"#FF0033\" d=\"M22.64,13.2c-0.01-1.04-0.62-5.98-0.9-6.74c-0.19-0.5-0.58-1.4-1.31-1.95c-0.94-0.7-1.7-0.83-2.68-0.85 C17.06,3.64,6.12,5.03,4.79,5.51C3.8,5.88,3.03,6.35,2.42,6.95c-0.99,0.98-1.18,1.93-1.02,3.6c0.14,1.52,0.85,6.55,1.21,7.59 c0.39,1.15,1.11,2.03,2.3,2.16c3.62,0.39,4.48-1.6,12.9-1.58c2.55,0.01,3.82-1.11,4.35-2.08C22.77,15.49,22.65,13.99,22.64,13.2z\"></path><path fill=\"#212121\" d=\"M17.47,4.04C17.47,4.04,17.48,4.04,17.47,4.04c0.94,0.02,1.67,0.14,2.56,0.81 c0.7,0.53,1.08,1.39,1.25,1.86c0.28,0.73,0.85,5.44,0.86,6.43c0.01,0.76,0.12,2.19-0.47,3.28c-0.5,0.92-1.71,1.98-4.13,1.98 c-0.01,0-0.01,0-0.02,0c-0.04,0-0.07,0-0.11,0c-7.23,0-8.55,1.56-11.33,1.56c-0.27,0-0.56-0.02-0.87-0.05 c-1.13-0.12-1.82-0.96-2.19-2.06c-0.34-0.99-1.01-5.79-1.15-7.24c-0.15-1.6,0.03-2.51,0.98-3.44c0.58-0.57,1.32-1.02,2.27-1.37 C6.38,5.35,16.73,4.04,17.47,4.04 M17.47,3.2c-0.47,0-3.53,0.37-6.09,0.72C8.82,4.27,5.6,4.75,4.84,5.03 c-1.06,0.39-1.9,0.9-2.56,1.56C1.05,7.8,0.9,9.06,1.05,10.7c0.12,1.27,0.8,6.28,1.19,7.43c0.53,1.55,1.55,2.48,2.89,2.62 c0.33,0.04,0.64,0.05,0.96,0.05c1.17,0,2.1-0.25,3.18-0.54c1.69-0.45,3.8-1.02,8.15-1.02l0.11,0l0.02,0 c1.07,0,3.68-0.24,4.86-2.42c0.63-1.17,0.6-2.59,0.58-3.43c0-0.09,0-0.18-0.01-0.26c-0.01-1.01-0.59-5.85-0.92-6.72 c-0.38-1-0.89-1.75-1.53-2.23c-1.05-0.79-1.94-0.96-3.04-0.98l-0.01,0L17.47,3.2L17.47,3.2z\"></path></g><g><path fill=\"#FFFFFF\" d=\"M15.28,11.85c-0.03,0.02-0.05,0.03-0.08,0.05c-0.21,0.14-0.42,0.28-0.63,0.43 c-0.49,0.33-3.33,2.26-3.33,2.26c-0.24,0.18-0.7,0.47-0.87,0.38c-0.17-0.09-0.23-0.72-0.27-1.02l-0.01-0.07 c-0.05-0.36-0.46-3.83-0.51-4.21C9.56,9.56,9.5,9.17,9.62,9.08c0.13-0.1,0.47,0.01,0.58,0.05c0.66,0.21,3.93,1.35,4.95,1.86 c0.03,0.02,0.06,0.03,0.1,0.04c0.15,0.06,0.35,0.15,0.35,0.39C15.6,11.65,15.42,11.76,15.28,11.85z\"></path><path fill=\"#212121\" d=\"M10.04,9.59c1.14,0.38,3.77,1.32,5.01,1.87c-0.15,0.1-0.3,0.2-0.45,0.3c-0.58,0.39-3.94,2.68-3.94,2.68 l-0.02,0.01l-0.02,0.01c0,0,0,0,0,0c0-0.03-0.01-0.05-0.01-0.07l-0.02-0.13l-0.01-0.08c-0.04-0.31-0.31-2.58-0.48-3.94 C10.08,9.98,10.06,9.76,10.04,9.59 M9.4,8.56c-0.07,0-0.14,0.01-0.18,0.05c-0.15,0.11-0.07,0.58-0.05,0.7 c0.05,0.45,0.54,4.56,0.6,4.99l0.01,0.08c0.05,0.36,0.12,1.1,0.33,1.21c0.03,0.01,0.06,0.02,0.1,0.02c0.25,0,0.68-0.28,0.93-0.47 c0,0,3.36-2.29,3.94-2.68c0.25-0.17,0.5-0.34,0.75-0.51c0.03-0.02,0.06-0.04,0.1-0.06c0.17-0.1,0.38-0.23,0.38-0.5 c-0.01-0.29-0.24-0.39-0.41-0.46c-0.04-0.02-0.08-0.03-0.11-0.05c-1.21-0.61-5.09-1.96-5.87-2.21C9.8,8.63,9.58,8.56,9.4,8.56 L9.4,8.56z\"></path></g></g></svg>", "labs": "<svg viewBox=\"2.88 6.03 18.25 18.25\"><path fill=\"#FB233A\" d=\"M14.877 8.315a.679.679 0 0 1 0 1.358h-.219v2.197l3.406 6.374c.915 1.713-.37 3.756-2.362 3.756H8.298c-1.992 0-3.276-2.043-2.361-3.756l3.405-6.374V9.673h-.217a.679.679 0 0 1 0-1.358h5.752zm-4.206 3.868l-.074.139-.325.609a6.226 6.226 0 0 0 4.098 1.2l-.967-1.809-.074-.139v-2.51h-2.658v2.51z\"></path><path fill=\"#FFF\" d=\"M10.725 19.233l3.182-1.693-3.182-1.693v3.386z\"></path></svg>", "burger": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 5H4a1 1 0 000 2h16a1 1 0 100-2Zm0 6H4a1 1 0 000 2h16a1 1 0 000-2Zm0 6H4a1 1 0 000 2h16a1 1 0 000-2Z\"></path></svg>", "search": "<svg viewBox=\"0 0 24 24\"><path d=\"M11 2a9 9 0 105.641 16.01.966.966 0 00.152.197l3.5 3.5a1 1 0 101.414-1.414l-3.5-3.5a1 1 0 00-.197-.153A8.96 8.96 0 0020 11a9 9 0 00-9-9Zm0 2a7 7 0 110 14 7 7 0 010-14Z\"></path></svg>", "mic": "<svg viewBox=\"0 0 24 24\"><path d=\"M18.063 14.5a1 1 0 111.73 1A8.998 8.998 0 0113 19.942V22a1 1 0 11-2 0v-2.058A8.999 8.999 0 014.206 15.5l.866-.5.865-.5a7.002 7.002 0 0012.125 0ZM12 1a5 5 0 015 5v5a5 5 0 01-10 0V6a5 5 0 015-5ZM4.572 14.134a1 1 0 011.365.366l-1.731 1a1 1 0 01.366-1.366ZM12 3a3 3 0 00-3 3v5a3 3 0 106 0V6a3 3 0 00-3-3Z\"></path></svg>", "kebab": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 4a2 2 0 100 4 2 2 0 000-4Zm0 6a2 2 0 100 4 2 2 0 000-4Zm0 6a2 2 0 100 4 2 2 0 000-4Z\"></path></svg>", "verified": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1Zm5.707 7.293a1 1 0 010 1.414L10 17.414l-3.707-3.707a1 1 0 111.414-1.414L10 14.586l6.293-6.293a1 1 0 011.414 0Z\"></path></svg>", "link": "<svg viewBox=\"0 0 24 24\"><path d=\"M9 18c.226 0 .448-.012.667-.037A8.001 8.001 0 018.07 16H7a4 4 0 110-8h2a4 4 0 014 4 2 2 0 001.668 1.973A5.999 5.999 0 009 6H7a6 6 0 100 12h2Zm8 0a6 6 0 100-12h-2c-.225 0-.448.012-.667.036A8 8 0 0115.93 8H17a4 4 0 110 8h-2a4 4 0 01-4-4 2 2 0 00-1.668-1.973A6 6 0 0015 18h2Z\"></path></svg>", "logo": "<svg width=\"93\" height=\"20\" viewBox=\"0 0 93 20\"><g><path d=\"M14.4848 20C14.4848 20 23.5695 20 25.8229 19.4C27.0917 19.06 28.0459 18.08 28.3808 16.87C29 14.65 29 9.98 29 9.98C29 9.98 29 5.34 28.3808 3.14C28.0459 1.9 27.0917 0.94 25.8229 0.61C23.5695 0 14.4848 0 14.4848 0C14.4848 0 5.42037 0 3.17711 0.61C1.9286 0.94 0.954148 1.9 0.59888 3.14C0 5.34 0 9.98 0 9.98C0 9.98 0 14.65 0.59888 16.87C0.954148 18.08 1.9286 19.06 3.17711 19.4C5.42037 20 14.4848 20 14.4848 20Z\" fill=\"#FF0033\"></path><path d=\"M19 10L11.5 5.75V14.25L19 10Z\" fill=\"#fff\"></path></g><g fill=\"currentColor\"><path d=\"M37.1384 18.8999V13.4399L40.6084 2.09994H38.0184L36.6984 7.24994C36.3984 8.42994 36.1284 9.65994 35.9284 10.7999H35.7684C35.6584 9.79994 35.3384 8.48994 35.0184 7.22994L33.7384 2.09994H31.1484L34.5684 13.4399V18.8999H37.1384Z\"></path><path d=\"M44.1003 6.29994C41.0703 6.29994 40.0303 8.04994 40.0303 11.8199V13.6099C40.0303 16.9899 40.6803 19.1099 44.0403 19.1099C47.3503 19.1099 48.0603 17.0899 48.0603 13.6099V11.8199C48.0603 8.44994 47.3803 6.29994 44.1003 6.29994ZM45.3903 14.7199C45.3903 16.3599 45.1003 17.3899 44.0503 17.3899C43.0203 17.3899 42.7303 16.3499 42.7303 14.7199V10.6799C42.7303 9.27994 42.9303 8.02994 44.0503 8.02994C45.2303 8.02994 45.3903 9.34994 45.3903 10.6799V14.7199Z\"></path><path d=\"M52.2713 19.0899C53.7313 19.0899 54.6413 18.4799 55.3913 17.3799H55.5013L55.6113 18.8999H57.6012V6.53994H54.9613V16.4699C54.6812 16.9599 54.0312 17.3199 53.4212 17.3199C52.6512 17.3199 52.4113 16.7099 52.4113 15.6899V6.53994H49.7812V15.8099C49.7812 17.8199 50.3613 19.0899 52.2713 19.0899Z\"></path><path d=\"M62.8261 18.8999V4.14994H65.8661V2.09994H57.1761V4.14994H60.2161V18.8999H62.8261Z\"></path><path d=\"M67.8728 19.0899C69.3328 19.0899 70.2428 18.4799 70.9928 17.3799H71.1028L71.2128 18.8999H73.2028V6.53994H70.5628V16.4699C70.2828 16.9599 69.6328 17.3199 69.0228 17.3199C68.2528 17.3199 68.0128 16.7099 68.0128 15.6899V6.53994H65.3828V15.8099C65.3828 17.8199 65.9628 19.0899 67.8728 19.0899Z\"></path><path d=\"M80.6744 6.26994C79.3944 6.26994 78.4744 6.82994 77.8644 7.73994H77.7344C77.8144 6.53994 77.8744 5.51994 77.8744 4.70994V1.43994H75.3244L75.3144 12.1799L75.3244 18.8999H77.5444L77.7344 17.6999H77.8044C78.3944 18.5099 79.3044 19.0199 80.5144 19.0199C82.5244 19.0199 83.3844 17.2899 83.3844 13.6099V11.6999C83.3844 8.25994 82.9944 6.26994 80.6744 6.26994ZM80.7644 13.6099C80.7644 15.9099 80.4244 17.2799 79.3544 17.2799C78.8544 17.2799 78.1644 17.0399 77.8544 16.5899V9.23994C78.1244 8.53994 78.7244 8.02994 79.3944 8.02994C80.4744 8.02994 80.7644 9.33994 80.7644 11.7299V13.6099Z\"></path><path d=\"M92.6517 11.4999C92.6517 8.51994 92.3517 6.30994 88.9217 6.30994C85.6917 6.30994 84.9717 8.45994 84.9717 11.6199V13.7899C84.9717 16.8699 85.6317 19.1099 88.8417 19.1099C91.3817 19.1099 92.6917 17.8399 92.5417 15.3799L90.2917 15.2599C90.2617 16.7799 89.9117 17.3999 88.9017 17.3999C87.6317 17.3999 87.5717 16.1899 87.5717 14.3899V13.5499H92.6517V11.4999ZM88.8617 7.96994C90.0817 7.96994 90.1717 9.11994 90.1717 11.0699V12.0799H87.5717V11.0699C87.5717 9.13994 87.6517 7.96994 88.8617 7.96994Z\"></path></g></svg>"};
@@ -886,7 +933,7 @@ const YL={
 function ytLayout(vw){ const full=vw>=1313, gw=full?240:72, avail=vw-gw; const n=Math.max(2,Math.min(6,Math.floor((avail-48)/214))); const cw=214*n, left=gw+(avail-cw)/2;
   const off=n===6?4:6, step=(cw-2*off)/n; return {full,gw,n,cw,left,off,step,w:step-4}; }
 function ytTilePC(it){
-  return `${tileOpen(it)}<div class="th">${tileImg(it)}</div><div class="ym"><div class="tt clamp2">${esc(postTitle(it))}</div><div class="vv">${YL[st.lang].views(fmtN(postViews(it),st.lang))}</div><div class="kb">${yi('kebab')}</div></div>${tileDel(it)}</div>`;
+  return `${tileOpen(it)}<div class="th">${tileImg(it)}${pipHTML(it)}</div><div class="ym"><div class="tt clamp2">${esc(postTitle(it))}</div><div class="vv">${YL[st.lang].views(fmtN(postViews(it),st.lang))}</div><div class="kb">${yi('kebab')}</div></div>${tileDel(it)}</div>`;
 }
 function renderYtPC(vw, vh){
   const t=YL[st.lang], y=ytP(), L=ytLayout(vw);
@@ -925,7 +972,7 @@ const YM={
   plus:()=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.6"/><path d="M12 7.6v8.8M7.6 12h8.8"/></svg>`,
 };
 function ytTileM(it){
-  return `${tileOpen(it)}<div class="th">${tileImg(it)}<div class="km">${YM.dots()}</div><div class="vw">${YL[st.lang].views(fmtN(postViews(it),st.lang))}</div></div>${tileDel(it)}</div>`;
+  return `${tileOpen(it)}<div class="th">${tileImg(it)}${pipHTML(it)}<div class="km">${YM.dots()}</div><div class="vw">${YL[st.lang].views(fmtN(postViews(it),st.lang))}</div></div>${tileDel(it)}</div>`;
 }
 function renderYtM(W, H){
   const t=YL[st.lang], y=ytP();
@@ -970,7 +1017,7 @@ function rdTile(it, c){
   const h = coverH + 12 + nl*19.6 + (nl?8:0) + 20 + 12;
   const r=rdP(), isVid = it.p ? it.p.type==='reel' : true;
   return `${tileOpen(it)}`.replace('class="tile','style="width:'+c+'px" data-h="'+h+'" class="tile') +
-    `<div class="th" style="height:${coverH}px">${tileImg(it)}${isVid?`<div class="pl">${xu('play-s',12)}</div>`:''}</div>
+    `<div class="th" style="height:${coverH}px">${tileImg(it)}${pipHTML(it)}${isVid?`<div class="pl">${xu('play-s',12)}</div>`:''}</div>
      <div class="ft">${title?`<div class="tt clamp2">${esc(title)}</div>`:''}<div class="au"><div class="ai">${imgTag(r.avatar)}</div><div class="an">${esc(r.name)}</div><div class="lk">${xu('like',16)}<span>${esc(fmtN(postLikes(it),st.lang))}</span></div></div></div>${tileDel(it)}</div>`;
 }
 function layoutMasonry(o){
@@ -1065,11 +1112,97 @@ let swapT;
 function remount(){ panes.classList.add('swap'); clearTimeout(swapT); swapT=setTimeout(()=>{ mountStage(); requestAnimationFrame(()=>requestAnimationFrame(()=>panes.classList.remove('swap'))); },200); }
 new ResizeObserver(()=>fit()).observe(panes);
 
+/* ================= SOP: 类目排布、储备素材库、规范回流 ================= */
+function screenSlice(){
+  const mode = mounted?.pc ? 'pc' : 'm';
+  const cols = mounted?.[mode]?.cols || 3;
+  return {cols, items:gridItems(mode).slice(0, cols*3)};
+}
+function renderRhythm(){
+  const el=document.getElementById('rhythm'); if(!el) return;
+  const show=!SOLO && st.board!=='lib';
+  el.hidden=!show;
+  document.documentElement.style.setProperty('--rh', show?'80px':'0px');
+  if(!show) return;
+  const {cols,items}=screenSlice();
+  const posts=DS().posts, tagged=posts.filter(p=>catMeta(p.cat)).length;
+  const counts={}; for(const it of items) if(it.p?.cat) counts[it.p.cat]=(counts[it.p.cat]||0)+1;
+  let run=0, prev='', worst=null;
+  for(const it of items){ const c=it.p?.cat||''; if(c&&c===prev) run++; else { prev=c; run=c?1:0; } if(run>=3 && (!worst||run>worst.n)) worst={cat:c,n:run}; }
+  const taggedCells=items.filter(it=>it.p?.cat);
+  let skew=null;
+  if(taggedCells.length>=6) for(const [id] of CATS){ const n=taggedCells.filter(it=>it.p.cat===id).length; if(n/taggedCells.length>=.5 && (!skew||n>skew.n)) skew={cat:id,n}; }
+  const untagged=items.filter(it=>it.p && !it.p.cat).length;
+  const note = !posts.length ? '上传封面后，给首屏标类目，看排布会不会挤在一起'
+    : !tagged ? `${posts.length} 张还没分类 · 点一张，按 1 卖点 2 人物 3 封面 4 互动`
+    : [`已分类 ${tagged}/${posts.length}`, untagged?`首屏还有 ${untagged} 张未分类`:'', worst?`${catName(worst.cat)}连排 ${worst.n} 格`:'', skew?`首屏${catName(skew.cat)}偏多`:''].filter(Boolean).join(' · ');
+  el.innerHTML=`<div class="cells" style="grid-template-columns:repeat(${cols},11px)">${items.map(it=>`<i style="${it.p?.cat?`background:${catColor(it.p.cat)}`:''}"></i>`).join('')}</div>
+    <div class="meta"><div class="lg">${CATS.map(([id,name,color])=>`<span><i class="dot" style="background:${color}"></i>${name} ${counts[id]||0}</span>`).join('')}</div><div class="note">${note}</div></div>`;
+}
+function libItems(){ let a=st.library||[];
+  if(CATS.some(c=>c[0]===libF)) a=a.filter(x=>x.cat===libF);
+  else if(libF==='ref') a=a.filter(x=>x.ref);
+  else if(libF==='still'||libF==='motion') a=a.filter(x=>x.kind===libF);
+  return a; }
+function libCard(it){
+  const c=catMeta(it.cat), sel=it.id===libSel;
+  return `<article class="lcard ${sel?'sel':''}" data-lid="${it.id}" style="--c:${c?c[2]:'#5c6168'}">
+    <div class="th" data-la="sel">${imgURL(it.blob||it.src)?`<img alt="" src="${imgURL(it.blob||it.src)}">`:''}<span class="badge">${c?c[1]:'未分类'}</span>${it.ref?'<span class="ref">规范</span>':''}</div>
+    <div class="bd"><div class="nm" title="${esc(it.name)}">${esc(it.name||'未命名')}</div><div class="sub">${it.kind==='motion'?'动态':'图片'}${it.batch?' · '+esc(it.batch):''}</div>
+    ${sel?`<div class="ops"><select data-lf="cat">${[['', '未分类'],...CATS].map(([v,l])=>`<option value="${v}" ${(it.cat||'')===v?'selected':''}>${l}</option>`).join('')}</select>
+      <div class="row2"><button class="btn sm" data-la="kind">${it.kind==='motion'?'改成图片':'改成动态'}</button><button class="btn sm" data-la="ref">${it.ref?'取消规范':'标为规范'}</button></div>
+      <input data-lf="note" placeholder="这张和同类底图差在哪" value="${esc(it.note||'')}">
+      <input data-lf="batch" placeholder="批次，如 2026-W50" value="${esc(it.batch||'')}">
+      <button class="btn sm pri" data-la="use">放到主页最前</button>
+      <button class="btn sm" data-la="replace">替换当前选中的封面</button>
+      <button class="btn sm danger" data-la="del">从库里删除</button></div>`:''}
+    </div></article>`;
+}
+function renderLib(){
+  const el=document.getElementById('lib'); if(!el) return;
+  const keep=el.scrollTop, items=libItems();
+  const filters=[['', '全部'], ...CATS.map(([id,name])=>[id,name]), ['still','图片'], ['motion','动态'], ['ref','规范']];
+  el.innerHTML=`<div class="libhead"><h2>储备素材库</h2><p>抽卡师按类目把底图放进来。设计师选一张放到主页，或换掉正在改的封面。效果好的标成规范，后面的人照着做。</p></div>
+    <div class="bar">${filters.map(([v,l])=>`<button data-libf="${v}" class="${libF===v?'on':''}">${l}</button>`).join('')}</div>
+    ${items.length?`<div class="grid">${items.map(libCard).join('')}</div>`:`<div class="empty">${(st.library||[]).length?'这个筛选下是空的':'还没有底图。点底部「入库」，或在主页把一张封面收入规范库。'}</div>`}`;
+  el.scrollTop=keep;
+}
+function applyBoard(){
+  const on=st.board==='lib';
+  panes.hidden=on;
+  document.getElementById('lib').classList.toggle('on', on);
+  document.querySelector('#topbar [data-g=view]')?.classList.toggle('off', on);
+  if(on) renderLib();
+  updateDock(); renderRhythm();
+  if(!on) requestAnimationFrame(()=>fit());
+}
+function assetOnto(p, it){
+  if(it.blob instanceof Blob) p.blob=it.blob; else { delete p.blob; p.src=it.src; }
+  p.w=it.w||p.w; p.h=it.h||p.h; p.name=it.name||p.name; p.px=50; p.py=50;
+  if(it.cat) p.cat=it.cat; if(it.kind==='motion') p.type='reel';
+}
+function libToPost(it, replace){
+  const ds=DS();
+  if(replace){ const p=ds.posts.find(x=>x.id===st.selected); if(!p){ toast('先回主页点一张要换掉的封面'); return; } assetOnto(p, it); }
+  else { const post={id:uid(), w:it.w||900, h:it.h||1200, name:it.name||'底图', type:(it.kind==='motion'||st.platform!=='ig')?'reel':'post', pinned:false, px:50, py:50, cat:it.cat||''};
+    if(it.blob instanceof Blob) post.blob=it.blob; else post.src=it.src; ds.posts=[post, ...ds.posts]; st.selected=post.id; }
+  st.board='home'; save(); applyBoard(); render(); toast(replace?'已换成这张底图':'已放到主页最前');
+}
+function postToLib(p){
+  st.library=st.library||[];
+  const hit=st.library.find(x=>(p.blob&&x.blob===p.blob)||(p.src&&x.src===p.src));
+  if(hit){ hit.ref=true; if(!hit.cat&&p.cat) hit.cat=p.cat; save(); if(st.drawer) renderPanel(); toast('库里已有这张，已标为规范'); return; }
+  st.library.unshift({id:uid(), blob:p.blob, src:p.src, w:p.w, h:p.h, name:p.name||'主页回流', cat:p.cat||'', kind:p.type==='reel'?'motion':'still', note:'主页回流', ref:true, batch:weekTag()});
+  save(); if(st.drawer) renderPanel(); toast('已收入素材库，并标为规范');
+}
 function render(){
   if(!mounted) return;
+  const tops={}; for(const [k,o] of Object.entries(mounted)) tops[k]=o.sc.scrollTop;
   const RF={ig:[renderPC,renderM], yt:[renderYtPC,renderYtM], red:[renderRdPC,null]}[st.platform];
   for(const [k,fn] of [['pc',RF[0]],['m',RF[1]]]){ const o=mounted[k]; if(!o||!fn) continue; const r=fn(o.vw,o.vh);
-    o.sc.innerHTML=r.body; o.fx.innerHTML=r.fixed; o.cols=r.cols; o.tile=r.tile; o.mas=r.mas||null; if(o.mas) layoutMasonry(o); r.after?.(o); }
+    o.sc.innerHTML=r.body; o.fx.innerHTML=r.fixed; o.cols=r.cols; o.tile=r.tile; o.mas=r.mas||null; if(o.mas) layoutMasonry(o); r.after?.(o); o.sc.scrollTop=tops[k]||0; }
+  renderRhythm();
+  if(st.board==='lib' && !document.getElementById('lib').contains(document.activeElement)) renderLib();
 }
 
 /* infinite scroll: load more filler covers near the bottom, like IG */
@@ -1087,16 +1220,36 @@ const qTheme=new URLSearchParams(location.search).get('theme');
 function applyTheme(){ st.theme = qTheme || (st.themePref==='auto' ? (mq.matches?'dark':'light') : st.themePref); }
 mq.addEventListener('change',()=>{ applyTheme(); remount(); });
 
-function updateDock(){ const n=DS().posts.length; document.getElementById('dockN').textContent = n?`已放 ${n} 张 · 按住封面拖动排序`:''; document.querySelector('.dock .clr').hidden=!n; }
+function updateDock(){
+  const lib=st.board==='lib', n=lib?(st.library||[]).length:DS().posts.length;
+  const hint=document.getElementById('dockN');
+  hint.textContent = n ? (lib?`库 ${n}`:`${n} 张`) : '';
+  hint.title = lib ? '点开一张再取用' : '按住封面拖动排序';
+  document.querySelector('.dock .clr').hidden=!n;
+  document.querySelector('.dock .up').textContent = lib?'＋ 入库':'＋ 上传封面';
+  document.querySelector('.dock [data-a=lib]')?.classList.toggle('on', lib);
+  document.getElementById('dropmask').textContent = lib?'松手入库':'松手添加封面';
+}
 const filePosts=document.getElementById('filePosts');
 document.getElementById('dock').addEventListener('click',e=>{
   const a=e.target.closest('[data-a]')?.dataset.a;
   if(a==='upload') filePosts.click();
   if(a==='drawer') setOpen(!st.drawer);
-  if(a==='clear' && confirm('清空当前平台的封面？')){ const ds=DS(); ds.posts=[]; ds.seq=null; save(); render(); updateDock(); }
+  if(a==='lib'){ st.board=st.board==='lib'?'home':'lib'; save(); applyBoard(); if(st.drawer) renderPanel(); }
+  if(a==='clear'){
+    if(st.board==='lib'){ if(confirm('清空素材库？主页上的封面不会动。')){ st.library=[]; libSel=null; save(); renderLib(); updateDock(); } return; }
+    if(confirm('清空当前平台的封面？')){ const ds=DS(); ds.posts=[]; ds.seq=null; save(); render(); updateDock(); }
+  }
 });
 async function addFiles(files){
   const imgs=[...files].filter(f=>f.type.startsWith('image/')); if(!imgs.length) return;
+  if(st.board==='lib'){
+    toast(`入库 ${imgs.length} 张…`);
+    const added=[], cat=CATS.some(c=>c[0]===libF)?libF:'';
+    for(const [k,f] of imgs.entries()){ if(imgs.length>10&&k%10===0) toast(`入库中 ${k}/${imgs.length}…`); const im=await importImage(f);
+      added.push({id:uid(),blob:im.blob,w:im.w,h:im.h,name:im.name,cat,kind:(im.h/im.w>1.15)?'motion':'still',note:'',ref:false,batch:weekTag()}); }
+    st.library=[...added,...(st.library||[])]; libSel=added[0]?.id||null; save(); renderLib(); updateDock(); toast(`已入库 ${imgs.length} 张`); return;
+  }
   toast(`导入 ${imgs.length} 张…`);
   const added=[];
   for(const [k,f] of imgs.entries()){ if(imgs.length>10&&k%10===0) toast(`导入中 ${k}/${imgs.length}…`); const im=await importImage(f); added.push({id:uid(),blob:im.blob,w:im.w,h:im.h,name:im.name,type:(im.h/im.w>1.6||st.platform!=='ig')?'reel':'post',pinned:false,px:50,py:50}); }
@@ -1177,7 +1330,14 @@ function endDrag(cancel){
 }
 addEventListener('pointerup',()=>endDrag(false));
 addEventListener('pointercancel',()=>endDrag(true));
-addEventListener('keydown',e=>{ if(e.key==='Escape') endDrag(true); });
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ endDrag(true); return; }
+  if(e.metaKey||e.ctrlKey||e.altKey||e.target.matches('input,textarea,select')) return;
+  const map={1:'sell',2:'people',3:'cover',4:'interact',0:''}; if(!(e.key in map)) return;
+  if(st.board==='lib'){ const it=(st.library||[]).find(x=>x.id===libSel); if(!it){ toast('先点开一张底图'); return; } it.cat=map[e.key]; save(); renderLib(); return; }
+  const p=DS().posts.find(x=>x.id===st.selected); if(!p){ toast('先点一张封面'); return; }
+  p.cat=map[e.key]; save(); render(); if(st.drawer) renderPanel();
+});
 panes.addEventListener('click',e=>{ if(suppressClick) return; const d=e.target.closest('[data-del]');
   if(d){ e.stopPropagation(); if(st.selected===d.dataset.del) st.selected=null; const ds=DS(); ds.posts=ds.posts.filter(p=>p.id!==d.dataset.del); save(); render(); updateDock(); renderPanel(); return; }
   const t=e.target.closest('.tile[data-id]'); if(!t) return;
@@ -1188,7 +1348,7 @@ let lastNarrow=innerWidth<900; addEventListener('resize',()=>{ const n=innerWidt
 
 /* ================= edit drawer (click to toggle, or drag the handle to pull it out progressively) ================= */
 const app=document.querySelector('.app'), handle=document.getElementById('handle'), PW=340; let dw=0;
-function setDW(w, live){ dw=Math.max(0,Math.min(PW,w)); const rt=document.documentElement; rt.classList.toggle('live',!!live); rt.style.setProperty('--dw',dw+'px'); rt.style.setProperty('--p',(dw/PW).toFixed(3)); document.querySelector('.dock .ed')?.classList.toggle('on',dw>0); }
+function setDW(w, live){ dw=Math.max(0,Math.min(PW,w)); const rt=document.documentElement; rt.classList.toggle('live',!!live); rt.style.setProperty('--dw',dw+'px'); rt.style.setProperty('--p',(dw/PW).toFixed(3)); document.querySelector('.dock [data-a=drawer]')?.classList.toggle('on',dw>0); }
 function setOpen(o){ st.drawer=o; if(o) renderPanel(); setDW(o?PW:0,false); save(); }
 handle.addEventListener('pointerdown',e=>{
   e.preventDefault(); handle.setPointerCapture(e.pointerId);
@@ -1213,12 +1373,19 @@ function renderPanel(){
       <div class="meta"><div class="nm" title="${esc(p.name)}">${esc(p.name)}</div><div>${p.w}×${p.h} ${crop?`<span class="warn">· 网格${r>.75?'左右':'上下'}会被裁</span>`:'· 3:4 ✓'}</div>
       ${plat==='ig'?`${segP('type',[['post','图片'],['reel','Reels'],['carousel','多图']],p)}
       <label class="chk" style="margin:0"><input type="checkbox" data-c="pinned" ${p.pinned?'checked':''}>置顶（最多 3 张，排最前）</label>`:''}</div></div>
+      <div class="row"><label>类目</label>${segP('cat',[['', '未分'],['sell','卖点'],['people','人物'],['cover','封面'],['interact','互动']],{cat:p.cat||''})}</div>
       ${plat!=='ig'?`<div class="row"><label>标题</label><input type="text" data-c="title" value="${esc(p.title??postTitle({p}))}"></div>
       <div class="row"><label>${plat==='yt'?'播放量':'点赞数'}</label><input type="text" data-c="${plat==='yt'?'views':'likes'}" value="${plat==='yt'?postViews({p}):postLikes({p})}" placeholder="纯数字，自动显示成 1.2万 / 12K"></div>`:''}
       ${crop?`<div class="row"><label>${r>.75?'水平':'垂直'}裁切</label><input type="range" min="0" max="100" value="${p[axis]??50}" data-c="${axis}" style="flex:1"></div>`:''}
-      <div style="display:flex;gap:6px"><button class="btn sm" data-a="replace">替换图片</button><button class="btn sm danger" data-a="delSel">删除</button><button class="btn sm" data-a="unsel" style="margin-left:auto">取消选中</button></div>`); }
-  panel.innerHTML=`<h1>编辑栏 · ${esc(clients.find(c=>c.id===curId)?.name||'')}</h1><p class="hint">${p?'':'点网格里的封面可单独调整；'}按住封面拖动排序。图片只存在本机浏览器。</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-a="replace">替换图片</button><button class="btn sm" data-a="toLib">收入规范库</button><button class="btn sm danger" data-a="delSel">删除</button><button class="btn sm" data-a="unsel" style="margin-left:auto">取消选中</button></div>`); }
+  const specN=(st.library||[]).filter(x=>x.ref).length;
+  const specBox=(k,l,ph)=>`<div class="row" style="align-items:flex-start"><label>${l}</label><textarea data-spec="${k}" placeholder="${esc(ph)}" style="min-height:52px">${esc(st.spec?.[k]||'')}</textarea></div>`;
+  panel.innerHTML=`<h1>编辑栏 · ${esc(clients.find(c=>c.id===curId)?.name||'')}</h1><p class="hint">${p?'':'点网格里的封面可单独调整；'}按住拖动排序。选中后按 1–4 标类目，改动会同步给所有人。</p>
   ${cur}
+  ${sec('spec',`规范 · ${specN} 张样例`,`${specBox('tone','TONE','底图调性、Moodboard 关键词')}
+    ${specBox('design','设计','版式、字、安全区')}
+    ${specBox('gen','生图','给抽卡师的描述差异：卖点 / 人物 / 封面 / 互动')}
+    ${specBox('lockup','LOCKUP','可直接替换的锁定组合')}`)}
   ${sec('view','视图与设备',`
     <div class="row"><label>视图</label>${segP('view',[['both','并排'],['pc','PC'],['m','手机']])}</div>
     <div class="row"><label>主题</label>${segP('themePref',[['auto','跟随系统'],['light','浅色'],['dark','深色']])}</div>
@@ -1264,6 +1431,7 @@ const restage=new Set(['view','themePref','pc','phone']);
 panel.addEventListener('toggle',e=>{ const d=e.target.closest?.('details[data-sec]'); if(d){ st.secs[d.dataset.sec]=d.open; save(); } },true);
 panel.addEventListener('input',e=>{
   const el=e.target, val=el.type==='checkbox'?el.checked:el.value;
+  if(el.dataset.spec){ st.spec=st.spec||{}; st.spec[el.dataset.spec]=el.value; save(); return; }
   if(el.dataset.p){ st.profile[el.dataset.p]=val; save(); render(); if(el.dataset.p==='username') document.querySelectorAll('.browser .url').forEach(u=>u.textContent=`instagram.com/${st.profile.username}/`); return; }
   if(el.dataset.y){ st.yt[el.dataset.y]=val; save(); render(); return; }
   if(el.dataset.r){ st.red[el.dataset.r]=val; save(); render(); return; }
@@ -1280,12 +1448,13 @@ panel.addEventListener('change',e=>{
 panel.addEventListener('click',e=>{
   const sg=e.target.closest('.seg[data-seg] button');
   if(sg){ const key=sg.parentElement.dataset.seg, v=sg.dataset.v;
-    if(key==='type'){ const p=DS().posts.find(x=>x.id===st.selected); p.type=v; save(); render(); renderPanel(); return; }
+    if(key==='type'||key==='cat'){ const p=DS().posts.find(x=>x.id===st.selected); if(!p) return; p[key]=v; save(); render(); renderPanel(); return; }
     st[key]=v; if(key==='lang') sync.langQ=false; if(key==='themePref') applyTheme(); save(); renderPanel(); key==='view'?setView():restage.has(key)?remount():render(); return; }
   const a=e.target.closest('[data-a]')?.dataset.a; if(!a) return;
   if(a==='unsel'){ st.selected=null; render(); renderPanel(); }
   if(a==='delSel'){ const ds=DS(); ds.posts=ds.posts.filter(p=>p.id!==st.selected); st.selected=null; save(); render(); renderPanel(); updateDock(); }
   if(a==='replace'){ oneTarget={kind:'post',id:st.selected}; fileOne.click(); }
+  if(a==='toLib'){ const p=DS().posts.find(x=>x.id===st.selected); if(p) postToLib(p); }
   if(a==='avatar'){ oneTarget={kind:'avatar'}; fileOne.click(); }
   if(a==='ytAvatar'||a==='ytBanner'||a==='rdAvatar'){ oneTarget={kind:a}; fileOne.click(); }
   if(a==='hlImg'){ oneTarget={kind:'hl',id:e.target.closest('[data-hid]').dataset.hid}; fileOne.click(); }
@@ -1370,6 +1539,29 @@ panes.addEventListener('click',e=>{
   setTimeout(()=>{ w.querySelector('.prev').hidden=h.scrollLeft<4; w.querySelector('.next').hidden=h.scrollLeft+h.clientWidth>=h.scrollWidth-4; },420);
 },true);
 
+document.getElementById('lib').addEventListener('click',e=>{
+  const f=e.target.closest('[data-libf]');
+  if(f){ libF=f.dataset.libf; libSel=null; renderLib(); return; }
+  const card=e.target.closest('[data-lid]'); if(!card) return;
+  const it=(st.library||[]).find(x=>x.id===card.dataset.lid); if(!it) return;
+  const act=e.target.closest('[data-la]')?.dataset.la;
+  if(act==='use') return libToPost(it,false);
+  if(act==='replace') return libToPost(it,true);
+  if(act==='del'){ st.library=st.library.filter(x=>x.id!==it.id); if(libSel===it.id) libSel=null; save(); renderLib(); updateDock(); return; }
+  if(act==='ref'){ it.ref=!it.ref; save(); renderLib(); return; }
+  if(act==='kind'){ it.kind=it.kind==='motion'?'still':'motion'; save(); renderLib(); return; }
+  if(e.target.closest('input,select,button')) return;
+  libSel = libSel===it.id ? null : it.id; renderLib();
+});
+function libField(e){
+  const card=e.target.closest('[data-lid]'); const k=e.target.dataset.lf; if(!card||!k) return;
+  const it=(st.library||[]).find(x=>x.id===card.dataset.lid); if(!it) return;
+  it[k]=e.target.value; save();
+  if(k==='cat'){ card.style.setProperty('--c', it.cat?catColor(it.cat):'#5c6168'); const b=card.querySelector('.badge'); if(b) b.textContent=catName(it.cat); }
+}
+document.getElementById('lib').addEventListener('input', libField);
+document.getElementById('lib').addEventListener('change', libField);
+
 /* ================= boot ================= */
 (async()=>{
   try{
@@ -1404,7 +1596,7 @@ panes.addEventListener('click',e=>{
     const qp=new URLSearchParams(location.search); if(['ig','yt','red'].includes(qp.get('platform'))) st.platform=qp.get('platform'); if(['zh','en'].includes(qp.get('lang'))&&qp.get('lang')!==st.lang){ st.lang=qp.get('lang'); sync.langQ=true; }
   }catch(e){ console.warn(e); }
   setSync(isLocal(curId)?'local':sync.on?'ok':'off');
-  applyTheme(); syncClientUI(); mountStage(); updateDock(); setDW(st.drawer&&!SOLO?PW:0,false); renderPanel(); doSave();
+  applyTheme(); syncClientUI(); mountStage(); applyBoard(); setDW(st.drawer&&!SOLO?PW:0,false); renderPanel(); doSave();
 })();
 </script>
 </body>
